@@ -219,6 +219,33 @@ function currentQuestion(vocab) {
   return source[(vocab.index || 0) % source.length];
 }
 
+function speakerIcon() {
+  return `
+    <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="speaker-body" d="M3.5 9.2h3.4L12 5.4v13.2L6.9 14.8H3.5z"></path>
+      <path d="M15.4 9.1a4.1 4.1 0 0 1 0 5.8"></path>
+      <path d="M18.1 6.6a7.4 7.4 0 0 1 0 10.8"></path>
+    </svg>
+  `;
+}
+
+function chevronIcon(expanded) {
+  return `
+    <svg class="chevron-icon ${expanded ? "open" : ""}" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 9.5 12 15.5 18 9.5"></path>
+    </svg>
+  `;
+}
+
+function blankStem(stem) {
+  return escapeHtml(stem).replace("______", '<span class="stem-blank" aria-hidden="true"></span>');
+}
+
+function filledStem(question) {
+  const answer = `<strong class="filled-answer">${escapeHtml(question.answer)}</strong>`;
+  return escapeHtml(question.stem).replace("______", answer);
+}
+
 function renderOption(question, option) {
   const selected = state.selectedOption === option;
   const checked = state.quizChecked;
@@ -226,22 +253,25 @@ function renderOption(question, option) {
   const chosenWrong = checked && selected && !correct;
   const showCorrect = checked && correct;
   const expanded = Boolean(state.expanded[option]);
+  const mark = showCorrect ? "✓" : chosenWrong ? "✕" : "";
   return `
     <div class="choice ${selected ? "selected" : ""} ${showCorrect ? "correct" : ""} ${chosenWrong ? "incorrect" : ""}">
-      <button type="button" class="choice-main" data-action="choose-option" data-option="${escapeHtml(option)}" ${checked ? "disabled" : ""}>
-        <span class="choice-mark">${showCorrect ? "✓" : chosenWrong ? "✕" : selected ? "●" : "○"}</span>
-        <span>${escapeHtml(option)}</span>
-      </button>
-      ${
-        selected || checked
-          ? `<button type="button" class="secondary play-mini" data-action="play-option" data-option="${escapeHtml(option)}">Play</button>`
-          : ""
-      }
-      ${
-        checked
-          ? `<button type="button" class="secondary play-mini" data-action="toggle-definition" data-option="${escapeHtml(option)}">${expanded ? "Hide meaning" : "Meaning"}</button>`
-          : ""
-      }
+      <div class="choice-row">
+        <button type="button" class="choice-main" data-action="choose-option" data-option="${escapeHtml(option)}" ${checked ? "disabled" : ""}>
+          <span class="choice-mark ${showCorrect ? "ok" : ""} ${chosenWrong ? "bad" : ""} ${selected && !checked ? "picked" : ""}">${mark}</span>
+          <span class="choice-word">${escapeHtml(option)}</span>
+        </button>
+        ${
+          selected || checked
+            ? `<button type="button" class="icon-btn" data-action="play-option" data-option="${escapeHtml(option)}" aria-label="Play ${escapeHtml(option)}">${speakerIcon()}</button>`
+            : ""
+        }
+        ${
+          checked
+            ? `<button type="button" class="icon-btn" data-action="toggle-definition" data-option="${escapeHtml(option)}" aria-expanded="${expanded}" aria-label="${expanded ? "Hide meaning" : "Show meaning"}">${chevronIcon(expanded)}</button>`
+            : ""
+        }
+      </div>
       ${checked && expanded ? `<p class="definition">${escapeHtml(question.definitions[option] || "")}</p>` : ""}
     </div>
   `;
@@ -272,18 +302,20 @@ async function renderPractice(mode = "practice") {
   state.currentQuestionId = question.id;
   const filled = question.stem;
   main.innerHTML = `
-    <section class="card vocab-card">
+    <section class="vocab-card quiz-card">
       <div class="vocab-top">
         <a class="back-link" href="#/vocabulary" aria-label="Back to vocabulary settings">Back</a>
         <strong>Level ${escapeHtml(mode === "review" ? question.level : vocab.level)}</strong>
       </div>
       ${state.levelNotice ? `<p class="notice">${escapeHtml(state.levelNotice)}</p>` : ""}
-      <p class="stem" id="quiz-stem">${escapeHtml(filled)}</p>
+      <div class="stem-row">
+        <p class="stem" id="quiz-stem">${blankStem(filled)}</p>
+      </div>
       <div class="choice-grid" id="choice-grid">
         ${question.options.map((option) => renderOption(question, option)).join("")}
       </div>
       <div class="actions" id="quiz-actions">
-        <button type="button" class="secondary" data-action="not-sure">I'm not sure</button>
+        <button type="button" class="secondary not-sure" data-action="not-sure">I'm not sure</button>
       </div>
       <div id="quiz-feedback" hidden></div>
     </section>
@@ -375,14 +407,21 @@ async function checkQuiz(notSure) {
   const chosen = notSure ? "" : state.selectedOption;
   const correct = chosen === question.answer;
   if (notSure) state.selectedOption = question.answer;
-  document.querySelector("#quiz-stem").innerHTML = `${escapeHtml(question.stem.replace("______", question.answer))} <button type="button" class="secondary play-mini" data-action="play-sentence">Play</button>`;
+  document.querySelector("#quiz-stem").innerHTML = filledStem(question);
+  const stemRow = document.querySelector(".stem-row");
+  if (stemRow && !stemRow.querySelector("[data-action='play-sentence']")) {
+    stemRow.insertAdjacentHTML(
+      "beforeend",
+      `<button type="button" class="icon-btn stem-play" data-action="play-sentence" aria-label="Play sentence">${speakerIcon()}</button>`,
+    );
+  }
   state.expanded[question.answer] = true;
+  if (!correct && chosen) state.expanded[chosen] = true;
   refreshChoices(question);
   const feedback = document.querySelector("#quiz-feedback");
   feedback.hidden = false;
   feedback.innerHTML = `
-    <p class="definition">${escapeHtml(question.explanation)}</p>
-    <div class="actions">
+    <div class="actions quiz-result-actions">
       <button type="button" data-action="next-question">Next</button>
       <label class="review-check"><input type="checkbox" data-action="review-later" ${!correct || (vocab.review || []).includes(question.id) ? "checked" : ""} /> Review later</label>
     </div>
