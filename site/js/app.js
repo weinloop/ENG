@@ -1,0 +1,581 @@
+import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
+
+const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+const state = {
+  settings: readSettings(),
+  words: [],
+  vocabulary: { questions: [] },
+  usedCache: false,
+  player: new Audio(),
+  selectedOption: "",
+  quizChecked: false,
+  quizMode: "practice",
+  currentQuestionId: "",
+  levelDialogOpen: false,
+  expanded: {},
+  levelNotice: "",
+};
+
+const main = document.querySelector("#main");
+const offlineBanner = document.querySelector("#offline-banner");
+const storageBanner = document.querySelector("#storage-banner");
+
+function applyTheme() {
+  document.documentElement.dataset.theme = state.settings.theme === "dark" ? "dark" : "light";
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function route() {
+  const hash = location.hash.replace(/^#/, "") || "/";
+  const parts = hash.split("/").filter(Boolean);
+  document.querySelectorAll(".site-nav a").forEach((link) => {
+    const href = link.getAttribute("href");
+    const active =
+      (parts.length === 0 && (href === "#/" || href === "#/vocabulary")) ||
+      (parts[0] && href === `#/${parts[0]}`) ||
+      (parts.length === 0 && href === "#/vocabulary");
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  return parts;
+}
+
+async function loadJson(path) {
+  try {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error("load failed");
+    return await response.json();
+  } catch {
+    state.usedCache = true;
+    offlineBanner.hidden = false;
+    throw new Error("Vocabulary practice is not available offline yet.");
+  }
+}
+
+function audioUrl(kind, id) {
+  const voice = state.settings.voice === "emma" ? "emma" : "andrew";
+  if (kind === "word") return `./audio/${voice}/words/${id}.mp3`;
+  return `./audio/${voice}/examples/${id}.mp3`;
+}
+
+function speakFallback(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  window.speechSynthesis.speak(utterance);
+}
+
+async function playClip(url, fallbackText) {
+  state.player.pause();
+  state.player.src = url;
+  try {
+    await state.player.play();
+  } catch {
+    speakFallback(fallbackText);
+  }
+}
+
+function wordByText(text) {
+  return state.words.find((item) => item.word.toLowerCase() === String(text).toLowerCase());
+}
+
+function questionsForLevel(level) {
+  return state.vocabulary.questions.filter((item) => item.level === level);
+}
+
+function levelCounts() {
+  return Object.fromEntries(LEVELS.map((level) => [level, questionsForLevel(level).length]));
+}
+
+async function getVocabState() {
+  return (
+    (await readStore("vocabulary", {
+      level: state.settings.level || "B1",
+      index: 0,
+      streakCorrect: 0,
+      streakWrong: 0,
+      review: [],
+      seen: [],
+      reviewIndex: 0,
+    })) || {
+      level: "B1",
+      index: 0,
+      streakCorrect: 0,
+      streakWrong: 0,
+      review: [],
+      seen: [],
+      reviewIndex: 0,
+    }
+  );
+}
+
+function setNotice() {
+  if (localStorage.getItem("english-practice-notice") === "dismissed") return "";
+  return `
+    <div class="notice">
+      <p>Progress is saved on this browser only. Clearing site data removes it.</p>
+      <button type="button" class="secondary" data-action="dismiss-notice">Dismiss</button>
+    </div>
+  `;
+}
+
+function renderError(message) {
+  main.innerHTML = `
+    <div class="error-box">
+      <h1 class="page-title">Practice could not load</h1>
+      <p>${escapeHtml(message)}</p>
+      <button type="button" data-action="retry">Retry</button>
+    </div>
+  `;
+}
+
+function renderLevelDialog() {
+  if (!state.levelDialogOpen) return "";
+  const counts = levelCounts();
+  const current = state.settings.level || "B1";
+  return `
+    <div class="dialog-backdrop">
+      <div class="dialog card" role="dialog" aria-labelledby="level-dialog-title">
+        <div class="toolbar">
+          <h2 id="level-dialog-title">Select a level</h2>
+          <button type="button" class="secondary" data-action="close-level">Close</button>
+        </div>
+        <div class="level-list">
+          ${LEVELS.map(
+            (level) => `
+              <button type="button" class="level-choice ${level === current ? "selected" : ""}" data-action="choose-level" data-level="${level}">
+                <span>
+                  <strong>Level ${level}</strong>
+                  <span class="muted">${counts[level]} question${counts[level] === 1 ? "" : "s"}</span>
+                </span>
+                <span>${level === current ? "Current" : ""}</span>
+              </button>
+            `,
+          ).join("")}
+        </div>
+        <p class="muted">The level will automatically adjust based on your results.</p>
+      </div>
+    </div>
+  `;
+}
+
+async function renderVocabularyHome() {
+  const vocab = await getVocabState();
+  const level = state.settings.level || vocab.level || "B1";
+  const counts = levelCounts();
+  main.innerHTML = `
+    ${setNotice()}
+    <h1 class="page-title">Learn English Vocabulary</h1>
+    <section class="card vocab-start">
+      <div class="level-banner">
+        <div>
+          <p class="kicker">Current level</p>
+          <h2>Level ${escapeHtml(level)}</h2>
+          <p class="muted">${counts[level] || 0} published question${counts[level] === 1 ? "" : "s"}</p>
+        </div>
+        <button type="button" class="secondary" data-action="open-level">Change level</button>
+      </div>
+      <button type="button" data-action="continue-practice">Continue</button>
+      <div class="settings-list">
+        <div class="settings-row">
+          <span>Voice</span>
+          <select data-setting="voice">
+            <option value="andrew" ${state.settings.voice === "andrew" ? "selected" : ""}>Andrew, male neural voice</option>
+            <option value="emma" ${state.settings.voice === "emma" ? "selected" : ""}>Emma, female neural voice</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <span>Auto-play pronunciation</span>
+          <label class="switch">
+            <input type="checkbox" data-setting="autoPlay" ${state.settings.autoPlay ? "checked" : ""} />
+            <span>${state.settings.autoPlay ? "On" : "Off"}</span>
+          </label>
+        </div>
+        <div class="settings-row">
+          <span>Auto-check answers</span>
+          <label class="switch">
+            <input type="checkbox" data-setting="autoCheck" ${state.settings.autoCheck ? "checked" : ""} />
+            <span>${state.settings.autoCheck ? "On" : "Off"}</span>
+          </label>
+        </div>
+      </div>
+      <p class="muted">Later questions can become easier or harder from your answers. Meanings are shown in English.</p>
+    </section>
+    ${renderLevelDialog()}
+  `;
+}
+
+function currentQuestion(vocab) {
+  if (state.quizMode === "review") {
+    const reviewQuestions = state.vocabulary.questions.filter((item) => (vocab.review || []).includes(item.id));
+    if (!reviewQuestions.length) return null;
+    return reviewQuestions[(vocab.reviewIndex || 0) % reviewQuestions.length];
+  }
+  const pool = questionsForLevel(vocab.level);
+  if (!pool.length) return null;
+  const unseen = pool.filter((item) => !(vocab.seen || []).includes(item.id));
+  const source = unseen.length ? unseen : pool;
+  return source[(vocab.index || 0) % source.length];
+}
+
+function renderOption(question, option) {
+  const selected = state.selectedOption === option;
+  const checked = state.quizChecked;
+  const correct = option === question.answer;
+  const chosenWrong = checked && selected && !correct;
+  const showCorrect = checked && correct;
+  const expanded = Boolean(state.expanded[option]);
+  return `
+    <div class="choice ${selected ? "selected" : ""} ${showCorrect ? "correct" : ""} ${chosenWrong ? "incorrect" : ""}">
+      <button type="button" class="choice-main" data-action="choose-option" data-option="${escapeHtml(option)}" ${checked ? "disabled" : ""}>
+        <span class="choice-mark">${showCorrect ? "✓" : chosenWrong ? "✕" : selected ? "●" : "○"}</span>
+        <span>${escapeHtml(option)}</span>
+      </button>
+      ${
+        selected || checked
+          ? `<button type="button" class="secondary play-mini" data-action="play-option" data-option="${escapeHtml(option)}">Play</button>`
+          : ""
+      }
+      ${
+        checked
+          ? `<button type="button" class="secondary play-mini" data-action="toggle-definition" data-option="${escapeHtml(option)}">${expanded ? "Hide meaning" : "Meaning"}</button>`
+          : ""
+      }
+      ${checked && expanded ? `<p class="definition">${escapeHtml(question.definitions[option] || "")}</p>` : ""}
+    </div>
+  `;
+}
+
+async function renderPractice(mode = "practice") {
+  state.quizMode = mode;
+  const vocab = await getVocabState();
+  if (mode === "practice") {
+    vocab.level = state.settings.level || vocab.level || "B1";
+    await writeStore("vocabulary", vocab);
+  }
+  const question = currentQuestion(vocab);
+  if (!question) {
+    main.innerHTML = `
+      <div class="empty">
+        <h1 class="page-title">${mode === "review" ? "Review" : `Level ${escapeHtml(vocab.level)}`}</h1>
+        <p>${mode === "review" ? "No questions are saved for review yet." : "No questions are published for this level yet."}</p>
+        <p><a href="#/vocabulary">Back to vocabulary settings</a></p>
+      </div>
+    `;
+    return;
+  }
+
+  state.selectedOption = "";
+  state.quizChecked = false;
+  state.expanded = {};
+  state.currentQuestionId = question.id;
+  const filled = question.stem;
+  main.innerHTML = `
+    <section class="card vocab-card">
+      <div class="vocab-top">
+        <a class="back-link" href="#/vocabulary" aria-label="Back to vocabulary settings">Back</a>
+        <strong>Level ${escapeHtml(mode === "review" ? question.level : vocab.level)}</strong>
+      </div>
+      ${state.levelNotice ? `<p class="notice">${escapeHtml(state.levelNotice)}</p>` : ""}
+      <p class="stem" id="quiz-stem">${escapeHtml(filled)}</p>
+      <div class="choice-grid" id="choice-grid">
+        ${question.options.map((option) => renderOption(question, option)).join("")}
+      </div>
+      <div class="actions" id="quiz-actions">
+        <button type="button" class="secondary" data-action="not-sure">I'm not sure</button>
+      </div>
+      <div id="quiz-feedback" hidden></div>
+    </section>
+  `;
+  state.levelNotice = "";
+}
+
+async function renderReviewHome() {
+  const vocab = await getVocabState();
+  const count = (vocab.review || []).length;
+  main.innerHTML = `
+    <h1 class="page-title">Review</h1>
+    <section class="card vocab-start">
+      <p>${count ? `${count} question${count === 1 ? "" : "s"} saved for review.` : "No questions are saved for review yet."}</p>
+      ${count ? '<button type="button" data-action="start-review">Continue</button>' : '<p><a href="#/vocabulary">Start vocabulary practice</a></p>'}
+    </section>
+  `;
+}
+
+async function renderSettings() {
+  main.innerHTML = `
+    <h1 class="page-title">Settings</h1>
+    <form class="settings-form card" id="settings-form">
+      <label>Theme
+        <select name="theme">
+          <option value="light" ${state.settings.theme !== "dark" ? "selected" : ""}>Light</option>
+          <option value="dark" ${state.settings.theme === "dark" ? "selected" : ""}>Dark</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button type="submit">Save settings</button>
+        <button type="button" class="secondary" data-action="clear-progress">Clear local progress</button>
+        <button type="button" class="secondary" data-action="clear-cache">Clear cached practice</button>
+      </div>
+    </form>
+  `;
+}
+
+async function render() {
+  applyTheme();
+  offlineBanner.hidden = !state.usedCache;
+  const parts = route();
+  try {
+    if (!state.words.length) {
+      const [words, vocabulary] = await Promise.all([
+        loadJson("./content/words.json"),
+        loadJson("./content/vocabulary.json"),
+      ]);
+      state.words = words.words || [];
+      state.vocabulary = vocabulary;
+    }
+    if (parts.length === 0 || (parts[0] === "vocabulary" && parts.length === 1)) await renderVocabularyHome();
+    else if (parts[0] === "vocabulary" && parts[1] === "practice") await renderPractice("practice");
+    else if (parts[0] === "review" && parts[1] === "practice") await renderPractice("review");
+    else if (parts[0] === "review") await renderReviewHome();
+    else if (parts[0] === "settings") await renderSettings();
+    else await renderVocabularyHome();
+  } catch (error) {
+    renderError(error.message || "The page could not load.");
+  }
+}
+
+function refreshChoices(question) {
+  const grid = document.querySelector("#choice-grid");
+  if (grid) grid.innerHTML = question.options.map((option) => renderOption(question, option)).join("");
+}
+
+function questionById(id) {
+  return state.vocabulary.questions.find((item) => item.id === id) || null;
+}
+
+async function activeQuestion() {
+  const vocab = await getVocabState();
+  return { vocab, question: questionById(state.currentQuestionId) || currentQuestion(vocab) };
+}
+
+function adjacentLevel(level, direction) {
+  const index = LEVELS.indexOf(level) + direction;
+  if (index < 0 || index >= LEVELS.length) return level;
+  const next = LEVELS[index];
+  return questionsForLevel(next).length ? next : level;
+}
+
+async function checkQuiz(notSure) {
+  const { vocab, question } = await activeQuestion();
+  if (!question) return;
+  if (!notSure && !state.selectedOption) return;
+  state.quizChecked = true;
+  const chosen = notSure ? "" : state.selectedOption;
+  const correct = chosen === question.answer;
+  if (notSure) state.selectedOption = question.answer;
+  document.querySelector("#quiz-stem").innerHTML = `${escapeHtml(question.stem.replace("______", question.answer))} <button type="button" class="secondary play-mini" data-action="play-sentence">Play</button>`;
+  state.expanded[question.answer] = true;
+  refreshChoices(question);
+  const feedback = document.querySelector("#quiz-feedback");
+  feedback.hidden = false;
+  feedback.innerHTML = `
+    <p class="definition">${escapeHtml(question.explanation)}</p>
+    <div class="actions">
+      <button type="button" data-action="next-question">Next</button>
+      <label class="review-check"><input type="checkbox" data-action="review-later" ${!correct || (vocab.review || []).includes(question.id) ? "checked" : ""} /> Review later</label>
+    </div>
+  `;
+  document.querySelector("#quiz-actions").innerHTML = "";
+
+  vocab.seen = [...new Set([...(vocab.seen || []), question.id])];
+  if (!correct) vocab.review = [...new Set([...(vocab.review || []), question.id])];
+  if (correct) {
+    vocab.streakCorrect = (vocab.streakCorrect || 0) + 1;
+    vocab.streakWrong = 0;
+    if (vocab.streakCorrect >= 5 && state.quizMode === "practice") {
+      const nextLevel = adjacentLevel(vocab.level, 1);
+      if (nextLevel !== vocab.level) {
+        vocab.level = nextLevel;
+        state.settings.level = nextLevel;
+        writeSettings(state.settings);
+        state.levelNotice = `Level changed to ${nextLevel}.`;
+      }
+      vocab.streakCorrect = 0;
+    }
+  } else {
+    vocab.streakWrong = (vocab.streakWrong || 0) + 1;
+    vocab.streakCorrect = 0;
+    if (vocab.streakWrong >= 3 && state.quizMode === "practice") {
+      const nextLevel = adjacentLevel(vocab.level, -1);
+      if (nextLevel !== vocab.level) {
+        vocab.level = nextLevel;
+        state.settings.level = nextLevel;
+        writeSettings(state.settings);
+        state.levelNotice = `Level changed to ${nextLevel}.`;
+      }
+      vocab.streakWrong = 0;
+    }
+  }
+  const saved = await writeStore("vocabulary", vocab);
+  storageBanner.hidden = saved;
+}
+
+document.addEventListener("change", async (event) => {
+  const setting = event.target.dataset.setting;
+  if (!setting) return;
+  let value = event.target.type === "checkbox" ? event.target.checked : event.target.value;
+  state.settings[setting] = value;
+  writeSettings(state.settings);
+  if (setting === "voice" || setting === "autoPlay" || setting === "autoCheck") {
+    await renderVocabularyHome();
+  }
+});
+
+document.addEventListener("submit", (event) => {
+  if (event.target.id !== "settings-form") return;
+  event.preventDefault();
+  const form = new FormData(event.target);
+  state.settings.theme = form.get("theme");
+  writeSettings(state.settings);
+  applyTheme();
+  renderSettings();
+});
+
+document.addEventListener("click", async (event) => {
+  const control = event.target.closest("[data-action]");
+  if (!control) return;
+  const action = control.dataset.action;
+
+  if (action === "dismiss-notice") {
+    localStorage.setItem("english-practice-notice", "dismissed");
+    render();
+    return;
+  }
+  if (action === "retry") {
+    state.words = [];
+    render();
+    return;
+  }
+  if (action === "open-level") {
+    state.levelDialogOpen = true;
+    await renderVocabularyHome();
+    return;
+  }
+  if (action === "close-level") {
+    state.levelDialogOpen = false;
+    await renderVocabularyHome();
+    return;
+  }
+  if (action === "choose-level") {
+    state.settings.level = control.dataset.level;
+    writeSettings(state.settings);
+    const vocab = await getVocabState();
+    vocab.level = control.dataset.level;
+    vocab.index = 0;
+    await writeStore("vocabulary", vocab);
+    state.levelDialogOpen = false;
+    await renderVocabularyHome();
+    return;
+  }
+  if (action === "continue-practice") {
+    location.hash = "#/vocabulary/practice";
+    return;
+  }
+  if (action === "start-review") {
+    location.hash = "#/review/practice";
+    return;
+  }
+  if (action === "choose-option") {
+    if (state.quizChecked) return;
+    const { question } = await activeQuestion();
+    state.selectedOption = control.dataset.option;
+    refreshChoices(question);
+    const word = wordByText(state.selectedOption);
+    if (word && state.settings.autoPlay) playClip(audioUrl("word", word.id), word.word);
+    const actions = document.querySelector("#quiz-actions");
+    if (state.settings.autoCheck) {
+      await checkQuiz(false);
+    } else if (actions) {
+      actions.innerHTML = '<button type="button" data-action="check-quiz">Check</button>';
+    }
+    return;
+  }
+  if (action === "check-quiz") {
+    await checkQuiz(false);
+    return;
+  }
+  if (action === "not-sure") {
+    await checkQuiz(true);
+    return;
+  }
+  if (action === "play-option") {
+    const word = wordByText(control.dataset.option);
+    if (word) playClip(audioUrl("word", word.id), word.word);
+    else speakFallback(control.dataset.option);
+    return;
+  }
+  if (action === "play-sentence") {
+    const { question } = await activeQuestion();
+    const word = wordByText(question.answer);
+    if (word) playClip(audioUrl("example", word.id), question.stem.replace("______", question.answer));
+    return;
+  }
+  if (action === "toggle-definition") {
+    const { question } = await activeQuestion();
+    const option = control.dataset.option;
+    state.expanded[option] = !state.expanded[option];
+    refreshChoices(question);
+    return;
+  }
+  if (action === "review-later") {
+    const { vocab, question } = await activeQuestion();
+    if (control.checked) vocab.review = [...new Set([...(vocab.review || []), question.id])];
+    else vocab.review = (vocab.review || []).filter((id) => id !== question.id);
+    await writeStore("vocabulary", vocab);
+    return;
+  }
+  if (action === "next-question") {
+    const vocab = await getVocabState();
+    if (state.quizMode === "review") vocab.reviewIndex = (vocab.reviewIndex || 0) + 1;
+    else vocab.index = (vocab.index || 0) + 1;
+    await writeStore("vocabulary", vocab);
+    await renderPractice(state.quizMode);
+    return;
+  }
+  if (action === "clear-progress") {
+    if (!confirm("Clear local progress on this browser?")) return;
+    await clearStore();
+    render();
+    return;
+  }
+  if (action === "clear-cache") {
+    if (!confirm("Clear cached vocabulary and audio on this browser?")) return;
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((key) => key.includes("content") || key.includes("audio")).map((key) => caches.delete(key)));
+    navigator.serviceWorker?.controller?.postMessage("clear-caches");
+  }
+});
+
+window.addEventListener("hashchange", render);
+window.addEventListener("load", async () => {
+  applyTheme();
+  if ("serviceWorker" in navigator) {
+    try {
+      await navigator.serviceWorker.register("./sw.js");
+    } catch {
+      // Practice still works without offline cache.
+    }
+  }
+  if (!location.hash) location.hash = "#/vocabulary";
+  else render();
+});

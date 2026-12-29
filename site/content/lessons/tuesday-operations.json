@@ -1,0 +1,70 @@
+{
+  "id": "tuesday-operations",
+  "topicId": "it-manager-daily-work",
+  "section": "A manager's week",
+  "title": "Tuesday Operations",
+  "level": "B1",
+  "description": "Follow one Tuesday of hiring, reviews, vendor talks, and incident checks.",
+  "sentences": [
+    {
+      "index": 1,
+      "text": "Before stand-up, I check whether the overnight alerts will bring about a customer incident.",
+      "meaning": "The manager checks morning alerts to see if customers may be affected.",
+      "focus": "bring about"
+    },
+    {
+      "index": 2,
+      "text": "The bulk of my morning is spent reviewing pull requests and incident notes.",
+      "meaning": "Most of the morning goes to code review and incident follow-up.",
+      "focus": "bulk"
+    },
+    {
+      "index": 3,
+      "text": "We still need to recruit a database engineer before the next release.",
+      "meaning": "The team must hire a database engineer before the next release.",
+      "focus": "recruit"
+    },
+    {
+      "index": 4,
+      "text": "Two developers aspire to lead the migration after this quarter.",
+      "meaning": "Two developers hope to lead the migration later.",
+      "focus": "aspire"
+    },
+    {
+      "index": 5,
+      "text": "A written risk note is ideal when the change touches payment data.",
+      "meaning": "A written risk note is the best preparation for a payment-data change.",
+      "focus": "ideal"
+    },
+    {
+      "index": 6,
+      "text": "Protecting production access is a cardinal rule on this team.",
+      "meaning": "Keeping production access safe is the most important team rule.",
+      "focus": "cardinal"
+    },
+    {
+      "index": 7,
+      "text": "I try to be on good terms with support, because they hear customer pain first.",
+      "meaning": "The manager keeps a cooperative relationship with support.",
+      "focus": "be on good terms with"
+    },
+    {
+      "index": 8,
+      "text": "This afternoon I will bargain with the vendor about weekend coverage.",
+      "meaning": "The manager will negotiate weekend coverage with the supplier.",
+      "focus": "bargain"
+    },
+    {
+      "index": 9,
+      "text": "If we come upon a silent failure in the logs, we open an incident immediately.",
+      "meaning": "If the team discovers a hidden log error, they open an incident at once.",
+      "focus": "come upon"
+    },
+    {
+      "index": 10,
+      "text": "Finance asked me to confirm the invoice denomination before we approve the renewal.",
+      "meaning": "Finance wants the payment unit on the invoice checked before renewal.",
+      "focus": "denomination"
+    }
+  ]
+}

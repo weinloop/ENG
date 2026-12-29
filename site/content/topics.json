@@ -1,0 +1,13 @@
+{
+  "version": "2026-12-29.1",
+  "topics": [
+    {
+      "id": "it-manager-daily-work",
+      "title": "IT Technical Manager Daily Work",
+      "description": "Practice the English a technical manager uses in stand-ups, reviews, hiring, vendors, and incidents.",
+      "levelMin": "B1",
+      "levelMax": "B2",
+      "lessonIds": ["tuesday-operations"]
+    }
+  ]
+}

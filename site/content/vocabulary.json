@@ -1,0 +1,205 @@
+{
+  "version": "2026-12-29.1",
+  "questions": [
+    {
+      "id": "q-denomination",
+      "wordId": "denomination",
+      "level": "B2",
+      "stem": "Finance asked me to confirm the invoice ______ before we renew the cloud contract.",
+      "answer": "denomination",
+      "options": [
+        "denomination",
+        "bulk",
+        "cardinal",
+        "recruit"
+      ],
+      "explanation": "The finance team wants the payment unit on the invoice checked before the contract is renewed.",
+      "definitions": {
+        "denomination": "the value shown on money, or the unit used to record a payment",
+        "bulk": "the largest part of something",
+        "cardinal": "most important; used for a rule that must not be broken",
+        "recruit": "to find and hire someone for a job"
+      }
+    },
+    {
+      "id": "q-cardinal",
+      "wordId": "cardinal",
+      "level": "B2",
+      "stem": "Protecting production access is a ______ rule for the platform team.",
+      "answer": "cardinal",
+      "options": [
+        "ideal",
+        "denomination",
+        "recruit",
+        "cardinal"
+      ],
+      "explanation": "Keeping production access safe is the most important rule on the team.",
+      "definitions": {
+        "cardinal": "most important; used for a rule that must not be broken",
+        "ideal": "the best or most suitable choice",
+        "denomination": "the value shown on money, or the unit used to record a payment",
+        "recruit": "to find and hire someone for a job"
+      }
+    },
+    {
+      "id": "q-recruit",
+      "wordId": "recruit",
+      "level": "B1",
+      "stem": "This quarter we need to ______ two engineers who can own the payment service.",
+      "answer": "recruit",
+      "options": [
+        "bargain",
+        "denomination",
+        "recruit",
+        "aspire"
+      ],
+      "explanation": "The team must hire two engineers to take responsibility for payments.",
+      "definitions": {
+        "recruit": "to find and hire someone for a job",
+        "aspire": "to hope to achieve a role or goal",
+        "bargain": "to discuss a deal and try to agree on better terms",
+        "denomination": "the value shown on money, or the unit used to record a payment"
+      }
+    },
+    {
+      "id": "q-aspire",
+      "wordId": "aspire",
+      "level": "B1",
+      "stem": "Several senior developers ______ to become technical managers next year.",
+      "answer": "aspire",
+      "options": [
+        "denomination",
+        "aspire",
+        "recruit",
+        "bargain"
+      ],
+      "explanation": "Some experienced developers hope to move into technical management.",
+      "definitions": {
+        "aspire": "to hope to achieve a role or goal",
+        "recruit": "to find and hire someone for a job",
+        "bargain": "to discuss a deal and try to agree on better terms",
+        "denomination": "the value shown on money, or the unit used to record a payment"
+      }
+    },
+    {
+      "id": "q-ideal",
+      "wordId": "ideal",
+      "level": "B1",
+      "stem": "A short written risk note is ______ before a change that touches customer data.",
+      "answer": "ideal",
+      "options": [
+        "ideal",
+        "cardinal",
+        "denomination",
+        "recruit"
+      ],
+      "explanation": "A brief written risk note is the best preparation for a sensitive change.",
+      "definitions": {
+        "ideal": "the best or most suitable choice",
+        "cardinal": "most important; used for a rule that must not be broken",
+        "denomination": "the value shown on money, or the unit used to record a payment",
+        "recruit": "to find and hire someone for a job"
+      }
+    },
+    {
+      "id": "q-good-terms",
+      "wordId": "good-terms",
+      "level": "B1",
+      "stem": "A technical manager should ______ support, product, and security.",
+      "answer": "be on good terms with",
+      "options": [
+        "come upon",
+        "bring about",
+        "denomination",
+        "be on good terms with"
+      ],
+      "explanation": "The manager needs a cooperative relationship with the teams around engineering.",
+      "definitions": {
+        "be on good terms with": "to have a friendly and cooperative relationship with someone",
+        "come upon": "to find or discover something, often unexpectedly",
+        "bring about": "to make something happen",
+        "denomination": "the value shown on money, or the unit used to record a payment"
+      }
+    },
+    {
+      "id": "q-bargain",
+      "wordId": "bargain",
+      "level": "B1",
+      "stem": "This afternoon I will ______ with the vendor about weekend support hours.",
+      "answer": "bargain",
+      "options": [
+        "aspire",
+        "denomination",
+        "bargain",
+        "recruit"
+      ],
+      "explanation": "The manager will negotiate weekend support with the supplier.",
+      "definitions": {
+        "bargain": "to discuss a deal and try to agree on better terms",
+        "recruit": "to find and hire someone for a job",
+        "aspire": "to hope to achieve a role or goal",
+        "denomination": "the value shown on money, or the unit used to record a payment"
+      }
+    },
+    {
+      "id": "q-bulk",
+      "wordId": "bulk",
+      "level": "B1",
+      "stem": "The ______ of my morning is spent reviewing pull requests and incident notes.",
+      "answer": "bulk",
+      "options": [
+        "recruit",
+        "bulk",
+        "denomination",
+        "cardinal"
+      ],
+      "explanation": "Most of the morning goes to code review and incident follow-up.",
+      "definitions": {
+        "bulk": "the largest part of something",
+        "denomination": "the value shown on money, or the unit used to record a payment",
+        "cardinal": "most important; used for a rule that must not be broken",
+        "recruit": "to find and hire someone for a job"
+      }
+    },
+    {
+      "id": "q-come-upon",
+      "wordId": "come-upon",
+      "level": "B2",
+      "stem": "During the log review, we may ______ an error that no alert reported.",
+      "answer": "come upon",
+      "options": [
+        "come upon",
+        "be on good terms with",
+        "bring about",
+        "denomination"
+      ],
+      "explanation": "While reading logs, the team might discover an error that monitoring missed.",
+      "definitions": {
+        "come upon": "to find or discover something, often unexpectedly",
+        "be on good terms with": "to have a friendly and cooperative relationship with someone",
+        "bring about": "to make something happen",
+        "denomination": "the value shown on money, or the unit used to record a payment"
+      }
+    },
+    {
+      "id": "q-bring-about",
+      "wordId": "bring-about",
+      "level": "B2",
+      "stem": "A clearer on-call rotation can ______ faster recovery after midnight incidents.",
+      "answer": "bring about",
+      "options": [
+        "be on good terms with",
+        "come upon",
+        "denomination",
+        "bring about"
+      ],
+      "explanation": "A better on-call schedule can cause incidents to be fixed more quickly.",
+      "definitions": {
+        "bring about": "to make something happen",
+        "be on good terms with": "to have a friendly and cooperative relationship with someone",
+        "come upon": "to find or discover something, often unexpectedly",
+        "denomination": "the value shown on money, or the unit used to record a payment"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>English Practice</title>
+    <script>
+      const path = location.pathname.replace(/\/404\.html$/, "/");
+      const target = path.endsWith("/") ? path : path.replace(/\/[^/]*$/, "/");
+      location.replace(target + location.search + (location.hash || "#/"));
+    </script>
+  </head>
+  <body>
+    <p>Opening English Practice.</p>
+    <p><a href="./">Continue to the home page</a></p>
+  </body>
+</html>

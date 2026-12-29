@@ -1,0 +1,106 @@
+{
+  "version": "2026-12-29.1",
+  "topicId": "it-manager-daily-work",
+  "words": [
+    {
+      "id": "denomination",
+      "word": "denomination",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the value shown on money, or the unit used to record a payment",
+      "example": "Finance asked me to confirm the invoice denomination before we renew the cloud contract.",
+      "exampleMeaning": "The finance team wants the payment unit on the invoice checked before the contract is renewed.",
+      "topicIds": ["it-manager-daily-work"]
+    },
+    {
+      "id": "cardinal",
+      "word": "cardinal",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "most important; used for a rule that must not be broken",
+      "example": "Protecting production access is a cardinal rule for the platform team.",
+      "exampleMeaning": "Keeping production access safe is the most important rule on the team.",
+      "topicIds": ["it-manager-daily-work"]
+    },
+    {
+      "id": "recruit",
+      "word": "recruit",
+      "level": "B1",
+      "partOfSpeech": "verb",
+      "definition": "to find and hire someone for a job",
+      "example": "This quarter we need to recruit two engineers who can own the payment service.",
+      "exampleMeaning": "The team must hire two engineers to take responsibility for payments.",
+      "topicIds": ["it-manager-daily-work"]
+    },
+    {
+      "id": "aspire",
+      "word": "aspire",
+      "level": "B1",
+      "partOfSpeech": "verb",
+      "definition": "to hope to achieve a role or goal",
+      "example": "Several senior developers aspire to become technical managers next year.",
+      "exampleMeaning": "Some experienced developers hope to move into technical management.",
+      "topicIds": ["it-manager-daily-work"]
+    },
+    {
+      "id": "ideal",
+      "word": "ideal",
+      "level": "B1",
+      "partOfSpeech": "adjective",
+      "definition": "the best or most suitable choice",
+      "example": "A short written risk note is ideal before a change that touches customer data.",
+      "exampleMeaning": "A brief written risk note is the best preparation for a sensitive change.",
+      "topicIds": ["it-manager-daily-work"]
+    },
+    {
+      "id": "good-terms",
+      "word": "be on good terms with",
+      "level": "B1",
+      "partOfSpeech": "phrase",
+      "definition": "to have a friendly and cooperative relationship with someone",
+      "example": "A technical manager should be on good terms with support, product, and security.",
+      "exampleMeaning": "The manager needs a cooperative relationship with the teams around engineering.",
+      "topicIds": ["it-manager-daily-work"]
+    },
+    {
+      "id": "bargain",
+      "word": "bargain",
+      "level": "B1",
+      "partOfSpeech": "verb",
+      "definition": "to discuss a deal and try to agree on better terms",
+      "example": "This afternoon I will bargain with the vendor about weekend support hours.",
+      "exampleMeaning": "The manager will negotiate weekend support with the supplier.",
+      "topicIds": ["it-manager-daily-work"]
+    },
+    {
+      "id": "bulk",
+      "word": "bulk",
+      "level": "B1",
+      "partOfSpeech": "noun",
+      "definition": "the largest part of something",
+      "example": "The bulk of my morning is spent reviewing pull requests and incident notes.",
+      "exampleMeaning": "Most of the morning goes to code review and incident follow-up.",
+      "topicIds": ["it-manager-daily-work"]
+    },
+    {
+      "id": "come-upon",
+      "word": "come upon",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to find or discover something, often unexpectedly",
+      "example": "During the log review, we may come upon an error that no alert reported.",
+      "exampleMeaning": "While reading logs, the team might discover an error that monitoring missed.",
+      "topicIds": ["it-manager-daily-work"]
+    },
+    {
+      "id": "bring-about",
+      "word": "bring about",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to make something happen",
+      "example": "A clearer on-call rotation can bring about faster recovery after midnight incidents.",
+      "exampleMeaning": "A better on-call schedule can cause incidents to be fixed more quickly.",
+      "topicIds": ["it-manager-daily-work"]
+    }
+  ]
+}
