@@ -21,10 +21,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Download repository archive
+        run: |
+          curl --fail --location \
+            --header "Authorization: Bearer ${{ github.token }}" \
+            --header "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/tarball/${{ github.sha }}" \
+            --output repo.tar.gz
+          mkdir repo
+          tar --extract --gzip --file repo.tar.gz --directory repo --strip-components=1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: repo/site
       - id: deployment
         uses: actions/deploy-pages@v4
