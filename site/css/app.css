@@ -680,6 +680,23 @@ textarea {
   gap: 8px;
 }
 
+.review-buckets {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.review-buckets li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
 @media (max-width: 720px) {
   .site-header {
     flex-direction: column;

@@ -1,3 +1,14 @@
+import {
+  INTERVALS,
+  addMissedQuestion,
+  applyReviewResult,
+  dueQuestionIds,
+  migrateReviewState,
+  nextDueAt,
+  removeQuestion,
+  reviewCounts,
+  syncReviewIds,
+} from "./review.js";
 import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
 
 const LEVELS = ["B2"];
@@ -99,17 +110,35 @@ function levelCounts() {
 
 async function getVocabState() {
   const stored = await readStore("vocabulary", null);
-  const vocab = stored || {
+  const vocab = migrateReviewState(
+    stored || {
       level: PRACTICE_LEVEL,
       index: 0,
       streakCorrect: 0,
       streakWrong: 0,
       review: [],
+      reviewSchedule: {},
       seen: [],
       reviewIndex: 0,
-    };
+    },
+  );
   vocab.level = PRACTICE_LEVEL;
-  return vocab;
+  const known = new Set((state.vocabulary.questions || []).map((item) => item.id));
+  if (known.size) {
+    vocab.reviewSchedule = Object.fromEntries(
+      Object.entries(vocab.reviewSchedule || {}).filter(([id]) => known.has(id)),
+    );
+  }
+  return syncReviewIds(vocab);
+}
+
+function formatWait(dueAt) {
+  const minutes = Math.max(1, Math.ceil((dueAt - Date.now()) / 60000));
+  if (minutes < 60) return `${minutes} minute${minutes === 1 ? "" : "s"}`;
+  const hours = Math.ceil(minutes / 60);
+  if (hours < 48) return `${hours} hour${hours === 1 ? "" : "s"}`;
+  const days = Math.ceil(hours / 24);
+  return `${days} day${days === 1 ? "" : "s"}`;
 }
 
 function setNotice() {
@@ -208,7 +237,8 @@ async function renderVocabularyHome() {
 
 function currentQuestion(vocab) {
   if (state.quizMode === "review") {
-    const reviewQuestions = state.vocabulary.questions.filter((item) => (vocab.review || []).includes(item.id));
+    const dueIds = dueQuestionIds(vocab.reviewSchedule);
+    const reviewQuestions = dueIds.map((id) => questionById(id)).filter(Boolean);
     if (!reviewQuestions.length) return null;
     return reviewQuestions[(vocab.reviewIndex || 0) % reviewQuestions.length];
   }
@@ -289,8 +319,8 @@ async function renderPractice(mode = "practice") {
     main.innerHTML = `
       <div class="empty">
         <h1 class="page-title">${mode === "review" ? "Review" : `Level ${escapeHtml(vocab.level)}`}</h1>
-        <p>${mode === "review" ? "No questions are saved for review yet." : "No questions are published for this level yet."}</p>
-        <p><a href="#/vocabulary">Back to vocabulary settings</a></p>
+        <p>${mode === "review" ? "No questions are due for review yet." : "No questions are published for this level yet."}</p>
+        <p><a href="${mode === "review" ? "#/review" : "#/vocabulary"}">${mode === "review" ? "Back to review" : "Back to vocabulary settings"}</a></p>
       </div>
     `;
     return;
@@ -325,12 +355,30 @@ async function renderPractice(mode = "practice") {
 
 async function renderReviewHome() {
   const vocab = await getVocabState();
-  const count = (vocab.review || []).length;
+  await writeStore("vocabulary", vocab);
+  const counts = reviewCounts(vocab.reviewSchedule);
+  const upcoming = nextDueAt(vocab.reviewSchedule);
   main.innerHTML = `
     <h1 class="page-title">Review</h1>
     <section class="card vocab-start">
-      <p>${count ? `${count} question${count === 1 ? "" : "s"} saved for review.` : "No questions are saved for review yet."}</p>
-      ${count ? '<button type="button" data-action="start-review">Continue</button>' : '<p><a href="#/vocabulary">Start vocabulary practice</a></p>'}
+      <p>${counts.total ? `${counts.due} due now · ${counts.total} in the review list.` : "No questions are saved for review yet."}</p>
+      <ul class="review-buckets">
+        ${INTERVALS.map(
+          (interval) => `
+            <li>
+              <span>${interval.label}</span>
+              <strong>${counts.buckets[interval.id]}</strong>
+            </li>
+          `,
+        ).join("")}
+      </ul>
+      ${
+        counts.due
+          ? '<button type="button" data-action="start-review">Continue</button>'
+          : counts.total
+            ? `<p class="muted">Next review in ${formatWait(upcoming)}.</p>`
+            : '<p><a href="#/vocabulary">Start vocabulary practice</a></p>'
+      }
     </section>
   `;
 }
@@ -423,13 +471,15 @@ async function checkQuiz(notSure) {
   feedback.innerHTML = `
     <div class="actions quiz-result-actions">
       <button type="button" data-action="next-question">Next</button>
-      <label class="review-check"><input type="checkbox" data-action="review-later" ${!correct || (vocab.review || []).includes(question.id) ? "checked" : ""} /> Review later</label>
+      <label class="review-check"><input type="checkbox" data-action="review-later" ${!correct || Boolean(vocab.reviewSchedule?.[question.id]) ? "checked" : ""} /> Review later</label>
     </div>
   `;
   document.querySelector("#quiz-actions").innerHTML = "";
 
   vocab.seen = [...new Set([...(vocab.seen || []), question.id])];
-  if (!correct) vocab.review = [...new Set([...(vocab.review || []), question.id])];
+  if (!correct) vocab.reviewSchedule = addMissedQuestion(vocab.reviewSchedule, question.id);
+  else if (state.quizMode === "review") vocab.reviewSchedule = applyReviewResult(vocab.reviewSchedule, question.id, true);
+  Object.assign(vocab, syncReviewIds(vocab));
   if (correct) {
     vocab.streakCorrect = (vocab.streakCorrect || 0) + 1;
     vocab.streakWrong = 0;
@@ -570,14 +620,15 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "review-later") {
     const { vocab, question } = await activeQuestion();
-    if (control.checked) vocab.review = [...new Set([...(vocab.review || []), question.id])];
-    else vocab.review = (vocab.review || []).filter((id) => id !== question.id);
-    await writeStore("vocabulary", vocab);
+    vocab.reviewSchedule = control.checked
+      ? addMissedQuestion(vocab.reviewSchedule, question.id)
+      : removeQuestion(vocab.reviewSchedule, question.id);
+    await writeStore("vocabulary", syncReviewIds(vocab));
     return;
   }
   if (action === "next-question") {
     const vocab = await getVocabState();
-    if (state.quizMode === "review") vocab.reviewIndex = (vocab.reviewIndex || 0) + 1;
+    if (state.quizMode === "review") vocab.reviewIndex = 0;
     else vocab.index = (vocab.index || 0) + 1;
     await writeStore("vocabulary", vocab);
     await renderPractice(state.quizMode);
