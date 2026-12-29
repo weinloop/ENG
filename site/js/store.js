@@ -60,6 +60,7 @@ export const DEFAULT_SETTINGS = {
   autoPlay: true,
   theme: "light",
   level: "B2",
+  fontScale: 100,
 };
 
 export function readSettings() {

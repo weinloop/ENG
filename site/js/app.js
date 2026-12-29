@@ -9,6 +9,7 @@ import {
   reviewCounts,
   syncReviewIds,
 } from "./review.js";
+import { adjustFontScale, normalizeFontScale } from "./font.js";
 import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
 
 const LEVELS = ["B2"];
@@ -35,6 +36,12 @@ const storageBanner = document.querySelector("#storage-banner");
 
 function applyTheme() {
   document.documentElement.dataset.theme = state.settings.theme === "dark" ? "dark" : "light";
+}
+
+function applyFontScale() {
+  const scale = normalizeFontScale(state.settings.fontScale);
+  state.settings.fontScale = scale;
+  document.documentElement.style.setProperty("--font-scale", String(scale / 100));
 }
 
 function escapeHtml(value) {
@@ -393,6 +400,15 @@ async function renderSettings() {
           <option value="dark" ${state.settings.theme === "dark" ? "selected" : ""}>Dark</option>
         </select>
       </label>
+      <div class="font-size-control">
+        <span>Font size</span>
+        <div class="font-size-actions">
+          <button type="button" class="secondary" data-action="font-smaller" ${normalizeFontScale(state.settings.fontScale) <= 70 ? "disabled" : ""}>A-</button>
+          <strong>${normalizeFontScale(state.settings.fontScale)}%</strong>
+          <button type="button" class="secondary" data-action="font-larger" ${normalizeFontScale(state.settings.fontScale) >= 200 ? "disabled" : ""}>A+</button>
+        </div>
+        <p class="muted">Default is 12 pt at 100%. Each step changes the page by 10%.</p>
+      </div>
       <div class="actions">
         <button type="submit">Save settings</button>
         <button type="button" class="secondary" data-action="clear-progress">Clear local progress</button>
@@ -404,6 +420,7 @@ async function renderSettings() {
 
 async function render() {
   applyTheme();
+  applyFontScale();
   offlineBanner.hidden = !state.usedCache;
   const parts = route();
   try {
@@ -529,6 +546,7 @@ document.addEventListener("submit", (event) => {
   state.settings.theme = form.get("theme");
   writeSettings(state.settings);
   applyTheme();
+  applyFontScale();
   renderSettings();
 });
 
@@ -545,6 +563,13 @@ document.addEventListener("click", async (event) => {
   if (action === "retry") {
     state.words = [];
     render();
+    return;
+  }
+  if (action === "font-smaller" || action === "font-larger") {
+    state.settings.fontScale = adjustFontScale(state.settings.fontScale, action === "font-larger" ? 1 : -1);
+    writeSettings(state.settings);
+    applyFontScale();
+    await renderSettings();
     return;
   }
   if (action === "open-level") {
@@ -651,6 +676,7 @@ document.addEventListener("click", async (event) => {
 window.addEventListener("hashchange", render);
 window.addEventListener("load", async () => {
   applyTheme();
+  applyFontScale();
   if ("serviceWorker" in navigator) {
     try {
       await navigator.serviceWorker.register("./sw.js");

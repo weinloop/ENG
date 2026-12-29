@@ -39,6 +39,10 @@ body {
   font-family: var(--sans);
 }
 
+html {
+  font-size: calc(12pt * var(--font-scale, 1));
+}
+
 body {
   display: flex;
   flex-direction: column;
@@ -379,6 +383,22 @@ textarea {
 .settings-form label {
   display: grid;
   gap: 6px;
+}
+
+.font-size-control {
+  display: grid;
+  gap: 8px;
+}
+
+.font-size-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.font-size-actions strong {
+  min-width: 4.5rem;
+  text-align: center;
 }
 
 .practice-card,
