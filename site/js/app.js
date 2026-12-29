@@ -9,6 +9,7 @@ import {
   reviewCounts,
   syncReviewIds,
 } from "./review.js";
+import { dailyCounts, recordDailyResult } from "./daily.js";
 import { adjustFontScale, normalizeFontScale } from "./font.js";
 import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
 
@@ -137,6 +138,18 @@ async function getVocabState() {
     );
   }
   return syncReviewIds(vocab);
+}
+
+async function readDailyStore() {
+  return (await readStore("daily", {})) || {};
+}
+
+function renderDailyStats(counts) {
+  return `
+    <p class="daily-stats" id="daily-stats">
+      Today: ${counts.correct} correct · ${counts.wrong} wrong · ${counts.skipped} skipped
+    </p>
+  `;
 }
 
 function formatWait(dueAt) {
@@ -322,6 +335,7 @@ async function renderPractice(mode = "practice") {
     await writeStore("vocabulary", vocab);
   }
   const question = currentQuestion(vocab);
+  const daily = dailyCounts(await readDailyStore());
   if (!question) {
     main.innerHTML = `
       <div class="empty">
@@ -345,6 +359,7 @@ async function renderPractice(mode = "practice") {
         <strong>Level ${escapeHtml(mode === "review" ? question.level : vocab.level)}</strong>
       </div>
       ${state.levelNotice ? `<p class="notice">${escapeHtml(state.levelNotice)}</p>` : ""}
+      ${renderDailyStats(daily)}
       <div class="stem-row">
         <p class="stem" id="quiz-stem">${blankStem(filled)}</p>
       </div>
@@ -494,6 +509,14 @@ async function checkQuiz(notSure) {
   document.querySelector("#quiz-actions").innerHTML = "";
 
   vocab.seen = [...new Set([...(vocab.seen || []), question.id])];
+  const dailyStore = recordDailyResult(
+    await readDailyStore(),
+    question.id,
+    notSure ? "skipped" : correct ? "correct" : "wrong",
+  );
+  await writeStore("daily", dailyStore);
+  const dailyStats = document.querySelector("#daily-stats");
+  if (dailyStats) dailyStats.outerHTML = renderDailyStats(dailyCounts(dailyStore));
   if (!correct) vocab.reviewSchedule = addMissedQuestion(vocab.reviewSchedule, question.id);
   else if (state.quizMode === "review") vocab.reviewSchedule = applyReviewResult(vocab.reviewSchedule, question.id, true);
   Object.assign(vocab, syncReviewIds(vocab));

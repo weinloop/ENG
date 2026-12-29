@@ -320,6 +320,12 @@ textarea {
   margin: 0;
 }
 
+.daily-stats {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .stem-row {
   display: flex;
   align-items: flex-start;
