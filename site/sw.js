@@ -1,4 +1,4 @@
-const APP_VERSION = "2026-12-29.11";
+const APP_VERSION = "2026-12-29.12";
 const AUDIO_LIMIT = 240;
 const SHELL_CACHE = `english-practice-shell-${APP_VERSION}`;
 const CONTENT_CACHE = `english-practice-content-${APP_VERSION}`;
@@ -22,7 +22,16 @@ const SHELL = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()),
+    caches.open(SHELL_CACHE).then((cache) =>
+      Promise.all(
+        SHELL.map((url) =>
+          fetch(url, { cache: "reload" }).then((response) => {
+            if (!response.ok) throw new Error("Shell cache failed");
+            return cache.put(url, response);
+          }),
+        ),
+      ),
+    ).then(() => self.skipWaiting()),
   );
 });
 
