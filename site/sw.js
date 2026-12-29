@@ -1,8 +1,8 @@
-const APP_VERSION = "2026-12-29.7";
+const APP_VERSION = "2026-12-29.8";
+const AUDIO_LIMIT = 240;
 const SHELL_CACHE = `english-practice-shell-${APP_VERSION}`;
 const CONTENT_CACHE = `english-practice-content-${APP_VERSION}`;
 const AUDIO_CACHE = `english-practice-audio-${APP_VERSION}`;
-const AUDIO_LIMIT = 80;
 
 const SHELL = [
   "./",

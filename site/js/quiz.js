@@ -3,17 +3,36 @@ function escapeRegExp(value) {
 }
 
 export function blankExample(example, word) {
-  const pattern = new RegExp(escapeRegExp(word), "i");
+  const escaped = escapeRegExp(word);
+  const pattern = word.includes(" ")
+    ? new RegExp(escaped, "i")
+    : new RegExp(`\\b${escaped}\\b`, "i");
   if (!pattern.test(example)) {
     throw new Error(`Example does not contain the target word: ${word}`);
   }
   return example.replace(pattern, "______");
 }
 
+function rotate(items, seed) {
+  if (!items.length) return items;
+  const start = seed % items.length;
+  return items.slice(start).concat(items.slice(0, start));
+}
+
+function seedFromId(id) {
+  return [...String(id)].reduce((total, char) => (total * 33 + char.charCodeAt(0)) >>> 0, 0);
+}
+
 export function pickDistractors(target, words, count = 3) {
   const others = words.filter((item) => item.id !== target.id);
-  const samePos = others.filter((item) => item.partOfSpeech === target.partOfSpeech);
-  const rest = others.filter((item) => item.partOfSpeech !== target.partOfSpeech);
+  const samePos = rotate(
+    others.filter((item) => item.partOfSpeech === target.partOfSpeech),
+    seedFromId(target.id),
+  );
+  const rest = rotate(
+    others.filter((item) => item.partOfSpeech !== target.partOfSpeech),
+    seedFromId(`${target.id}-rest`),
+  );
   return [...samePos, ...rest].slice(0, count);
 }
 

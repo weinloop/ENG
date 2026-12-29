@@ -59,7 +59,7 @@ export const DEFAULT_SETTINGS = {
   autoCheck: false,
   autoPlay: true,
   theme: "light",
-  level: "B1",
+  level: "B2",
 };
 
 export function readSettings() {

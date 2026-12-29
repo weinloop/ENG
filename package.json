@@ -6,6 +6,6 @@
     "test": "node --test tests/*.test.js",
     "serve": "python3 -m http.server 4173 --directory site",
     "audio": ".venv/bin/python scripts/generate_audio.py",
-    "content": "node scripts/build_content.js"
+    "content": "python3 scripts/build_b2_words.py && node scripts/build_content.js"
   }
 }

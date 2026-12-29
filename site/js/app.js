@@ -1,6 +1,7 @@
 import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
 
-const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const LEVELS = ["B2"];
+const PRACTICE_LEVEL = "B2";
 
 const state = {
   settings: readSettings(),
@@ -97,25 +98,18 @@ function levelCounts() {
 }
 
 async function getVocabState() {
-  return (
-    (await readStore("vocabulary", {
-      level: state.settings.level || "B1",
+  const stored = await readStore("vocabulary", null);
+  const vocab = stored || {
+      level: PRACTICE_LEVEL,
       index: 0,
       streakCorrect: 0,
       streakWrong: 0,
       review: [],
       seen: [],
       reviewIndex: 0,
-    })) || {
-      level: "B1",
-      index: 0,
-      streakCorrect: 0,
-      streakWrong: 0,
-      review: [],
-      seen: [],
-      reviewIndex: 0,
-    }
-  );
+    };
+  vocab.level = PRACTICE_LEVEL;
+  return vocab;
 }
 
 function setNotice() {
@@ -141,7 +135,7 @@ function renderError(message) {
 function renderLevelDialog() {
   if (!state.levelDialogOpen) return "";
   const counts = levelCounts();
-  const current = state.settings.level || "B1";
+  const current = PRACTICE_LEVEL;
   return `
     <div class="dialog-backdrop">
       <div class="dialog card" role="dialog" aria-labelledby="level-dialog-title">
@@ -162,7 +156,7 @@ function renderLevelDialog() {
             `,
           ).join("")}
         </div>
-        <p class="muted">The level will automatically adjust based on your results.</p>
+        <p class="muted">All published questions are Level B2.</p>
       </div>
     </div>
   `;
@@ -170,7 +164,7 @@ function renderLevelDialog() {
 
 async function renderVocabularyHome() {
   const vocab = await getVocabState();
-  const level = state.settings.level || vocab.level || "B1";
+  const level = PRACTICE_LEVEL;
   const counts = levelCounts();
   main.innerHTML = `
     ${setNotice()}
@@ -182,7 +176,6 @@ async function renderVocabularyHome() {
           <h2>Level ${escapeHtml(level)}</h2>
           <p class="muted">${counts[level] || 0} published question${counts[level] === 1 ? "" : "s"}</p>
         </div>
-        <button type="button" class="secondary" data-action="open-level">Change level</button>
       </div>
       <button type="button" data-action="continue-practice">Continue</button>
       <div class="settings-list">
@@ -208,9 +201,8 @@ async function renderVocabularyHome() {
           </label>
         </div>
       </div>
-      <p class="muted">Later questions can become easier or harder from your answers. Meanings are shown in English.</p>
+      <p class="muted">Meanings are shown in English.</p>
     </section>
-    ${renderLevelDialog()}
   `;
 }
 
@@ -259,7 +251,7 @@ async function renderPractice(mode = "practice") {
   state.quizMode = mode;
   const vocab = await getVocabState();
   if (mode === "practice") {
-    vocab.level = state.settings.level || vocab.level || "B1";
+    vocab.level = PRACTICE_LEVEL;
     await writeStore("vocabulary", vocab);
   }
   const question = currentQuestion(vocab);
