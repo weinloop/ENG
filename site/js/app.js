@@ -70,6 +70,7 @@ const state = {
   levelDialogOpen: false,
   speakWordSource: "",
   speakCalendarMonth: "",
+  speakCalendarOpen: false,
   speakLearnedDates: [],
   expanded: {},
   levelNotice: "",
@@ -823,38 +824,54 @@ function renderSpeakCalendar(dates, dateKey) {
   const month = state.speakCalendarMonth || monthKey(dateKey) || months.at(-1) || "";
   const learned = new Set(state.speakLearnedDates);
   const today = todayKey();
+  const toggle = `
+    <button type="button" class="secondary speak-calendar-toggle" data-action="toggle-speak-calendar" aria-expanded="${state.speakCalendarOpen}" aria-haspopup="dialog">
+      ${escapeHtml(dateKey || "Date")}
+    </button>
+  `;
+  if (!state.speakCalendarOpen) {
+    return `<div class="speak-calendar-bar">${toggle}</div>`;
+  }
   return `
-    <section class="speak-calendar" aria-label="Speaking dates">
-      <div class="speak-calendar-nav">
-        <button type="button" class="secondary" data-action="speak-month" data-delta="-1" ${month <= months[0] ? "disabled" : ""}>Previous</button>
-        <strong>${escapeHtml(speakMonthLabel(month))}</strong>
-        <button type="button" class="secondary" data-action="speak-month" data-delta="1" ${month >= months.at(-1) ? "disabled" : ""}>Next</button>
+    <div class="speak-calendar-bar">${toggle}</div>
+    <div class="dialog-backdrop" id="speak-calendar-dialog">
+      <div class="dialog card speak-calendar-dialog" role="dialog" aria-modal="true" aria-labelledby="speak-calendar-title">
+        <section class="speak-calendar" aria-label="Speaking dates">
+          <div class="speak-calendar-nav">
+            <button type="button" class="secondary" data-action="speak-month" data-delta="-1" ${month <= months[0] ? "disabled" : ""}>Previous</button>
+            <strong id="speak-calendar-title">${escapeHtml(speakMonthLabel(month))}</strong>
+            <button type="button" class="secondary" data-action="speak-month" data-delta="1" ${month >= months.at(-1) ? "disabled" : ""}>Next</button>
+          </div>
+          <div class="speak-calendar-weekdays" aria-hidden="true">
+            ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => `<span>${day}</span>`).join("")}
+          </div>
+          <div class="speak-calendar-grid">
+            ${calendarDays(month)
+              .map((cell) => {
+                if (!cell.date) return `<span class="speak-day empty"></span>`;
+                const available = isSpeakDateAvailable(cell.date, dates);
+                const classes = [
+                  "speak-day",
+                  available ? "" : "unavailable",
+                  cell.date === dateKey ? "selected" : "",
+                  learned.has(cell.date) ? "learned" : "",
+                  cell.date === today ? "today" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ");
+                if (!available) {
+                  return `<button type="button" class="${classes}" disabled aria-label="${escapeHtml(cell.date)} unavailable">${cell.day}</button>`;
+                }
+                return `<button type="button" class="${classes}" data-action="speak-date" data-date="${escapeHtml(cell.date)}" aria-pressed="${cell.date === dateKey}" aria-label="${escapeHtml(cell.date)}${learned.has(cell.date) ? ", learned" : ""}">${cell.day}</button>`;
+              })
+              .join("")}
+          </div>
+        </section>
+        <div class="actions dialog-actions">
+          <button type="button" class="secondary" data-action="close-speak-calendar">Close</button>
+        </div>
       </div>
-      <div class="speak-calendar-weekdays" aria-hidden="true">
-        ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => `<span>${day}</span>`).join("")}
-      </div>
-      <div class="speak-calendar-grid">
-        ${calendarDays(month)
-          .map((cell) => {
-            if (!cell.date) return `<span class="speak-day empty"></span>`;
-            const available = isSpeakDateAvailable(cell.date, dates);
-            const classes = [
-              "speak-day",
-              available ? "" : "unavailable",
-              cell.date === dateKey ? "selected" : "",
-              learned.has(cell.date) ? "learned" : "",
-              cell.date === today ? "today" : "",
-            ]
-              .filter(Boolean)
-              .join(" ");
-            if (!available) {
-              return `<button type="button" class="${classes}" disabled aria-label="${escapeHtml(cell.date)} unavailable">${cell.day}</button>`;
-            }
-            return `<button type="button" class="${classes}" data-action="speak-date" data-date="${escapeHtml(cell.date)}" aria-pressed="${cell.date === dateKey}" aria-label="${escapeHtml(cell.date)}${learned.has(cell.date) ? ", learned" : ""}">${cell.day}</button>`;
-          })
-          .join("")}
-      </div>
-    </section>
+    </div>
   `;
 }
 
@@ -1204,6 +1221,7 @@ async function render() {
     }
     state.speakWordSource = "";
     state.speakCalendarMonth = "";
+    state.speakCalendarOpen = false;
     if (parts.length === 0 || (parts[0] === "vocabulary" && parts.length === 1)) await renderVocabularyHome();
     else if (parts[0] === "vocabulary" && parts[1] === "practice") {
       state.practicePool = "all";
@@ -1340,8 +1358,14 @@ async function checkQuiz(notSure) {
 }
 
 document.addEventListener("keydown", async (event) => {
-  if (event.key !== "Escape" || !state.speakWordSource) return;
-  state.speakWordSource = "";
+  if (event.key !== "Escape") return;
+  if (state.speakWordSource) {
+    state.speakWordSource = "";
+    if (route()[0] === "speak") await renderSpeak(route()[1]);
+    return;
+  }
+  if (!state.speakCalendarOpen) return;
+  state.speakCalendarOpen = false;
   if (route()[0] === "speak") await renderSpeak(route()[1]);
 });
 
@@ -1406,6 +1430,11 @@ document.addEventListener("submit", async (event) => {
 document.addEventListener("click", async (event) => {
   if (state.speakWordSource && event.target.id === "speak-word-dialog") {
     state.speakWordSource = "";
+    await renderSpeak(route()[1]);
+    return;
+  }
+  if (state.speakCalendarOpen && event.target.id === "speak-calendar-dialog") {
+    state.speakCalendarOpen = false;
     await renderSpeak(route()[1]);
     return;
   }
@@ -1495,6 +1524,20 @@ document.addEventListener("click", async (event) => {
     await checkMeaning(true);
     return;
   }
+  if (action === "toggle-speak-calendar") {
+    state.speakWordSource = "";
+    state.speakCalendarOpen = !state.speakCalendarOpen;
+    if (state.speakCalendarOpen) {
+      state.speakCalendarMonth = monthKey(selectedSpeakDate(route()[1]));
+    }
+    await renderSpeak(route()[1]);
+    return;
+  }
+  if (action === "close-speak-calendar") {
+    state.speakCalendarOpen = false;
+    await renderSpeak(route()[1]);
+    return;
+  }
   if (action === "speak-month") {
     const dates = speakingDateList();
     const months = [...new Set(dates.map(monthKey))].sort();
@@ -1509,8 +1552,10 @@ document.addEventListener("click", async (event) => {
     const dateKey = control.dataset.date || "";
     if (!isSpeakDateAvailable(dateKey, speakingDateList())) return;
     state.speakWordSource = "";
+    state.speakCalendarOpen = false;
     state.speakCalendarMonth = monthKey(dateKey);
-    location.hash = `#/speak/${dateKey}`;
+    if (location.hash === `#/speak/${dateKey}`) await renderSpeak(dateKey);
+    else location.hash = `#/speak/${dateKey}`;
     return;
   }
   if (action === "toggle-speak-learned") {

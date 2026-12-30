@@ -835,9 +835,21 @@ textarea {
   margin: 12px 0 0;
 }
 
+.speak-calendar-bar {
+  margin: 0 0 18px;
+}
+
+.speak-calendar-toggle {
+  min-width: 148px;
+}
+
+.speak-calendar-dialog {
+  width: min(380px, 100%);
+}
+
 .speak-calendar {
   max-width: 360px;
-  margin: 0 0 18px;
+  margin: 0;
 }
 
 .speak-calendar-nav {
