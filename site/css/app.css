@@ -754,6 +754,15 @@ textarea {
   font-size: 0.9rem;
 }
 
+.story-card {
+  padding: 22px;
+}
+
+.story-card h2 {
+  font-family: var(--serif);
+  margin: 0 0 8px;
+}
+
 @media (max-width: 720px) {
   .site-header {
     flex-direction: column;

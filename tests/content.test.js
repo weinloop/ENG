@@ -23,6 +23,14 @@ test("story page includes the short story and its section headings", () => {
   assert.match(story, /The model on the night shift would keep running/);
 });
 
+test("runway story page explains how an IT startup operates", () => {
+  const story = readFileSync(new URL("../site/content/runway.html", import.meta.url), "utf8");
+  assert.match(story, /<h1 class="page-title">Runway<\/h1>/);
+  assert.match(story, /What a Startup Actually Is/);
+  assert.match(story, /Money, Metrics, and the Board/);
+  assert.match(story, /how a startup actually runs/);
+});
+
 test("vocabulary quiz has one B2 question per word and four options", () => {
   assert.equal(quiz.length, words.length);
   for (const question of quiz) {

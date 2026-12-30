@@ -227,7 +227,7 @@ async function renderVocabularyHome() {
         </div>
       </div>
       <button type="button" data-action="continue-practice">Continue</button>
-      <p><a href="#/story">Read The Night Shift Model</a></p>
+      <p><a href="#/story">Read the B2 stories</a></p>
       <div class="settings-list">
         <div class="settings-row">
           <span>Voice</span>
@@ -434,13 +434,49 @@ async function renderSettings() {
   `;
 }
 
-async function renderStory() {
-  const response = await fetch("./content/story.html");
+const STORIES = {
+  "night-shift": {
+    file: "./content/story.html",
+    lede: "An English short story about an IT technical manager learning AI. It uses the current B2 vocabulary list.",
+  },
+  runway: {
+    file: "./content/runway.html",
+    lede: "An English short story about how an IT startup finds customers, builds a product, hires a team, and watches its runway.",
+  },
+};
+
+function renderStoryHome() {
+  main.innerHTML = `
+    <p class="kicker">Reading</p>
+    <h1 class="page-title">B2 Stories</h1>
+    <p class="lede">Two English short stories that use the current B2 vocabulary list.</p>
+    <div class="card-grid">
+      <article class="card story-card">
+        <h2>The Night Shift Model</h2>
+        <p class="muted">An IT technical manager learns AI and has to decide what a model is allowed to do.</p>
+        <p><a href="#/story/night-shift">Read this story</a></p>
+      </article>
+      <article class="card story-card">
+        <h2>Runway</h2>
+        <p class="muted">Two founders start an IT company and learn how a startup actually operates.</p>
+        <p><a href="#/story/runway">Read this story</a></p>
+      </article>
+    </div>
+  `;
+}
+
+async function renderStory(storyId) {
+  const story = STORIES[storyId];
+  if (!story) {
+    renderStoryHome();
+    return;
+  }
+  const response = await fetch(story.file);
   if (!response.ok) throw new Error("The story is not available.");
   const storyHtml = await response.text();
   main.innerHTML = `
-    <p class="kicker">Reading</p>
-    <p class="lede">An English short story about an IT technical manager learning AI. It uses the current B2 vocabulary list.</p>
+    <p class="kicker"><a href="#/story">Reading</a></p>
+    <p class="lede">${escapeHtml(story.lede)}</p>
     ${storyHtml}
   `;
   const headings = [...main.querySelectorAll(".story h2")];
@@ -464,8 +500,12 @@ async function render() {
   offlineBanner.hidden = !state.usedCache;
   const parts = route();
   try {
+    if (parts[0] === "story" && parts[1]) {
+      await renderStory(parts[1]);
+      return;
+    }
     if (parts[0] === "story") {
-      await renderStory();
+      renderStoryHome();
       return;
     }
     if (!state.words.length) {
