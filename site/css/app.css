@@ -723,6 +723,37 @@ textarea {
   background: var(--paper);
 }
 
+.story {
+  width: min(68ch, 100%);
+  margin-top: 8px;
+}
+
+.story h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 36px 0 12px;
+}
+
+.story p {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.7;
+  margin: 0 0 1em;
+}
+
+.story-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 28px;
+}
+
+.story-toc .secondary {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
 @media (max-width: 720px) {
   .site-header {
     flex-direction: column;

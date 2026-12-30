@@ -15,6 +15,14 @@ test("word list contains every supplied B2 item", () => {
   assert.ok(words.every((item) => item.level === "B2"));
 });
 
+test("story page includes the short story and its section headings", () => {
+  const story = readFileSync(new URL("../site/content/story.html", import.meta.url), "utf8");
+  assert.match(story, /The Night Shift Model/);
+  assert.match(story, /Night School/);
+  assert.match(story, /The Night the Demo Failed/);
+  assert.match(story, /The model on the night shift would keep running/);
+});
+
 test("vocabulary quiz has one B2 question per word and four options", () => {
   assert.equal(quiz.length, words.length);
   for (const question of quiz) {

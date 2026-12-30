@@ -227,6 +227,7 @@ async function renderVocabularyHome() {
         </div>
       </div>
       <button type="button" data-action="continue-practice">Continue</button>
+      <p><a href="#/story">Read The Night Shift Model</a></p>
       <div class="settings-list">
         <div class="settings-row">
           <span>Voice</span>
@@ -433,12 +434,40 @@ async function renderSettings() {
   `;
 }
 
+async function renderStory() {
+  const response = await fetch("./content/story.html");
+  if (!response.ok) throw new Error("The story is not available.");
+  const storyHtml = await response.text();
+  main.innerHTML = `
+    <p class="kicker">Reading</p>
+    <p class="lede">An English short story about an IT technical manager learning AI. It uses the current B2 vocabulary list.</p>
+    ${storyHtml}
+  `;
+  const headings = [...main.querySelectorAll(".story h2")];
+  if (!headings.length) return;
+  const toc = document.createElement("nav");
+  toc.className = "story-toc";
+  toc.setAttribute("aria-label", "Story sections");
+  toc.innerHTML = headings
+    .map((heading, index) => {
+      heading.id = `story-section-${index + 1}`;
+      return `<button type="button" class="secondary" data-action="jump-story" data-target="${heading.id}">${escapeHtml(heading.textContent)}</button>`;
+    })
+    .join("");
+  const article = main.querySelector(".story");
+  article?.insertBefore(toc, article.querySelector("h2"));
+}
+
 async function render() {
   applyTheme();
   applyFontScale();
   offlineBanner.hidden = !state.usedCache;
   const parts = route();
   try {
+    if (parts[0] === "story") {
+      await renderStory();
+      return;
+    }
     if (!state.words.length) {
       const [words, vocabulary] = await Promise.all([
         loadJson("./content/words.json"),
@@ -622,6 +651,10 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "start-review") {
     location.hash = "#/review/practice";
+    return;
+  }
+  if (action === "jump-story") {
+    document.getElementById(control.dataset.target)?.scrollIntoView({ behavior: "smooth", block: "start" });
     return;
   }
   if (action === "choose-option") {
