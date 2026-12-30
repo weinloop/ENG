@@ -13,6 +13,7 @@ import { dailyCounts, recordDailyResult, todayKey } from "./daily.js";
 import { buildDailyPlan, mergeSchedule, parseDailyWords, slugWord } from "./plan.js";
 import { buildQuiz } from "./quiz.js";
 import { checkRecall, phraseItems } from "./recall.js";
+import { buildMeaningQuiz } from "./meaning.js";
 import { findStoryMatches } from "./marks.js";
 import { adjustFontScale, normalizeFontScale } from "./font.js";
 import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
@@ -40,6 +41,10 @@ const state = {
   recallIndex: 0,
   recallChecked: false,
   recallCorrect: false,
+  meaningQuestions: [],
+  meaningIndex: 0,
+  meaningChecked: false,
+  meaningSelected: "",
   markedIds: [],
   usedCache: false,
   player: new Audio(),
@@ -308,6 +313,7 @@ async function renderVocabularyHome() {
         </div>
       </div>
       <button type="button" data-action="continue-practice">Continue</button>
+      <p><a href="#/vocabulary/meaning">Choose the meaning of a word</a></p>
       <p><a href="#/vocabulary/recall">Recall the word from its English meaning</a></p>
       <p><a href="#/vocabulary/phrases">Practice phrases</a></p>
       <p><a href="#/review">Open today's review plan</a></p>
@@ -650,6 +656,111 @@ async function renderPhraseHome() {
   `;
 }
 
+async function ensureMeaningQuiz() {
+  if (state.meaningQuestions.length) return;
+  const saved = (await readStore("meaning", null)) || {};
+  state.meaningQuestions = buildMeaningQuiz(state.words);
+  state.meaningIndex = Number(saved.index) || 0;
+}
+
+function currentMeaningQuestion() {
+  const questions = state.meaningQuestions;
+  if (!questions.length) return null;
+  return questions[state.meaningIndex % questions.length];
+}
+
+function renderMeaningOption(question, option) {
+  const selected = state.meaningSelected === option;
+  const checked = state.meaningChecked;
+  const correct = option === question.answer;
+  const chosenWrong = checked && selected && !correct;
+  const showCorrect = checked && correct;
+  const mark = showCorrect ? "✓" : chosenWrong ? "✕" : "";
+  return `
+    <div class="choice ${selected ? "selected" : ""} ${showCorrect ? "correct" : ""} ${chosenWrong ? "incorrect" : ""}">
+      <button type="button" class="choice-main meaning-option" data-action="choose-meaning" data-option="${escapeHtml(option)}" ${checked ? "disabled" : ""}>
+        <span class="choice-mark ${showCorrect ? "ok" : ""} ${chosenWrong ? "bad" : ""} ${selected && !checked ? "picked" : ""}">${mark}</span>
+        <span class="choice-word">${escapeHtml(option)}</span>
+      </button>
+    </div>
+  `;
+}
+
+async function renderMeaning() {
+  await ensureMeaningQuiz();
+  const question = currentMeaningQuestion();
+  const daily = dailyCounts(await readDailyStore());
+  if (!question) {
+    main.innerHTML = `
+      <div class="empty">
+        <h1 class="page-title">Meanings</h1>
+        <p>No words are ready yet.</p>
+        <p><a href="#/vocabulary">Back to vocabulary</a></p>
+      </div>
+    `;
+    return;
+  }
+  state.meaningChecked = false;
+  state.meaningSelected = "";
+  const word = wordById(question.wordId);
+  main.innerHTML = `
+    <section class="vocab-card quiz-card">
+      <div class="vocab-top">
+        <a class="back-link" href="#/vocabulary" aria-label="Back">Back</a>
+        <strong>Meaning</strong>
+      </div>
+      ${renderDailyStats(daily)}
+      <p class="muted plan-progress">${(state.meaningIndex % state.meaningQuestions.length) + 1} / ${state.meaningQuestions.length}</p>
+      <div class="stem-row">
+        <p class="recall-prompt" id="meaning-word">${escapeHtml(question.word)}</p>
+        <button type="button" class="icon-btn" data-action="play-meaning" aria-label="Play ${escapeHtml(question.word)}">${speakerIcon()}</button>
+      </div>
+      <div class="choice-grid" id="meaning-options">
+        ${question.options.map((option) => renderMeaningOption(question, option)).join("")}
+      </div>
+      <div class="actions" id="quiz-actions">
+        <button type="button" class="secondary not-sure" data-action="meaning-unsure">I'm not sure</button>
+      </div>
+      <div id="quiz-feedback" hidden></div>
+    </section>
+  `;
+  if (word && state.settings.autoPlay) playClip(audioUrl("word", word.id), word.word);
+}
+
+async function checkMeaning(notSure) {
+  const question = currentMeaningQuestion();
+  if (!question || state.meaningChecked) return;
+  if (!notSure && !state.meaningSelected) return;
+  state.meaningChecked = true;
+  const correct = !notSure && state.meaningSelected === question.answer;
+  if (notSure) state.meaningSelected = question.answer;
+  const options = document.querySelector("#meaning-options");
+  if (options) options.innerHTML = question.options.map((option) => renderMeaningOption(question, option)).join("");
+  const dailyStore = recordDailyResult(
+    await readDailyStore(),
+    question.id,
+    notSure ? "skipped" : correct ? "correct" : "wrong",
+  );
+  await writeStore("daily", dailyStore);
+  const dailyStats = document.querySelector("#daily-stats");
+  if (dailyStats) dailyStats.outerHTML = renderDailyStats(dailyCounts(dailyStore));
+  if (!correct) {
+    const vocab = await getVocabState();
+    vocab.reviewSchedule = addMissedQuestion(vocab.reviewSchedule, question.reviewId);
+    await writeStore("vocabulary", syncReviewIds(vocab));
+  }
+  const feedback = document.querySelector("#quiz-feedback");
+  feedback.hidden = false;
+  feedback.innerHTML = `
+    <p class="${correct ? "recall-ok" : "recall-bad"}">${correct ? "Correct." : "That meaning is not right."}</p>
+    ${question.example ? `<p>${escapeHtml(question.example)}</p>` : ""}
+    <div class="actions quiz-result-actions">
+      <button type="button" data-action="next-meaning">Next</button>
+    </div>
+  `;
+  document.querySelector("#quiz-actions").innerHTML = "";
+}
+
 async function renderRecall() {
   if (!state.recallQueue.length || state.recallQueueScope !== state.recallScope) {
     await readMarkedIds();
@@ -902,6 +1013,7 @@ async function render() {
       state.recallScope = "all";
       await renderRecall();
     }
+    else if (parts[0] === "vocabulary" && parts[1] === "meaning") await renderMeaning();
     else if (parts[0] === "vocabulary" && parts[1] === "phrases" && parts[2] === "practice") {
       state.practicePool = "phrases";
       await renderPractice("practice");
@@ -1148,6 +1260,40 @@ document.addEventListener("click", async (event) => {
     else if (state.recallScope === "phrases") location.hash = "#/vocabulary/phrases/recall";
     else if (state.recallScope === "marked") location.hash = "#/story/recall";
     else location.hash = "#/vocabulary/recall";
+    return;
+  }
+  if (action === "choose-meaning") {
+    if (state.meaningChecked) return;
+    const question = currentMeaningQuestion();
+    state.meaningSelected = control.dataset.option;
+    const options = document.querySelector("#meaning-options");
+    if (options && question) options.innerHTML = question.options.map((option) => renderMeaningOption(question, option)).join("");
+    const actions = document.querySelector("#quiz-actions");
+    if (state.settings.autoCheck) {
+      await checkMeaning(false);
+    } else if (actions) {
+      actions.innerHTML = '<button type="button" data-action="check-meaning">Check</button>';
+    }
+    return;
+  }
+  if (action === "check-meaning") {
+    await checkMeaning(false);
+    return;
+  }
+  if (action === "meaning-unsure") {
+    await checkMeaning(true);
+    return;
+  }
+  if (action === "play-meaning") {
+    const question = currentMeaningQuestion();
+    const word = question && wordById(question.wordId);
+    if (word) playClip(audioUrl("word", word.id), word.word);
+    return;
+  }
+  if (action === "next-meaning") {
+    state.meaningIndex += 1;
+    await writeStore("meaning", { index: state.meaningIndex });
+    await renderMeaning();
     return;
   }
   if (action === "recall-unsure") {
