@@ -443,13 +443,17 @@ const STORIES = {
     file: "./content/runway.html",
     lede: "An English short story about how an IT startup finds customers, builds a product, hires a team, and watches its runway.",
   },
+  "eval-set": {
+    file: "./content/eval-set.html",
+    lede: "An English short story about how an AI startup finds a hospital problem, builds a model, and learns to run the company around it.",
+  },
 };
 
 function renderStoryHome() {
   main.innerHTML = `
     <p class="kicker">Reading</p>
     <h1 class="page-title">B2 Stories</h1>
-    <p class="lede">Two English short stories that use the current B2 vocabulary list.</p>
+    <p class="lede">Three English short stories that use the current B2 vocabulary list.</p>
     <div class="card-grid">
       <article class="card story-card">
         <h2>The Night Shift Model</h2>
@@ -460,6 +464,11 @@ function renderStoryHome() {
         <h2>Runway</h2>
         <p class="muted">Two founders start an IT company and learn how a startup actually operates.</p>
         <p><a href="#/story/runway">Read this story</a></p>
+      </article>
+      <article class="card story-card">
+        <h2>The Eval Set</h2>
+        <p class="muted">An AI startup learns to draft hospital discharge notes and keep a human signature on every decision.</p>
+        <p><a href="#/story/eval-set">Read this story</a></p>
       </article>
     </div>
   `;

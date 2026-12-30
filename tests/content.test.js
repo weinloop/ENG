@@ -18,17 +18,30 @@ test("word list contains every supplied B2 item", () => {
 test("story page includes the short story and its section headings", () => {
   const story = readFileSync(new URL("../site/content/story.html", import.meta.url), "utf8");
   assert.match(story, /The Night Shift Model/);
+  assert.match(story, /Angenla had managed the IT department/);
   assert.match(story, /Night School/);
   assert.match(story, /The Night the Demo Failed/);
   assert.match(story, /The model on the night shift would keep running/);
+  assert.doesNotMatch(story, /Lin Hao/);
 });
 
 test("runway story page explains how an IT startup operates", () => {
   const story = readFileSync(new URL("../site/content/runway.html", import.meta.url), "utf8");
   assert.match(story, /<h1 class="page-title">Runway<\/h1>/);
+  assert.match(story, /Angenla had spent six years/);
   assert.match(story, /What a Startup Actually Is/);
   assert.match(story, /Money, Metrics, and the Board/);
   assert.match(story, /how a startup actually runs/);
+});
+
+test("eval set story page explains how an AI startup operates", () => {
+  const story = readFileSync(new URL("../site/content/eval-set.html", import.meta.url), "utf8");
+  assert.match(story, /<h1 class="page-title">The Eval Set<\/h1>/);
+  assert.match(story, /Angenla had spent eight years/);
+  assert.match(story, /Data Is Not a Download/);
+  assert.match(story, /The Week the Draft Failed/);
+  assert.match(story, /the evaluation set could wait/);
+  assert.doesNotMatch(story, /Hannah/);
 });
 
 test("vocabulary quiz has one B2 question per word and four options", () => {
