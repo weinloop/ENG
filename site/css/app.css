@@ -806,6 +806,29 @@ textarea {
   margin: 0 0 8px;
 }
 
+.speak-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.speak-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.speak-list p,
+.speak-passage {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
 .recall-prompt {
   font-family: var(--serif);
   font-size: 1.25rem;

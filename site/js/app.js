@@ -14,6 +14,7 @@ import { buildDailyPlan, mergeSchedule, parseDailyWords, slugWord } from "./plan
 import { buildQuiz } from "./quiz.js";
 import { checkRecall, phraseItems } from "./recall.js";
 import { buildMeaningQuiz } from "./meaning.js";
+import { buildFallbackPack, packForDate, wordCount } from "./speak.js";
 import { findStoryMatches } from "./marks.js";
 import { adjustFontScale, normalizeFontScale } from "./font.js";
 import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
@@ -27,6 +28,7 @@ const state = {
   publishedWords: [],
   publishedQuestions: [],
   schedule: { groups: [] },
+  speaking: { packs: [] },
   localWords: [],
   localGroups: [],
   vocabulary: { questions: [] },
@@ -316,6 +318,7 @@ async function renderVocabularyHome() {
       <p><a href="#/vocabulary/meaning">Choose the meaning of a word</a></p>
       <p><a href="#/vocabulary/recall">Recall the word from its English meaning</a></p>
       <p><a href="#/vocabulary/phrases">Practice phrases</a></p>
+      <p><a href="#/speak">Practice today's spoken English</a></p>
       <p><a href="#/review">Open today's review plan</a></p>
       <p><a href="#/story">Read the B2 stories</a></p>
       <div class="settings-list">
@@ -761,6 +764,59 @@ async function checkMeaning(notSure) {
   document.querySelector("#quiz-actions").innerHTML = "";
 }
 
+function speakingPackForToday() {
+  const dateKey = todayKey();
+  const authored = packForDate(state.speaking.packs, dateKey);
+  if (authored) return authored;
+  const group = currentGroups().find((item) => item.date === dateKey);
+  if (!group) return null;
+  const words = group.words
+    .map((source) => state.words.find((item) => item.source.toLowerCase() === source.toLowerCase()))
+    .filter(Boolean);
+  return words.length ? buildFallbackPack(dateKey, words) : null;
+}
+
+async function renderSpeak() {
+  const pack = speakingPackForToday();
+  if (!pack) {
+    main.innerHTML = `
+      <h1 class="page-title">Today's speaking</h1>
+      <section class="card vocab-start">
+        <p>No word group is saved for ${escapeHtml(todayKey())} yet.</p>
+        <p><a href="#/review/add">Add today's 10 words</a></p>
+      </section>
+    `;
+    return;
+  }
+  main.innerHTML = `
+    <h1 class="page-title">Today's speaking</h1>
+    <p class="lede">${escapeHtml(pack.date)} · ${pack.words.map((word) => escapeHtml(word)).join(" · ")}</p>
+    <section class="card vocab-start">
+      <h2>Five spoken sentences</h2>
+      <ol class="speak-list">
+        ${pack.sentences
+          .map(
+            (sentence, index) => `
+              <li>
+                <p>${escapeHtml(sentence)}</p>
+                <button type="button" class="icon-btn" data-action="play-speak" data-kind="sentence" data-index="${index}" aria-label="Play sentence ${index + 1}">${speakerIcon()}</button>
+              </li>
+            `,
+          )
+          .join("")}
+      </ol>
+    </section>
+    <section class="card vocab-start">
+      <div class="toolbar">
+        <h2>Short passage</h2>
+        <button type="button" class="icon-btn" data-action="play-speak" data-kind="passage" aria-label="Play passage">${speakerIcon()}</button>
+      </div>
+      <p class="speak-passage">${escapeHtml(pack.passage)}</p>
+      <p class="muted">${wordCount(pack.passage)} words. Listen once, then say it back.</p>
+    </section>
+  `;
+}
+
 async function renderRecall() {
   if (!state.recallQueue.length || state.recallQueueScope !== state.recallScope) {
     await readMarkedIds();
@@ -981,14 +1037,16 @@ async function render() {
   const parts = route();
   try {
     if (!state.publishedWords.length) {
-      const [words, vocabulary, schedule] = await Promise.all([
+      const [words, vocabulary, schedule, speaking] = await Promise.all([
         loadJson("./content/words.json"),
         loadJson("./content/vocabulary.json"),
         loadJson("./content/schedule.json"),
+        loadJson("./content/speaking.json"),
       ]);
       state.publishedWords = words.words || [];
       state.publishedQuestions = vocabulary.questions || [];
       state.schedule = schedule;
+      state.speaking = speaking;
       await hydrateLexicon();
     }
     if (parts[0] === "story" && parts[1] === "recall") {
@@ -1002,6 +1060,10 @@ async function render() {
     }
     if (parts[0] === "story") {
       renderStoryHome();
+      return;
+    }
+    if (parts[0] === "speak") {
+      await renderSpeak();
       return;
     }
     if (parts.length === 0 || (parts[0] === "vocabulary" && parts.length === 1)) await renderVocabularyHome();
@@ -1282,6 +1344,15 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "meaning-unsure") {
     await checkMeaning(true);
+    return;
+  }
+  if (action === "play-speak") {
+    const pack = speakingPackForToday();
+    if (!pack) return;
+    const text = control.dataset.kind === "passage" ? pack.passage : pack.sentences[Number(control.dataset.index)];
+    const voice = state.settings.voice === "emma" ? "emma" : "andrew";
+    const file = control.dataset.kind === "passage" ? `${pack.date}-passage` : `${pack.date}-s${Number(control.dataset.index) + 1}`;
+    playClip(`./audio/${voice}/speaking/${file}.mp3`, text);
     return;
   }
   if (action === "play-meaning") {

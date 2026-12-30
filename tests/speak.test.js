@@ -1,0 +1,38 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { buildFallbackPack, packForDate, wordCount } from "../site/js/speak.js";
+
+const schedule = JSON.parse(readFileSync(new URL("../site/content/schedule.json", import.meta.url)));
+const speaking = JSON.parse(readFileSync(new URL("../site/content/speaking.json", import.meta.url)));
+
+test("every dated word group has five spoken sentences and a 50 to 60 word passage", () => {
+  assert.equal(speaking.packs.length, schedule.groups.length);
+  for (const group of schedule.groups) {
+    const pack = speaking.packs.find((item) => item.date === group.date);
+    assert.ok(pack, group.date);
+    assert.deepEqual(pack.words, group.words);
+    assert.equal(pack.sentences.length, 5);
+    const count = wordCount(pack.passage);
+    assert.ok(count >= 50 && count <= 60, `${group.date} has ${count} words`);
+  }
+});
+
+test("a newly added day can fall back to that day's example sentences", () => {
+  const pack = buildFallbackPack("2026-12-31", [
+    { word: "alpha", source: "alpha", example: "Please check the alpha file before lunch." },
+    { word: "beta", source: "beta", example: "The beta note is ready." },
+  ]);
+  assert.equal(pack.fallback, true);
+  assert.equal(pack.sentences.length, 5);
+  assert.equal(packForDate([pack], "2026-12-31").date, "2026-12-31");
+  assert.ok(wordCount(pack.passage) > 0);
+});
+
+test("today's speaking pack uses the day's new words", () => {
+  const pack = speaking.packs.find((item) => item.date === "2026-12-30");
+  const text = `${pack.passage} ${pack.sentences.join(" ")}`.toLowerCase();
+  for (const word of ["ransom", "monetary", "audit", "elevate", "wrap", "liable", "in time", "chaos", "set out", "authority"]) {
+    assert.equal(text.includes(word), true, word);
+  }
+});
