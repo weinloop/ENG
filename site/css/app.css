@@ -806,6 +806,21 @@ textarea {
   margin: 0 0 8px;
 }
 
+.speak-date {
+  display: grid;
+  gap: 8px;
+  max-width: 280px;
+  margin: 0 0 16px;
+}
+
+.speak-date select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
 .speak-list {
   list-style: none;
   padding: 0;

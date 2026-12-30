@@ -6,6 +6,24 @@ export function packForDate(packs, dateKey) {
   return (packs || []).find((item) => item.date === dateKey) || null;
 }
 
+export function speakingDates(packs, groups) {
+  const dates = new Set();
+  for (const pack of packs || []) {
+    if (pack?.date) dates.add(pack.date);
+  }
+  for (const group of groups || []) {
+    if (group?.date) dates.add(group.date);
+  }
+  return [...dates].sort((left, right) => right.localeCompare(left));
+}
+
+export function resolveSpeakDate(requested, dates, today) {
+  const list = dates || [];
+  if (requested && list.includes(requested)) return requested;
+  if (today && list.includes(today)) return today;
+  return list[0] || "";
+}
+
 export function buildFallbackPack(dateKey, words) {
   const items = (words || []).slice(0, 10);
   const sentences = items.slice(0, 5).map((item) => item.example || `Please use ${item.word} in a short sentence.`);

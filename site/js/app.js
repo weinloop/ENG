@@ -14,7 +14,7 @@ import { buildDailyPlan, mergeSchedule, parseDailyWords, slugWord } from "./plan
 import { buildQuiz } from "./quiz.js";
 import { checkRecall, phraseItems } from "./recall.js";
 import { buildMeaningQuiz } from "./meaning.js";
-import { buildFallbackPack, packForDate, wordCount } from "./speak.js";
+import { buildFallbackPack, packForDate, resolveSpeakDate, speakingDates, wordCount } from "./speak.js";
 import { findStoryMatches } from "./marks.js";
 import { adjustFontScale, normalizeFontScale } from "./font.js";
 import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
@@ -764,8 +764,11 @@ async function checkMeaning(notSure) {
   document.querySelector("#quiz-actions").innerHTML = "";
 }
 
-function speakingPackForToday() {
-  const dateKey = todayKey();
+function speakingDateList() {
+  return speakingDates(state.speaking.packs, currentGroups());
+}
+
+function speakingPackForDate(dateKey) {
   const authored = packForDate(state.speaking.packs, dateKey);
   if (authored) return authored;
   const group = currentGroups().find((item) => item.date === dateKey);
@@ -776,20 +779,43 @@ function speakingPackForToday() {
   return words.length ? buildFallbackPack(dateKey, words) : null;
 }
 
-async function renderSpeak() {
-  const pack = speakingPackForToday();
+function selectedSpeakDate(requested) {
+  return resolveSpeakDate(requested, speakingDateList(), todayKey());
+}
+
+async function renderSpeak(requestedDate) {
+  const dates = speakingDateList();
+  const dateKey = selectedSpeakDate(requestedDate);
+  const pack = dateKey ? speakingPackForDate(dateKey) : null;
+  const datePicker = dates.length
+    ? `
+      <label class="speak-date">
+        Date
+        <select data-speak-date>
+          ${dates
+            .map((date) => {
+              const label = date === todayKey() ? `${date} · today` : date;
+              return `<option value="${escapeHtml(date)}" ${date === dateKey ? "selected" : ""}>${escapeHtml(label)}</option>`;
+            })
+            .join("")}
+        </select>
+      </label>
+    `
+    : "";
   if (!pack) {
     main.innerHTML = `
-      <h1 class="page-title">Today's speaking</h1>
+      <h1 class="page-title">Speaking practice</h1>
+      ${datePicker}
       <section class="card vocab-start">
-        <p>No word group is saved for ${escapeHtml(todayKey())} yet.</p>
+        <p>No speaking pack is saved for ${escapeHtml(dateKey || todayKey())} yet.</p>
         <p><a href="#/review/add">Add today's 10 words</a></p>
       </section>
     `;
     return;
   }
   main.innerHTML = `
-    <h1 class="page-title">Today's speaking</h1>
+    <h1 class="page-title">Speaking practice</h1>
+    ${datePicker}
     <p class="lede">${escapeHtml(pack.date)} · ${pack.words.map((word) => escapeHtml(word)).join(" · ")}</p>
     <section class="card vocab-start">
       <h2>Five spoken sentences</h2>
@@ -1063,7 +1089,7 @@ async function render() {
       return;
     }
     if (parts[0] === "speak") {
-      await renderSpeak();
+      await renderSpeak(parts[1]);
       return;
     }
     if (parts.length === 0 || (parts[0] === "vocabulary" && parts.length === 1)) await renderVocabularyHome();
@@ -1202,6 +1228,10 @@ async function checkQuiz(notSure) {
 }
 
 document.addEventListener("change", async (event) => {
+  if (event.target.matches("[data-speak-date]")) {
+    location.hash = `#/speak/${event.target.value}`;
+    return;
+  }
   const setting = event.target.dataset.setting;
   if (!setting) return;
   let value = event.target.type === "checkbox" ? event.target.checked : event.target.value;
@@ -1347,7 +1377,7 @@ document.addEventListener("click", async (event) => {
     return;
   }
   if (action === "play-speak") {
-    const pack = speakingPackForToday();
+    const pack = speakingPackForDate(selectedSpeakDate(route()[1]));
     if (!pack) return;
     const text = control.dataset.kind === "passage" ? pack.passage : pack.sentences[Number(control.dataset.index)];
     const voice = state.settings.voice === "emma" ? "emma" : "andrew";

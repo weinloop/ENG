@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildFallbackPack, packForDate, wordCount } from "../site/js/speak.js";
+import { buildFallbackPack, packForDate, resolveSpeakDate, speakingDates, wordCount } from "../site/js/speak.js";
 
 const schedule = JSON.parse(readFileSync(new URL("../site/content/schedule.json", import.meta.url)));
 const speaking = JSON.parse(readFileSync(new URL("../site/content/speaking.json", import.meta.url)));
@@ -27,6 +27,25 @@ test("a newly added day can fall back to that day's example sentences", () => {
   assert.equal(pack.sentences.length, 5);
   assert.equal(packForDate([pack], "2026-12-31").date, "2026-12-31");
   assert.ok(wordCount(pack.passage) > 0);
+});
+
+test("speaking dates include every authored day and any later local group", () => {
+  const dates = speakingDates(speaking.packs, [
+    { date: "2026-12-31", words: ["alpha"] },
+    { date: "2026-12-30", words: ["ransom"] },
+  ]);
+  assert.equal(dates[0], "2026-12-31");
+  assert.equal(dates[1], "2026-12-30");
+  assert.equal(dates.at(-1), "2026-10-29");
+  assert.equal(dates.length, speaking.packs.length + 1);
+});
+
+test("the speak page opens the requested date, then today, then the newest date", () => {
+  const dates = ["2026-12-31", "2026-12-30", "2026-12-29"];
+  assert.equal(resolveSpeakDate("2026-12-29", dates, "2026-12-30"), "2026-12-29");
+  assert.equal(resolveSpeakDate("", dates, "2026-12-30"), "2026-12-30");
+  assert.equal(resolveSpeakDate("2026-01-01", dates, "2026-12-30"), "2026-12-30");
+  assert.equal(resolveSpeakDate("", dates, "2027-01-01"), "2026-12-31");
 });
 
 test("today's speaking pack uses the day's new words", () => {
