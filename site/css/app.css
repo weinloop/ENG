@@ -835,6 +835,35 @@ textarea {
   margin: 12px 0 0;
 }
 
+.word-pictogram-wrap {
+  flex: 0 0 96px;
+  width: 96px;
+  height: 96px;
+  color: var(--accent);
+}
+
+.word-pictogram {
+  display: block;
+  width: 96px;
+  height: 96px;
+}
+
+.meaning-stem {
+  align-items: center;
+}
+
+.speak-word-detail {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+
+.speak-word-detail .definition,
+.speak-word-detail .speak-example {
+  margin-top: 0;
+}
+
 .speak-calendar-bar {
   margin: 0 0 18px;
 }

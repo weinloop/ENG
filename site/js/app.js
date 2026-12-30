@@ -14,6 +14,7 @@ import { buildDailyPlan, mergeSchedule, parseDailyWords, slugWord } from "./plan
 import { buildQuiz } from "./quiz.js";
 import { checkRecall, phraseItems } from "./recall.js";
 import { buildMeaningQuiz } from "./meaning.js";
+import { pictogramSvg } from "./pictogram.js";
 import {
   buildFallbackPack,
   calendarDays,
@@ -88,6 +89,11 @@ function applyFontScale() {
   const scale = normalizeFontScale(state.settings.fontScale);
   state.settings.fontScale = scale;
   document.documentElement.style.setProperty("--font-scale", String(scale / 100));
+}
+
+function renderWordPictogram(word) {
+  const svg = pictogramSvg(word);
+  return svg ? `<div class="word-pictogram-wrap">${svg}</div>` : "";
 }
 
 function escapeHtml(value) {
@@ -734,7 +740,8 @@ async function renderMeaning() {
       </div>
       ${renderDailyStats(daily)}
       <p class="muted plan-progress">${(state.meaningIndex % state.meaningQuestions.length) + 1} / ${state.meaningQuestions.length}</p>
-      <div class="stem-row">
+      <div class="stem-row meaning-stem">
+        ${renderWordPictogram(question.word)}
         <p class="recall-prompt" id="meaning-word">${escapeHtml(question.word)}</p>
         <button type="button" class="icon-btn" data-action="play-meaning" aria-label="Play ${escapeHtml(question.word)}">${speakerIcon()}</button>
       </div>
@@ -910,8 +917,13 @@ function renderSpeakWordDialog() {
         <div class="toolbar">
           <h2 id="speak-word-title">${escapeHtml(word.source || word.word)}</h2>
         </div>
-        <p class="definition">${escapeHtml(word.definition)}</p>
-        <p class="speak-example">${escapeHtml(word.example)}</p>
+        <div class="speak-word-detail">
+          ${renderWordPictogram(word.source || word.word)}
+          <div>
+            <p class="definition">${escapeHtml(word.definition)}</p>
+            <p class="speak-example">${escapeHtml(word.example)}</p>
+          </div>
+        </div>
         <div class="actions dialog-actions">
           <button type="button" class="secondary" data-action="close-speak-word">Close</button>
         </div>
