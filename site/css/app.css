@@ -800,6 +800,78 @@ textarea {
   margin: 0 0 8px;
 }
 
+.recall-prompt {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin: 8px 0 18px;
+}
+
+.recall-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.recall-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+.recall-ok {
+  color: var(--ok);
+}
+
+.recall-bad {
+  color: var(--warn);
+}
+
+.marked-panel {
+  margin: 16px 0 24px;
+}
+
+.marked-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.marked-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.marked-list span {
+  grid-column: 1;
+  color: var(--muted);
+}
+
+.story-word {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted var(--accent);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.story-word.marked {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-bottom-style: solid;
+}
+
 @media (max-width: 720px) {
   .site-header {
     flex-direction: column;

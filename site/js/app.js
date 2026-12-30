@@ -12,6 +12,8 @@ import {
 import { dailyCounts, recordDailyResult, todayKey } from "./daily.js";
 import { buildDailyPlan, mergeSchedule, parseDailyWords, slugWord } from "./plan.js";
 import { buildQuiz } from "./quiz.js";
+import { checkRecall, phraseItems } from "./recall.js";
+import { findStoryMatches } from "./marks.js";
 import { adjustFontScale, normalizeFontScale } from "./font.js";
 import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
 
@@ -30,6 +32,15 @@ const state = {
   planQueue: [],
   planIndex: 0,
   planTitle: "",
+  practicePool: "all",
+  phraseIndex: 0,
+  recallScope: "all",
+  recallQueue: [],
+  recallQueueScope: "",
+  recallIndex: 0,
+  recallChecked: false,
+  recallCorrect: false,
+  markedIds: [],
   usedCache: false,
   player: new Audio(),
   selectedOption: "",
@@ -119,7 +130,25 @@ function wordByText(text) {
 }
 
 function questionsForLevel(level) {
-  return state.vocabulary.questions.filter((item) => item.level === level);
+  const questions = state.vocabulary.questions.filter((item) => item.level === level);
+  if (state.practicePool !== "phrases") return questions;
+  const phraseIds = new Set(phraseItems(state.words).map((item) => item.id));
+  return questions.filter((item) => phraseIds.has(item.wordId));
+}
+
+function wordById(id) {
+  return state.words.find((item) => item.id === id) || null;
+}
+
+async function readMarkedIds() {
+  const saved = await readStore("marks", { ids: [] });
+  state.markedIds = Array.isArray(saved?.ids) ? saved.ids : [];
+  return state.markedIds;
+}
+
+async function writeMarkedIds(ids) {
+  state.markedIds = [...new Set(ids)];
+  return writeStore("marks", { ids: state.markedIds });
 }
 
 function questionForSource(source) {
@@ -279,6 +308,8 @@ async function renderVocabularyHome() {
         </div>
       </div>
       <button type="button" data-action="continue-practice">Continue</button>
+      <p><a href="#/vocabulary/recall">Recall the word from its English meaning</a></p>
+      <p><a href="#/vocabulary/phrases">Practice phrases</a></p>
       <p><a href="#/review">Open today's review plan</a></p>
       <p><a href="#/story">Read the B2 stories</a></p>
       <div class="settings-list">
@@ -324,7 +355,8 @@ function currentQuestion(vocab) {
   if (!pool.length) return null;
   const unseen = pool.filter((item) => !(vocab.seen || []).includes(item.id));
   const source = unseen.length ? unseen : pool;
-  return source[(vocab.index || 0) % source.length];
+  const index = state.practicePool === "phrases" ? state.phraseIndex || 0 : vocab.index || 0;
+  return source[index % source.length];
 }
 
 function speakerIcon() {
@@ -419,8 +451,8 @@ async function renderPractice(mode = "practice") {
   main.innerHTML = `
     <section class="vocab-card quiz-card">
       <div class="vocab-top">
-        <a class="back-link" href="${mode === "plan" || mode === "review" ? "#/review" : "#/vocabulary"}" aria-label="Back">Back</a>
-        <strong>${mode === "plan" ? escapeHtml(state.planTitle) : `Level ${escapeHtml(mode === "review" ? question.level : vocab.level)}`}</strong>
+        <a class="back-link" href="${mode === "plan" || mode === "review" ? "#/review" : state.practicePool === "phrases" ? "#/vocabulary/phrases" : "#/vocabulary"}" aria-label="Back">Back</a>
+        <strong>${mode === "plan" ? escapeHtml(state.planTitle) : state.practicePool === "phrases" ? "Phrases" : `Level ${escapeHtml(mode === "review" ? question.level : vocab.level)}`}</strong>
       </div>
       ${state.levelNotice ? `<p class="notice">${escapeHtml(state.levelNotice)}</p>` : ""}
       ${renderDailyStats(daily)}
@@ -461,7 +493,10 @@ async function renderReviewHome() {
       <p>New words first, then yesterday, 3 days ago, 7 days ago, 14 days ago, and one older group.</p>
       ${
         plannedIds.length
-          ? '<button type="button" data-action="start-plan" data-slot="all">Start today\'s review</button>'
+          ? `<div class="actions">
+              <button type="button" data-action="start-plan" data-slot="all">Start today's review</button>
+              <button type="button" class="secondary" data-action="start-recall" data-scope="plan">Recall today's words</button>
+            </div>`
           : ""
       }
       <div class="plan-list">
@@ -582,6 +617,180 @@ async function renderSettings() {
   `;
 }
 
+function recallBackHref() {
+  if (state.recallScope === "plan") return "#/review";
+  if (state.recallScope === "phrases") return "#/vocabulary/phrases";
+  if (state.recallScope === "marked") return "#/story";
+  return "#/vocabulary";
+}
+
+function buildRecallQueue(scope) {
+  if (scope === "phrases") return phraseItems(state.words).map((item) => item.id);
+  if (scope === "marked") return state.markedIds.filter((id) => wordById(id));
+  if (scope === "plan") {
+    const plan = buildDailyPlan(currentGroups(), todayKey());
+    return plan.slots.flatMap((slot) => slot.words.map((source) => state.words.find((item) => item.source === source)?.id).filter(Boolean));
+  }
+  return state.words.map((item) => item.id);
+}
+
+async function renderPhraseHome() {
+  const phrases = phraseItems(state.words);
+  main.innerHTML = `
+    <p class="kicker"><a href="#/vocabulary">Vocabulary</a></p>
+    <h1 class="page-title">Phrases</h1>
+    <section class="card vocab-start">
+      <p>${phrases.length} phrases and phrasal verbs from the current list.</p>
+      <div class="actions">
+        <button type="button" data-action="start-phrase-practice">Choose the phrase</button>
+        <button type="button" class="secondary" data-action="start-recall" data-scope="phrases">Recall the phrase</button>
+      </div>
+      <p class="plan-words">${phrases.map((item) => escapeHtml(item.word)).join(" · ")}</p>
+    </section>
+  `;
+}
+
+async function renderRecall() {
+  if (!state.recallQueue.length || state.recallQueueScope !== state.recallScope) {
+    await readMarkedIds();
+    state.recallQueue = buildRecallQueue(state.recallScope);
+    state.recallQueueScope = state.recallScope;
+    state.recallIndex = 0;
+  }
+  const word = wordById(state.recallQueue[state.recallIndex]);
+  const daily = dailyCounts(await readDailyStore());
+  if (!word) {
+    main.innerHTML = `
+      <div class="empty">
+        <h1 class="page-title">Recall</h1>
+        <p>${state.recallScope === "marked" ? "No marked words yet. Click a word in a story to mark it." : "No words are ready for recall."}</p>
+        <p><a href="${recallBackHref()}">Back</a></p>
+      </div>
+    `;
+    return;
+  }
+  state.recallChecked = false;
+  main.innerHTML = `
+    <section class="vocab-card quiz-card">
+      <div class="vocab-top">
+        <a class="back-link" href="${recallBackHref()}" aria-label="Back">Back</a>
+        <strong>Recall</strong>
+      </div>
+      ${renderDailyStats(daily)}
+      <p class="muted plan-progress">${state.recallIndex + 1} / ${state.recallQueue.length}</p>
+      <p class="kicker">English meaning</p>
+      <p class="recall-prompt">${escapeHtml(word.definition)}</p>
+      <form id="recall-form" class="recall-form">
+        <label>Type the word or phrase
+          <input name="answer" autocomplete="off" spellcheck="false" />
+        </label>
+        <div class="actions" id="quiz-actions">
+          <button type="submit">Check</button>
+          <button type="button" class="secondary not-sure" data-action="recall-unsure">I'm not sure</button>
+        </div>
+      </form>
+      <div id="quiz-feedback" hidden></div>
+    </section>
+  `;
+  main.querySelector("input[name='answer']")?.focus();
+}
+
+async function finishRecall(notSure) {
+  const word = wordById(state.recallQueue[state.recallIndex]);
+  if (!word || state.recallChecked) return;
+  const input = main.querySelector("#recall-form input[name='answer']");
+  const typed = input ? input.value : "";
+  if (!notSure && !typed.trim()) return;
+  const result = checkRecall(typed, word);
+  const correct = !notSure && result.correct;
+  state.recallChecked = true;
+  state.recallCorrect = correct;
+  if (input) {
+    input.value = word.word;
+    input.disabled = true;
+  }
+  const question = questionForSource(word.source);
+  const dailyStore = recordDailyResult(
+    await readDailyStore(),
+    `recall-${word.id}`,
+    notSure ? "skipped" : correct ? "correct" : "wrong",
+  );
+  await writeStore("daily", dailyStore);
+  const dailyStats = document.querySelector("#daily-stats");
+  if (dailyStats) dailyStats.outerHTML = renderDailyStats(dailyCounts(dailyStore));
+  if (question && !correct) {
+    const vocab = await getVocabState();
+    vocab.reviewSchedule = addMissedQuestion(vocab.reviewSchedule, question.id);
+    await writeStore("vocabulary", syncReviewIds(vocab));
+  }
+  const feedback = document.querySelector("#quiz-feedback");
+  feedback.hidden = false;
+  feedback.innerHTML = `
+    <p class="${correct ? "recall-ok" : "recall-bad"}">${correct ? "Correct." : `Answer: ${escapeHtml(word.word)}`}</p>
+    <p>${escapeHtml(word.example)}</p>
+    <div class="actions quiz-result-actions">
+      <button type="button" class="icon-btn" data-action="play-recall" aria-label="Play ${escapeHtml(word.word)}">${speakerIcon()}</button>
+      <button type="button" data-action="next-recall">Next</button>
+    </div>
+  `;
+  document.querySelector("#quiz-actions").innerHTML = "";
+}
+
+function annotateStory(article, marked) {
+  const markedSet = new Set(marked);
+  const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    if (node.parentElement?.closest("button, a, .story-toc")) continue;
+    const matches = findStoryMatches(node.textContent, state.words);
+    if (!matches.length) continue;
+    const fragment = document.createDocumentFragment();
+    let cursor = 0;
+    for (const match of matches) {
+      if (match.start > cursor) fragment.append(node.textContent.slice(cursor, match.start));
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `story-word${markedSet.has(match.id) ? " marked" : ""}`;
+      button.dataset.action = "toggle-mark";
+      button.dataset.wordId = match.id;
+      button.textContent = node.textContent.slice(match.start, match.end);
+      fragment.append(button);
+      cursor = match.end;
+    }
+    if (cursor < node.textContent.length) fragment.append(node.textContent.slice(cursor));
+    node.parentNode.replaceChild(fragment, node);
+  }
+}
+
+function renderMarkedPanel() {
+  const words = state.markedIds.map((id) => wordById(id)).filter(Boolean);
+  return `
+    <section class="card marked-panel" id="marked-panel">
+      <h2>Marked words</h2>
+      <p class="muted">Click a word in the story to mark it. Click it again to remove the mark.</p>
+      ${
+        words.length
+          ? `<ul class="marked-list">${words
+              .map(
+                (word) => `
+                  <li>
+                    <strong>${escapeHtml(word.word)}</strong>
+                    <span>${escapeHtml(word.definition)}</span>
+                    <button type="button" class="secondary" data-action="toggle-mark" data-word-id="${escapeHtml(word.id)}">Remove</button>
+                  </li>
+                `,
+              )
+              .join("")}</ul>
+            <div class="actions">
+              <button type="button" data-action="start-recall" data-scope="marked">Recall marked words</button>
+            </div>`
+          : "<p>No words marked yet.</p>"
+      }
+    </section>
+  `;
+}
+
 const STORIES = {
   "night-shift": {
     file: "./content/story.html",
@@ -631,11 +840,15 @@ async function renderStory(storyId) {
   const response = await fetch(story.file);
   if (!response.ok) throw new Error("The story is not available.");
   const storyHtml = await response.text();
+  const marked = await readMarkedIds();
   main.innerHTML = `
     <p class="kicker"><a href="#/story">Reading</a></p>
     <p class="lede">${escapeHtml(story.lede)}</p>
+    ${renderMarkedPanel()}
     ${storyHtml}
   `;
+  const article = main.querySelector(".story");
+  if (article) annotateStory(article, marked);
   const headings = [...main.querySelectorAll(".story h2")];
   if (!headings.length) return;
   const toc = document.createElement("nav");
@@ -647,7 +860,6 @@ async function renderStory(storyId) {
       return `<button type="button" class="secondary" data-action="jump-story" data-target="${heading.id}">${escapeHtml(heading.textContent)}</button>`;
     })
     .join("");
-  const article = main.querySelector(".story");
   article?.insertBefore(toc, article.querySelector("h2"));
 }
 
@@ -657,14 +869,6 @@ async function render() {
   offlineBanner.hidden = !state.usedCache;
   const parts = route();
   try {
-    if (parts[0] === "story" && parts[1]) {
-      await renderStory(parts[1]);
-      return;
-    }
-    if (parts[0] === "story") {
-      renderStoryHome();
-      return;
-    }
     if (!state.publishedWords.length) {
       const [words, vocabulary, schedule] = await Promise.all([
         loadJson("./content/words.json"),
@@ -676,10 +880,43 @@ async function render() {
       state.schedule = schedule;
       await hydrateLexicon();
     }
+    if (parts[0] === "story" && parts[1] === "recall") {
+      state.recallScope = "marked";
+      await renderRecall();
+      return;
+    }
+    if (parts[0] === "story" && parts[1]) {
+      await renderStory(parts[1]);
+      return;
+    }
+    if (parts[0] === "story") {
+      renderStoryHome();
+      return;
+    }
     if (parts.length === 0 || (parts[0] === "vocabulary" && parts.length === 1)) await renderVocabularyHome();
-    else if (parts[0] === "vocabulary" && parts[1] === "practice") await renderPractice("practice");
+    else if (parts[0] === "vocabulary" && parts[1] === "practice") {
+      state.practicePool = "all";
+      await renderPractice("practice");
+    }
+    else if (parts[0] === "vocabulary" && parts[1] === "recall") {
+      state.recallScope = "all";
+      await renderRecall();
+    }
+    else if (parts[0] === "vocabulary" && parts[1] === "phrases" && parts[2] === "practice") {
+      state.practicePool = "phrases";
+      await renderPractice("practice");
+    }
+    else if (parts[0] === "vocabulary" && parts[1] === "phrases" && parts[2] === "recall") {
+      state.recallScope = "phrases";
+      await renderRecall();
+    }
+    else if (parts[0] === "vocabulary" && parts[1] === "phrases") await renderPhraseHome();
     else if (parts[0] === "review" && parts[1] === "practice") await renderPractice("review");
     else if (parts[0] === "review" && parts[1] === "plan") await renderPractice("plan");
+    else if (parts[0] === "review" && parts[1] === "recall") {
+      state.recallScope = "plan";
+      await renderRecall();
+    }
     else if (parts[0] === "review" && parts[1] === "add") await renderAddWords();
     else if (parts[0] === "review") await renderReviewHome();
     else if (parts[0] === "settings") await renderSettings();
@@ -802,6 +1039,11 @@ document.addEventListener("change", async (event) => {
 });
 
 document.addEventListener("submit", async (event) => {
+  if (event.target.id === "recall-form") {
+    event.preventDefault();
+    await finishRecall(false);
+    return;
+  }
   if (event.target.id === "add-words-form") {
     event.preventDefault();
     const form = new FormData(event.target);
@@ -888,7 +1130,55 @@ document.addEventListener("click", async (event) => {
     return;
   }
   if (action === "continue-practice") {
+    state.practicePool = "all";
     location.hash = "#/vocabulary/practice";
+    return;
+  }
+  if (action === "start-phrase-practice") {
+    state.practicePool = "phrases";
+    state.phraseIndex = 0;
+    location.hash = "#/vocabulary/phrases/practice";
+    return;
+  }
+  if (action === "start-recall") {
+    state.recallScope = control.dataset.scope || "all";
+    state.recallQueue = [];
+    state.recallIndex = 0;
+    if (state.recallScope === "plan") location.hash = "#/review/recall";
+    else if (state.recallScope === "phrases") location.hash = "#/vocabulary/phrases/recall";
+    else if (state.recallScope === "marked") location.hash = "#/story/recall";
+    else location.hash = "#/vocabulary/recall";
+    return;
+  }
+  if (action === "recall-unsure") {
+    await finishRecall(true);
+    return;
+  }
+  if (action === "play-recall") {
+    const word = wordById(state.recallQueue[state.recallIndex]);
+    if (word) playClip(audioUrl("word", word.id), word.word);
+    return;
+  }
+  if (action === "next-recall") {
+    state.recallIndex += 1;
+    if (state.recallIndex >= state.recallQueue.length) {
+      location.hash = recallBackHref();
+      return;
+    }
+    await renderRecall();
+    return;
+  }
+  if (action === "toggle-mark") {
+    const id = control.dataset.wordId;
+    const marked = new Set(await readMarkedIds());
+    if (marked.has(id)) marked.delete(id);
+    else marked.add(id);
+    await writeMarkedIds([...marked]);
+    document.querySelectorAll(".story-word").forEach((button) => {
+      button.classList.toggle("marked", marked.has(button.dataset.wordId));
+    });
+    const panel = document.querySelector("#marked-panel");
+    if (panel) panel.outerHTML = renderMarkedPanel();
     return;
   }
   if (action === "start-review") {
@@ -972,6 +1262,7 @@ document.addEventListener("click", async (event) => {
     }
     const vocab = await getVocabState();
     if (state.quizMode === "review") vocab.reviewIndex = 0;
+    else if (state.practicePool === "phrases") state.phraseIndex = (state.phraseIndex || 0) + 1;
     else vocab.index = (vocab.index || 0) + 1;
     await writeStore("vocabulary", vocab);
     await renderPractice(state.quizMode);
