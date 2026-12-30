@@ -279,7 +279,6 @@ function renderLevelDialog() {
       <div class="dialog card" role="dialog" aria-labelledby="level-dialog-title">
         <div class="toolbar">
           <h2 id="level-dialog-title">Select a level</h2>
-          <button type="button" class="secondary" data-action="close-level">Close</button>
         </div>
         <div class="level-list">
           ${LEVELS.map(
@@ -295,6 +294,9 @@ function renderLevelDialog() {
           ).join("")}
         </div>
         <p class="muted">All published questions are Level B2.</p>
+        <div class="actions dialog-actions">
+          <button type="button" class="secondary" data-action="close-level">Close</button>
+        </div>
       </div>
     </div>
   `;
@@ -473,7 +475,8 @@ async function renderPractice(mode = "practice") {
       <div class="choice-grid" id="choice-grid">
         ${question.options.map((option) => renderOption(question, option)).join("")}
       </div>
-      <div class="actions" id="quiz-actions">
+      <div class="actions quiz-actions" id="quiz-actions">
+        ${state.settings.autoCheck ? "" : `<button type="button" data-action="check-quiz" disabled>Check</button>`}
         <button type="button" class="secondary not-sure" data-action="not-sure">I'm not sure</button>
       </div>
       <div id="quiz-feedback" hidden></div>
@@ -722,7 +725,8 @@ async function renderMeaning() {
       <div class="choice-grid" id="meaning-options">
         ${question.options.map((option) => renderMeaningOption(question, option)).join("")}
       </div>
-      <div class="actions" id="quiz-actions">
+      <div class="actions quiz-actions" id="quiz-actions">
+        ${state.settings.autoCheck ? "" : `<button type="button" data-action="check-meaning" disabled>Check</button>`}
         <button type="button" class="secondary not-sure" data-action="meaning-unsure">I'm not sure</button>
       </div>
       <div id="quiz-feedback" hidden></div>
@@ -807,10 +811,12 @@ function renderSpeakWordDialog() {
       <div class="dialog card" role="dialog" aria-modal="true" aria-labelledby="speak-word-title">
         <div class="toolbar">
           <h2 id="speak-word-title">${escapeHtml(word.source || word.word)}</h2>
-          <button type="button" class="secondary" data-action="close-speak-word">Close</button>
         </div>
         <p class="definition">${escapeHtml(word.definition)}</p>
         <p class="speak-example">${escapeHtml(word.example)}</p>
+        <div class="actions dialog-actions">
+          <button type="button" class="secondary" data-action="close-speak-word">Close</button>
+        </div>
       </div>
     </div>
   `;
@@ -911,7 +917,7 @@ async function renderRecall() {
         <label>Type the word or phrase
           <input name="answer" autocomplete="off" spellcheck="false" />
         </label>
-        <div class="actions" id="quiz-actions">
+        <div class="actions quiz-actions" id="quiz-actions">
           <button type="submit">Check</button>
           <button type="button" class="secondary not-sure" data-action="recall-unsure">I'm not sure</button>
         </div>
@@ -1407,11 +1413,11 @@ document.addEventListener("click", async (event) => {
     state.meaningSelected = control.dataset.option;
     const options = document.querySelector("#meaning-options");
     if (options && question) options.innerHTML = question.options.map((option) => renderMeaningOption(question, option)).join("");
-    const actions = document.querySelector("#quiz-actions");
+    const checkButton = document.querySelector("#quiz-actions [data-action='check-meaning']");
     if (state.settings.autoCheck) {
       await checkMeaning(false);
-    } else if (actions) {
-      actions.innerHTML = '<button type="button" data-action="check-meaning">Check</button>';
+    } else if (checkButton) {
+      checkButton.disabled = false;
     }
     return;
   }
@@ -1511,11 +1517,11 @@ document.addEventListener("click", async (event) => {
     refreshChoices(question);
     const word = wordByText(state.selectedOption);
     if (word && state.settings.autoPlay) playClip(audioUrl("word", word.id), word.word);
-    const actions = document.querySelector("#quiz-actions");
+    const checkButton = document.querySelector("#quiz-actions [data-action='check-quiz']");
     if (state.settings.autoCheck) {
       await checkQuiz(false);
-    } else if (actions) {
-      actions.innerHTML = '<button type="button" data-action="check-quiz">Check</button>';
+    } else if (checkButton) {
+      checkButton.disabled = false;
     }
     return;
   }

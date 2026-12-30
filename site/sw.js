@@ -1,4 +1,4 @@
-const APP_VERSION = "2026-12-30.9";
+const APP_VERSION = "2026-12-30.10";
 const AUDIO_LIMIT = 240;
 const SHELL_CACHE = `english-practice-shell-${APP_VERSION}`;
 const CONTENT_CACHE = `english-practice-content-${APP_VERSION}`;

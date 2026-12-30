@@ -663,6 +663,13 @@ textarea {
   padding: 10px 16px;
 }
 
+.quiz-actions,
+.quiz-result-actions,
+.dialog-actions {
+  justify-content: center;
+  margin-top: 18px;
+}
+
 .quiz-result-actions {
   margin-top: 8px;
 }
