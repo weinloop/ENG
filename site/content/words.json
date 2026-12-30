@@ -1,7 +1,107 @@
 {
-  "version": "2026-12-29.2",
+  "version": "2026-12-30.1",
   "topicId": "b2-vocabulary",
   "words": [
+    {
+      "id": "ransom",
+      "word": "ransom",
+      "source": "ransom",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "money paid to free a person or thing that is being held",
+      "example": "The company refused to pay the ransom after the files were locked.",
+      "exampleMeaning": "In this sentence, ransom means: money paid to free a person or thing that is being held."
+    },
+    {
+      "id": "monetary",
+      "word": "monetary",
+      "source": "monetary",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "relating to money, especially the money supply of a country",
+      "example": "The central bank changed its monetary policy after prices rose.",
+      "exampleMeaning": "In this sentence, monetary means: relating to money, especially the money supply of a country."
+    },
+    {
+      "id": "audit",
+      "word": "audit",
+      "source": "audit",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "an official examination of accounts, records, or processes",
+      "example": "The yearly audit found two invoices that had never been paid.",
+      "exampleMeaning": "In this sentence, audit means: an official examination of accounts, records, or processes."
+    },
+    {
+      "id": "elevate",
+      "word": "elevate",
+      "source": "elevate",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to raise someone or something to a higher level or position",
+      "example": "The board voted to elevate her to chief operating officer.",
+      "exampleMeaning": "In this sentence, elevate means: to raise someone or something to a higher level or position."
+    },
+    {
+      "id": "wrap",
+      "word": "wrap",
+      "source": "wrap",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to cover something completely in paper, cloth, or another material",
+      "example": "Please wrap the signed contract before you send it by courier.",
+      "exampleMeaning": "In this sentence, wrap means: to cover something completely in paper, cloth, or another material."
+    },
+    {
+      "id": "liable",
+      "word": "liable",
+      "source": "liable",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "legally responsible for damage, loss, or a debt",
+      "example": "The supplier is liable for losses caused by the late delivery.",
+      "exampleMeaning": "In this sentence, liable means: legally responsible for damage, loss, or a debt."
+    },
+    {
+      "id": "in-time",
+      "word": "in time",
+      "source": "in time",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "early enough for something, or eventually after a period of waiting",
+      "example": "The engineer arrived in time to stop the failed deploy.",
+      "exampleMeaning": "In this sentence, in time means: early enough for something, or eventually after a period of waiting."
+    },
+    {
+      "id": "chaos",
+      "word": "chaos",
+      "source": "chaos",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a state of complete disorder and confusion",
+      "example": "The network outage caused chaos in the support queue.",
+      "exampleMeaning": "In this sentence, chaos means: a state of complete disorder and confusion."
+    },
+    {
+      "id": "set-out",
+      "word": "set out",
+      "source": "set out",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to start a journey, or to begin a task with a clear aim",
+      "example": "The team set out to replace the billing system before June.",
+      "exampleMeaning": "In this sentence, set out means: to start a journey, or to begin a task with a clear aim."
+    },
+    {
+      "id": "authority",
+      "word": "authority",
+      "source": "authority",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the power to make decisions, give orders, or approve actions",
+      "example": "Only the duty manager has the authority to approve a refund.",
+      "exampleMeaning": "In this sentence, authority means: the power to make decisions, give orders, or approve actions."
+    },
     {
       "id": "denomination",
       "word": "denomination",

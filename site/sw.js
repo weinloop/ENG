@@ -1,4 +1,4 @@
-const APP_VERSION = "2026-12-30.3";
+const APP_VERSION = "2026-12-30.4";
 const AUDIO_LIMIT = 240;
 const SHELL_CACHE = `english-practice-shell-${APP_VERSION}`;
 const CONTENT_CACHE = `english-practice-content-${APP_VERSION}`;
@@ -17,8 +17,10 @@ const SHELL = [
   "./js/quiz.js",
   "./js/review.js",
   "./js/store.js",
+  "./js/plan.js",
   "./content/words.json",
   "./content/vocabulary.json",
+  "./content/schedule.json",
   "./content/story.html",
   "./content/runway.html",
   "./content/eval-set.html",

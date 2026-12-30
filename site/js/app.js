@@ -9,7 +9,9 @@ import {
   reviewCounts,
   syncReviewIds,
 } from "./review.js";
-import { dailyCounts, recordDailyResult } from "./daily.js";
+import { dailyCounts, recordDailyResult, todayKey } from "./daily.js";
+import { buildDailyPlan, mergeSchedule, parseDailyWords, slugWord } from "./plan.js";
+import { buildQuiz } from "./quiz.js";
 import { adjustFontScale, normalizeFontScale } from "./font.js";
 import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
 
@@ -19,7 +21,15 @@ const PRACTICE_LEVEL = "B2";
 const state = {
   settings: readSettings(),
   words: [],
+  publishedWords: [],
+  publishedQuestions: [],
+  schedule: { groups: [] },
+  localWords: [],
+  localGroups: [],
   vocabulary: { questions: [] },
+  planQueue: [],
+  planIndex: 0,
+  planTitle: "",
   usedCache: false,
   player: new Audio(),
   selectedOption: "",
@@ -110,6 +120,48 @@ function wordByText(text) {
 
 function questionsForLevel(level) {
   return state.vocabulary.questions.filter((item) => item.level === level);
+}
+
+function questionForSource(source) {
+  const word = state.words.find((item) => item.source.toLowerCase() === String(source).toLowerCase());
+  if (!word) return null;
+  return state.vocabulary.questions.find((item) => item.wordId === word.id) || null;
+}
+
+function currentGroups() {
+  return mergeSchedule(state.schedule.groups || [], state.localGroups);
+}
+
+function wordFromEntry(entry) {
+  return {
+    id: slugWord(entry.word),
+    word: entry.word,
+    source: entry.source,
+    level: "B2",
+    partOfSpeech: entry.partOfSpeech,
+    definition: entry.definition,
+    example: entry.example,
+    exampleMeaning: `In this sentence, ${entry.word} means: ${entry.definition}.`,
+    local: true,
+  };
+}
+
+async function hydrateLexicon() {
+  const saved = (await readStore("lexicon", null)) || { words: [], groups: [] };
+  state.localWords = Array.isArray(saved.words) ? saved.words : [];
+  state.localGroups = Array.isArray(saved.groups) ? saved.groups : [];
+  state.words = [...state.publishedWords, ...state.localWords];
+  const localQuestions = state.localWords.length ? buildQuiz(state.words).filter((item) => state.localWords.some((word) => word.id === item.wordId)) : [];
+  state.vocabulary = { questions: [...state.publishedQuestions, ...localQuestions] };
+}
+
+async function readPlanProgress() {
+  return (await readStore("plan", {})) || {};
+}
+
+function slotDoneCount(progress, dateKey, questionIds) {
+  const done = new Set(progress?.[dateKey]?.done || []);
+  return questionIds.filter((id) => done.has(id)).length;
 }
 
 function levelCounts() {
@@ -227,6 +279,7 @@ async function renderVocabularyHome() {
         </div>
       </div>
       <button type="button" data-action="continue-practice">Continue</button>
+      <p><a href="#/review">Open today's review plan</a></p>
       <p><a href="#/story">Read the B2 stories</a></p>
       <div class="settings-list">
         <div class="settings-row">
@@ -257,6 +310,10 @@ async function renderVocabularyHome() {
 }
 
 function currentQuestion(vocab) {
+  if (state.quizMode === "plan") {
+    const id = state.planQueue[state.planIndex];
+    return questionById(id);
+  }
   if (state.quizMode === "review") {
     const dueIds = dueQuestionIds(vocab.reviewSchedule);
     const reviewQuestions = dueIds.map((id) => questionById(id)).filter(Boolean);
@@ -330,6 +387,12 @@ function renderOption(question, option) {
 
 async function renderPractice(mode = "practice") {
   state.quizMode = mode;
+  if (mode === "plan" && !state.planQueue.length) {
+    const plan = buildDailyPlan(currentGroups(), todayKey());
+    state.planQueue = plan.slots.flatMap((slot) => slotQuestions(slot).map((question) => question.id));
+    state.planIndex = 0;
+    state.planTitle = "Today's review";
+  }
   const vocab = await getVocabState();
   if (mode === "practice") {
     vocab.level = PRACTICE_LEVEL;
@@ -340,9 +403,9 @@ async function renderPractice(mode = "practice") {
   if (!question) {
     main.innerHTML = `
       <div class="empty">
-        <h1 class="page-title">${mode === "review" ? "Review" : `Level ${escapeHtml(vocab.level)}`}</h1>
-        <p>${mode === "review" ? "No questions are due for review yet." : "No questions are published for this level yet."}</p>
-        <p><a href="${mode === "review" ? "#/review" : "#/vocabulary"}">${mode === "review" ? "Back to review" : "Back to vocabulary settings"}</a></p>
+        <h1 class="page-title">${mode === "review" || mode === "plan" ? "Review" : `Level ${escapeHtml(vocab.level)}`}</h1>
+        <p>${mode === "plan" ? "This review group is finished." : mode === "review" ? "No questions are due for review yet." : "No questions are published for this level yet."}</p>
+        <p><a href="${mode === "review" || mode === "plan" ? "#/review" : "#/vocabulary"}">${mode === "review" || mode === "plan" ? "Back to review" : "Back to vocabulary settings"}</a></p>
       </div>
     `;
     return;
@@ -356,11 +419,12 @@ async function renderPractice(mode = "practice") {
   main.innerHTML = `
     <section class="vocab-card quiz-card">
       <div class="vocab-top">
-        <a class="back-link" href="#/vocabulary" aria-label="Back to vocabulary settings">Back</a>
-        <strong>Level ${escapeHtml(mode === "review" ? question.level : vocab.level)}</strong>
+        <a class="back-link" href="${mode === "plan" || mode === "review" ? "#/review" : "#/vocabulary"}" aria-label="Back">Back</a>
+        <strong>${mode === "plan" ? escapeHtml(state.planTitle) : `Level ${escapeHtml(mode === "review" ? question.level : vocab.level)}`}</strong>
       </div>
       ${state.levelNotice ? `<p class="notice">${escapeHtml(state.levelNotice)}</p>` : ""}
       ${renderDailyStats(daily)}
+      ${mode === "plan" ? `<p class="muted plan-progress">${state.planIndex + 1} / ${state.planQueue.length}</p>` : ""}
       <div class="stem-row">
         <p class="stem" id="quiz-stem">${blankStem(filled)}</p>
       </div>
@@ -376,14 +440,65 @@ async function renderPractice(mode = "practice") {
   state.levelNotice = "";
 }
 
+function slotQuestions(slot) {
+  return slot.words.map((source) => questionForSource(source)).filter(Boolean);
+}
+
 async function renderReviewHome() {
   const vocab = await getVocabState();
   await writeStore("vocabulary", vocab);
   const counts = reviewCounts(vocab.reviewSchedule);
   const upcoming = nextDueAt(vocab.reviewSchedule);
+  const dateKey = todayKey();
+  const plan = buildDailyPlan(currentGroups(), dateKey);
+  const progress = await readPlanProgress();
+  const plannedIds = plan.slots.flatMap((slot) => slotQuestions(slot).map((question) => question.id));
+  const plannedDone = slotDoneCount(progress, dateKey, plannedIds);
   main.innerHTML = `
-    <h1 class="page-title">Review</h1>
+    <h1 class="page-title">Today's review</h1>
+    <p class="lede">${escapeHtml(dateKey)} · ${plannedDone} of ${plannedIds.length} planned questions done · ${state.words.length} words in the list.</p>
     <section class="card vocab-start">
+      <p>New words first, then yesterday, 3 days ago, 7 days ago, 14 days ago, and one older group.</p>
+      ${
+        plannedIds.length
+          ? '<button type="button" data-action="start-plan" data-slot="all">Start today\'s review</button>'
+          : ""
+      }
+      <div class="plan-list">
+        ${plan.slots
+          .map((slot) => {
+            const questions = slotQuestions(slot);
+            const done = slotDoneCount(
+              progress,
+              dateKey,
+              questions.map((question) => question.id),
+            );
+            const title = slot.missing
+              ? "No new words added for today yet."
+              : `${slot.date}${slot.shifted ? ` · nearest group for ${slot.target}` : ""} · ${done}/${questions.length}`;
+            return `
+              <article class="plan-slot">
+                <div>
+                  <h2>${escapeHtml(slot.label)}</h2>
+                  <p class="muted">${escapeHtml(title)}</p>
+                  <p class="plan-words">${slot.words.map((word) => escapeHtml(word)).join(" · ") || "Add today's 10 words to start this group."}</p>
+                </div>
+                ${
+                  questions.length
+                    ? `<button type="button" class="secondary" data-action="start-plan" data-slot="${escapeHtml(slot.id)}">${done === questions.length ? "Practice again" : "Start"}</button>`
+                    : slot.id === "new"
+                      ? '<a href="#/review/add">Add today\'s words</a>'
+                      : ""
+                }
+              </article>
+            `;
+          })
+          .join("")}
+      </div>
+      <p><a href="#/review/add">Add the next 10 words</a></p>
+    </section>
+    <section class="card vocab-start">
+      <h2>Missed questions</h2>
       <p>${counts.total ? `${counts.due} due now · ${counts.total} in the review list.` : "No questions are saved for review yet."}</p>
       <ul class="review-buckets">
         ${INTERVALS.map(
@@ -397,12 +512,45 @@ async function renderReviewHome() {
       </ul>
       ${
         counts.due
-          ? '<button type="button" data-action="start-review">Continue</button>'
+          ? '<button type="button" data-action="start-review">Continue missed questions</button>'
           : counts.total
-            ? `<p class="muted">Next review in ${formatWait(upcoming)}.</p>`
-            : '<p><a href="#/vocabulary">Start vocabulary practice</a></p>'
+            ? `<p class="muted">Next missed review in ${formatWait(upcoming)}.</p>`
+            : '<p class="muted">Wrong or unsure answers will appear here.</p>'
       }
     </section>
+  `;
+}
+
+function defaultAddDate() {
+  const today = todayKey();
+  const groups = currentGroups();
+  return groups.some((group) => group.date === today) ? addDaysSafe(today) : today;
+}
+
+function addDaysSafe(dateKey) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10);
+}
+
+async function renderAddWords(message = "", draft = {}) {
+  const dateKey = draft.date || defaultAddDate();
+  main.innerHTML = `
+    <p class="kicker"><a href="#/review">Review</a></p>
+    <h1 class="page-title">Add 10 words</h1>
+    <p class="lede">Paste one word per line: word | English meaning | example sentence. The example must contain the word. Saved words stay on this browser and join the daily plan.</p>
+    <form class="card settings-form" id="add-words-form">
+      <label>Study date
+        <input type="date" name="date" value="${escapeHtml(dateKey)}" required />
+      </label>
+      <label>Ten words
+        <textarea name="words" rows="12" placeholder="ransom | money paid to free someone or something that is being held | The company refused to pay the ransom." required>${escapeHtml(draft.words || "")}</textarea>
+      </label>
+      ${message ? `<p class="notice">${escapeHtml(message)}</p>` : ""}
+      <div class="actions">
+        <button type="submit">Save today's words</button>
+        <a href="#/review">Back to review</a>
+      </div>
+    </form>
   `;
 }
 
@@ -517,17 +665,22 @@ async function render() {
       renderStoryHome();
       return;
     }
-    if (!state.words.length) {
-      const [words, vocabulary] = await Promise.all([
+    if (!state.publishedWords.length) {
+      const [words, vocabulary, schedule] = await Promise.all([
         loadJson("./content/words.json"),
         loadJson("./content/vocabulary.json"),
+        loadJson("./content/schedule.json"),
       ]);
-      state.words = words.words || [];
-      state.vocabulary = vocabulary;
+      state.publishedWords = words.words || [];
+      state.publishedQuestions = vocabulary.questions || [];
+      state.schedule = schedule;
+      await hydrateLexicon();
     }
     if (parts.length === 0 || (parts[0] === "vocabulary" && parts.length === 1)) await renderVocabularyHome();
     else if (parts[0] === "vocabulary" && parts[1] === "practice") await renderPractice("practice");
     else if (parts[0] === "review" && parts[1] === "practice") await renderPractice("review");
+    else if (parts[0] === "review" && parts[1] === "plan") await renderPractice("plan");
+    else if (parts[0] === "review" && parts[1] === "add") await renderAddWords();
     else if (parts[0] === "review") await renderReviewHome();
     else if (parts[0] === "settings") await renderSettings();
     else await renderVocabularyHome();
@@ -597,6 +750,14 @@ async function checkQuiz(notSure) {
   if (dailyStats) dailyStats.outerHTML = renderDailyStats(dailyCounts(dailyStore));
   if (!correct) vocab.reviewSchedule = addMissedQuestion(vocab.reviewSchedule, question.id);
   else if (state.quizMode === "review") vocab.reviewSchedule = applyReviewResult(vocab.reviewSchedule, question.id, true);
+  if (state.quizMode === "plan") {
+    const dateKey = todayKey();
+    const progress = await readPlanProgress();
+    const done = new Set(progress[dateKey]?.done || []);
+    done.add(question.id);
+    progress[dateKey] = { done: [...done] };
+    await writeStore("plan", progress);
+  }
   Object.assign(vocab, syncReviewIds(vocab));
   if (correct) {
     vocab.streakCorrect = (vocab.streakCorrect || 0) + 1;
@@ -640,7 +801,38 @@ document.addEventListener("change", async (event) => {
   }
 });
 
-document.addEventListener("submit", (event) => {
+document.addEventListener("submit", async (event) => {
+  if (event.target.id === "add-words-form") {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    const dateKey = String(form.get("date") || "");
+    const wordsText = String(form.get("words") || "");
+    try {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) throw new Error("Choose a study date.");
+      if (currentGroups().some((group) => group.date === dateKey)) {
+        throw new Error("That date already has a word group.");
+      }
+      const parsed = parseDailyWords(wordsText, dateKey);
+      const existing = new Set(state.words.map((item) => item.source.toLowerCase()));
+      const existingIds = new Set(state.words.map((item) => item.id));
+      const words = parsed.entries.map((entry) => wordFromEntry(entry));
+      for (const word of words) {
+        if (existing.has(word.source.toLowerCase())) throw new Error(`"${word.source}" is already in the list.`);
+        if (!word.id || existingIds.has(word.id)) throw new Error(`"${word.source}" cannot be saved.`);
+        existing.add(word.source.toLowerCase());
+        existingIds.add(word.id);
+      }
+      state.localWords = [...state.localWords, ...words];
+      state.localGroups = [...state.localGroups, { date: dateKey, words: parsed.words }];
+      const saved = await writeStore("lexicon", { words: state.localWords, groups: state.localGroups });
+      if (!saved) throw new Error("The words could not be saved in this browser.");
+      await hydrateLexicon();
+      location.hash = "#/review";
+    } catch (error) {
+      await renderAddWords(error.message || "The words could not be saved.", { date: dateKey, words: wordsText });
+    }
+    return;
+  }
   if (event.target.id !== "settings-form") return;
   event.preventDefault();
   const form = new FormData(event.target);
@@ -663,6 +855,7 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "retry") {
     state.words = [];
+    state.publishedWords = [];
     render();
     return;
   }
@@ -700,6 +893,17 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "start-review") {
     location.hash = "#/review/practice";
+    return;
+  }
+  if (action === "start-plan") {
+    const plan = buildDailyPlan(currentGroups(), todayKey());
+    const slots = control.dataset.slot === "all" ? plan.slots : plan.slots.filter((slot) => slot.id === control.dataset.slot);
+    const queue = slots.flatMap((slot) => slotQuestions(slot).map((question) => question.id));
+    if (!queue.length) return;
+    state.planQueue = queue;
+    state.planIndex = 0;
+    state.planTitle = control.dataset.slot === "all" ? "Today's review" : slots[0]?.label || "Review";
+    location.hash = "#/review/plan";
     return;
   }
   if (action === "jump-story") {
@@ -757,6 +961,15 @@ document.addEventListener("click", async (event) => {
     return;
   }
   if (action === "next-question") {
+    if (state.quizMode === "plan") {
+      state.planIndex += 1;
+      if (state.planIndex >= state.planQueue.length) {
+        location.hash = "#/review";
+        return;
+      }
+      await renderPractice("plan");
+      return;
+    }
     const vocab = await getVocabState();
     if (state.quizMode === "review") vocab.reviewIndex = 0;
     else vocab.index = (vocab.index || 0) + 1;
@@ -766,7 +979,9 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "clear-progress") {
     if (!confirm("Clear local progress on this browser?")) return;
+    const lexicon = (await readStore("lexicon", null)) || { words: state.localWords, groups: state.localGroups };
     await clearStore();
+    await writeStore("lexicon", lexicon);
     render();
     return;
   }

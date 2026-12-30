@@ -11,8 +11,20 @@ const source = readFileSync(new URL("../scripts/vocabulary.md", import.meta.url)
 
 test("word list contains every supplied B2 item", () => {
   assert.equal(words.length, source.length);
+  assert.equal(words.length, 569);
   assert.deepEqual(words.map((item) => item.source), source);
   assert.ok(words.every((item) => item.level === "B2"));
+});
+
+test("schedule covers every word once and starts with today's ten words", () => {
+  const schedule = JSON.parse(readFileSync(new URL("../site/content/schedule.json", import.meta.url)));
+  const scheduled = schedule.groups.flatMap((group) => group.words);
+  assert.equal(scheduled.length, 569);
+  assert.deepEqual(scheduled, source);
+  assert.deepEqual(schedule.groups[0], {
+    date: "2026-12-30",
+    words: ["ransom", "monetary", "audit", "elevate", "wrap", "liable", "in time", "chaos", "set out", "authority"],
+  });
 });
 
 test("story page includes the short story and its section headings", () => {
