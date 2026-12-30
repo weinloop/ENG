@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildFallbackPack, packForDate, resolveSpeakDate, speakingDates, wordCount } from "../site/js/speak.js";
+import { buildFallbackPack, packForDate, resolveSpeakDate, speakingDates, wordBySource, wordCount } from "../site/js/speak.js";
 
 const schedule = JSON.parse(readFileSync(new URL("../site/content/schedule.json", import.meta.url)));
 const speaking = JSON.parse(readFileSync(new URL("../site/content/speaking.json", import.meta.url)));
+const words = JSON.parse(readFileSync(new URL("../site/content/words.json", import.meta.url))).words;
 
 test("every dated word group has five spoken sentences and a 50 to 60 word passage", () => {
   assert.equal(speaking.packs.length, schedule.groups.length);
@@ -46,6 +47,16 @@ test("the speak page opens the requested date, then today, then the newest date"
   assert.equal(resolveSpeakDate("", dates, "2026-12-30"), "2026-12-30");
   assert.equal(resolveSpeakDate("2026-01-01", dates, "2026-12-30"), "2026-12-30");
   assert.equal(resolveSpeakDate("", dates, "2027-01-01"), "2026-12-31");
+});
+
+test("a speaking word list item can open that word's English meaning and example", () => {
+  const ransom = wordBySource(words, "ransom");
+  const phrase = wordBySource(words, "be on good terms with sb.");
+  assert.equal(ransom.definition, "money paid to free a person or thing that is being held");
+  assert.match(ransom.example, /ransom/i);
+  assert.equal(phrase.definition, "to have a friendly and cooperative relationship with someone");
+  assert.match(phrase.example, /good terms/i);
+  assert.equal(wordBySource(words, "missing-word"), null);
 });
 
 test("today's speaking pack uses the day's new words", () => {

@@ -14,7 +14,7 @@ import { buildDailyPlan, mergeSchedule, parseDailyWords, slugWord } from "./plan
 import { buildQuiz } from "./quiz.js";
 import { checkRecall, phraseItems } from "./recall.js";
 import { buildMeaningQuiz } from "./meaning.js";
-import { buildFallbackPack, packForDate, resolveSpeakDate, speakingDates, wordCount } from "./speak.js";
+import { buildFallbackPack, packForDate, resolveSpeakDate, speakingDates, wordBySource, wordCount } from "./speak.js";
 import { findStoryMatches } from "./marks.js";
 import { adjustFontScale, normalizeFontScale } from "./font.js";
 import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
@@ -55,6 +55,7 @@ const state = {
   quizMode: "practice",
   currentQuestionId: "",
   levelDialogOpen: false,
+  speakWordSource: "",
   expanded: {},
   levelNotice: "",
 };
@@ -783,6 +784,38 @@ function selectedSpeakDate(requested) {
   return resolveSpeakDate(requested, speakingDateList(), todayKey());
 }
 
+function renderSpeakWordList(pack) {
+  return `
+    <p class="lede speak-words">
+      ${escapeHtml(pack.date)}
+      ${pack.words
+        .map(
+          (word) =>
+            ` · <button type="button" class="speak-word" data-action="speak-word" data-source="${escapeHtml(word)}">${escapeHtml(word)}</button>`,
+        )
+        .join("")}
+    </p>
+  `;
+}
+
+function renderSpeakWordDialog() {
+  if (!state.speakWordSource) return "";
+  const word = wordBySource(state.words, state.speakWordSource);
+  if (!word) return "";
+  return `
+    <div class="dialog-backdrop" id="speak-word-dialog">
+      <div class="dialog card" role="dialog" aria-modal="true" aria-labelledby="speak-word-title">
+        <div class="toolbar">
+          <h2 id="speak-word-title">${escapeHtml(word.source || word.word)}</h2>
+          <button type="button" class="secondary" data-action="close-speak-word">Close</button>
+        </div>
+        <p class="definition">${escapeHtml(word.definition)}</p>
+        <p class="speak-example">${escapeHtml(word.example)}</p>
+      </div>
+    </div>
+  `;
+}
+
 async function renderSpeak(requestedDate) {
   const dates = speakingDateList();
   const dateKey = selectedSpeakDate(requestedDate);
@@ -816,7 +849,8 @@ async function renderSpeak(requestedDate) {
   main.innerHTML = `
     <h1 class="page-title">Speaking practice</h1>
     ${datePicker}
-    <p class="lede">${escapeHtml(pack.date)} · ${pack.words.map((word) => escapeHtml(word)).join(" · ")}</p>
+    ${renderSpeakWordList(pack)}
+    ${renderSpeakWordDialog()}
     <section class="card vocab-start">
       <h2>Five spoken sentences</h2>
       <ol class="speak-list">
@@ -1092,6 +1126,7 @@ async function render() {
       await renderSpeak(parts[1]);
       return;
     }
+    state.speakWordSource = "";
     if (parts.length === 0 || (parts[0] === "vocabulary" && parts.length === 1)) await renderVocabularyHome();
     else if (parts[0] === "vocabulary" && parts[1] === "practice") {
       state.practicePool = "all";
@@ -1227,8 +1262,15 @@ async function checkQuiz(notSure) {
   storageBanner.hidden = saved;
 }
 
+document.addEventListener("keydown", async (event) => {
+  if (event.key !== "Escape" || !state.speakWordSource) return;
+  state.speakWordSource = "";
+  if (route()[0] === "speak") await renderSpeak(route()[1]);
+});
+
 document.addEventListener("change", async (event) => {
   if (event.target.matches("[data-speak-date]")) {
+    state.speakWordSource = "";
     location.hash = `#/speak/${event.target.value}`;
     return;
   }
@@ -1290,6 +1332,11 @@ document.addEventListener("submit", async (event) => {
 });
 
 document.addEventListener("click", async (event) => {
+  if (state.speakWordSource && event.target.id === "speak-word-dialog") {
+    state.speakWordSource = "";
+    await renderSpeak(route()[1]);
+    return;
+  }
   const control = event.target.closest("[data-action]");
   if (!control) return;
   const action = control.dataset.action;
@@ -1374,6 +1421,16 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "meaning-unsure") {
     await checkMeaning(true);
+    return;
+  }
+  if (action === "speak-word") {
+    state.speakWordSource = control.dataset.source || "";
+    await renderSpeak(route()[1]);
+    return;
+  }
+  if (action === "close-speak-word") {
+    state.speakWordSource = "";
+    await renderSpeak(route()[1]);
     return;
   }
   if (action === "play-speak") {

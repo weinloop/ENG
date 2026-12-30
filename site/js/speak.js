@@ -6,6 +6,11 @@ export function packForDate(packs, dateKey) {
   return (packs || []).find((item) => item.date === dateKey) || null;
 }
 
+export function wordBySource(words, source) {
+  const key = String(source || "").toLowerCase();
+  return (words || []).find((item) => String(item.source || item.word || "").toLowerCase() === key) || null;
+}
+
 export function speakingDates(packs, groups) {
   const dates = new Set();
   for (const pack of packs || []) {
