@@ -14,7 +14,20 @@ import { buildDailyPlan, mergeSchedule, parseDailyWords, slugWord } from "./plan
 import { buildQuiz } from "./quiz.js";
 import { checkRecall, phraseItems } from "./recall.js";
 import { buildMeaningQuiz } from "./meaning.js";
-import { buildFallbackPack, packForDate, resolveSpeakDate, speakingDates, wordBySource, wordCount } from "./speak.js";
+import {
+  buildFallbackPack,
+  calendarDays,
+  isSpeakDateAvailable,
+  learnedDateSet,
+  monthKey,
+  packForDate,
+  resolveSpeakDate,
+  shiftMonth,
+  speakingDates,
+  toggleLearnedDate,
+  wordBySource,
+  wordCount,
+} from "./speak.js";
 import { findStoryMatches } from "./marks.js";
 import { adjustFontScale, normalizeFontScale } from "./font.js";
 import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
@@ -56,6 +69,8 @@ const state = {
   currentQuestionId: "",
   levelDialogOpen: false,
   speakWordSource: "",
+  speakCalendarMonth: "",
+  speakLearnedDates: [],
   expanded: {},
   levelNotice: "",
 };
@@ -788,6 +803,72 @@ function selectedSpeakDate(requested) {
   return resolveSpeakDate(requested, speakingDateList(), todayKey());
 }
 
+function speakMonthLabel(month) {
+  const [year, mon] = String(month || "").split("-").map(Number);
+  if (!year || !mon) return "";
+  return new Date(Date.UTC(year, mon - 1, 1)).toLocaleString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+async function readSpeakLearnedDates() {
+  state.speakLearnedDates = learnedDateSet(await readStore("speak-learned", { dates: [] }));
+  return state.speakLearnedDates;
+}
+
+function renderSpeakCalendar(dates, dateKey) {
+  const months = [...new Set((dates || []).map(monthKey))].sort();
+  const month = state.speakCalendarMonth || monthKey(dateKey) || months.at(-1) || "";
+  const learned = new Set(state.speakLearnedDates);
+  const today = todayKey();
+  return `
+    <section class="speak-calendar" aria-label="Speaking dates">
+      <div class="speak-calendar-nav">
+        <button type="button" class="secondary" data-action="speak-month" data-delta="-1" ${month <= months[0] ? "disabled" : ""}>Previous</button>
+        <strong>${escapeHtml(speakMonthLabel(month))}</strong>
+        <button type="button" class="secondary" data-action="speak-month" data-delta="1" ${month >= months.at(-1) ? "disabled" : ""}>Next</button>
+      </div>
+      <div class="speak-calendar-weekdays" aria-hidden="true">
+        ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => `<span>${day}</span>`).join("")}
+      </div>
+      <div class="speak-calendar-grid">
+        ${calendarDays(month)
+          .map((cell) => {
+            if (!cell.date) return `<span class="speak-day empty"></span>`;
+            const available = isSpeakDateAvailable(cell.date, dates);
+            const classes = [
+              "speak-day",
+              available ? "" : "unavailable",
+              cell.date === dateKey ? "selected" : "",
+              learned.has(cell.date) ? "learned" : "",
+              cell.date === today ? "today" : "",
+            ]
+              .filter(Boolean)
+              .join(" ");
+            if (!available) {
+              return `<button type="button" class="${classes}" disabled aria-label="${escapeHtml(cell.date)} unavailable">${cell.day}</button>`;
+            }
+            return `<button type="button" class="${classes}" data-action="speak-date" data-date="${escapeHtml(cell.date)}" aria-pressed="${cell.date === dateKey}" aria-label="${escapeHtml(cell.date)}${learned.has(cell.date) ? ", learned" : ""}">${cell.day}</button>`;
+          })
+          .join("")}
+      </div>
+    </section>
+  `;
+}
+
+function renderSpeakLearnedAction(dateKey) {
+  const learned = state.speakLearnedDates.includes(dateKey);
+  return `
+    <div class="actions quiz-actions speak-learned-actions">
+      <button type="button" class="${learned ? "" : "secondary"}" data-action="toggle-speak-learned" aria-pressed="${learned}">
+        ${learned ? "Learned" : "Mark as learned"}
+      </button>
+    </div>
+  `;
+}
+
 function renderSpeakWordList(pack) {
   return `
     <p class="lede speak-words">
@@ -826,21 +907,9 @@ async function renderSpeak(requestedDate) {
   const dates = speakingDateList();
   const dateKey = selectedSpeakDate(requestedDate);
   const pack = dateKey ? speakingPackForDate(dateKey) : null;
-  const datePicker = dates.length
-    ? `
-      <label class="speak-date">
-        Date
-        <select data-speak-date>
-          ${dates
-            .map((date) => {
-              const label = date === todayKey() ? `${date} · today` : date;
-              return `<option value="${escapeHtml(date)}" ${date === dateKey ? "selected" : ""}>${escapeHtml(label)}</option>`;
-            })
-            .join("")}
-        </select>
-      </label>
-    `
-    : "";
+  await readSpeakLearnedDates();
+  if (!state.speakCalendarMonth) state.speakCalendarMonth = monthKey(dateKey);
+  const datePicker = dates.length ? renderSpeakCalendar(dates, dateKey) : "";
   if (!pack) {
     main.innerHTML = `
       <h1 class="page-title">Speaking practice</h1>
@@ -880,6 +949,7 @@ async function renderSpeak(requestedDate) {
       <p class="speak-passage">${escapeHtml(pack.passage)}</p>
       <p class="muted">${wordCount(pack.passage)} words. Listen once, then say it back.</p>
     </section>
+    ${renderSpeakLearnedAction(dateKey)}
   `;
 }
 
@@ -1133,6 +1203,7 @@ async function render() {
       return;
     }
     state.speakWordSource = "";
+    state.speakCalendarMonth = "";
     if (parts.length === 0 || (parts[0] === "vocabulary" && parts.length === 1)) await renderVocabularyHome();
     else if (parts[0] === "vocabulary" && parts[1] === "practice") {
       state.practicePool = "all";
@@ -1275,11 +1346,6 @@ document.addEventListener("keydown", async (event) => {
 });
 
 document.addEventListener("change", async (event) => {
-  if (event.target.matches("[data-speak-date]")) {
-    state.speakWordSource = "";
-    location.hash = `#/speak/${event.target.value}`;
-    return;
-  }
   const setting = event.target.dataset.setting;
   if (!setting) return;
   let value = event.target.type === "checkbox" ? event.target.checked : event.target.value;
@@ -1427,6 +1493,32 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "meaning-unsure") {
     await checkMeaning(true);
+    return;
+  }
+  if (action === "speak-month") {
+    const dates = speakingDateList();
+    const months = [...new Set(dates.map(monthKey))].sort();
+    const next = shiftMonth(state.speakCalendarMonth || monthKey(selectedSpeakDate(route()[1])), Number(control.dataset.delta));
+    if (months.length && next >= months[0] && next <= months.at(-1)) {
+      state.speakCalendarMonth = next;
+      await renderSpeak(route()[1]);
+    }
+    return;
+  }
+  if (action === "speak-date") {
+    const dateKey = control.dataset.date || "";
+    if (!isSpeakDateAvailable(dateKey, speakingDateList())) return;
+    state.speakWordSource = "";
+    state.speakCalendarMonth = monthKey(dateKey);
+    location.hash = `#/speak/${dateKey}`;
+    return;
+  }
+  if (action === "toggle-speak-learned") {
+    const dateKey = selectedSpeakDate(route()[1]);
+    if (!dateKey) return;
+    state.speakLearnedDates = toggleLearnedDate(state.speakLearnedDates, dateKey);
+    await writeStore("speak-learned", { dates: state.speakLearnedDates });
+    await renderSpeak(route()[1]);
     return;
   }
   if (action === "speak-word") {

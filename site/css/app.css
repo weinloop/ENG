@@ -835,19 +835,71 @@ textarea {
   margin: 12px 0 0;
 }
 
-.speak-date {
-  display: grid;
-  gap: 8px;
-  max-width: 280px;
-  margin: 0 0 16px;
+.speak-calendar {
+  max-width: 360px;
+  margin: 0 0 18px;
 }
 
-.speak-date select {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
+.speak-calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.speak-calendar-weekdays,
+.speak-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.speak-calendar-weekdays {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.speak-day {
+  min-height: 40px;
+  padding: 0;
   border-radius: 10px;
   background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.speak-day.empty {
+  border: 0;
+  background: transparent;
+  min-height: 40px;
+}
+
+.speak-day.unavailable,
+.speak-day:disabled {
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.speak-day.learned {
+  background: color-mix(in srgb, var(--accent) 22%, var(--card));
+}
+
+.speak-day.selected {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.speak-day.today {
+  font-weight: 700;
+}
+
+.speak-learned-actions {
+  margin-top: 18px;
 }
 
 .speak-list {

@@ -29,6 +29,51 @@ export function resolveSpeakDate(requested, dates, today) {
   return list[0] || "";
 }
 
+export function monthKey(dateKey) {
+  return String(dateKey || "").slice(0, 7);
+}
+
+export function shiftMonth(month, delta) {
+  const [year, mon] = String(month || "").split("-").map(Number);
+  const date = new Date(Date.UTC(year, mon - 1 + Number(delta || 0), 1));
+  return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+export function calendarDays(month) {
+  const [year, mon] = String(month || "").split("-").map(Number);
+  if (!year || !mon) return [];
+  const first = new Date(Date.UTC(year, mon - 1, 1));
+  const daysInMonth = new Date(Date.UTC(year, mon, 0)).getUTCDate();
+  const cells = [];
+  for (let index = 0; index < first.getUTCDay(); index += 1) {
+    cells.push({ date: "", day: "" });
+  }
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    cells.push({
+      date: `${year}-${String(mon).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
+      day,
+    });
+  }
+  while (cells.length % 7) cells.push({ date: "", day: "" });
+  return cells;
+}
+
+export function isSpeakDateAvailable(dateKey, dates) {
+  return Boolean(dateKey) && (dates || []).includes(dateKey);
+}
+
+export function learnedDateSet(saved) {
+  return [...new Set((saved?.dates || []).filter(Boolean))].sort();
+}
+
+export function toggleLearnedDate(dates, dateKey) {
+  const next = new Set(learnedDateSet({ dates }));
+  if (!dateKey) return [...next].sort();
+  if (next.has(dateKey)) next.delete(dateKey);
+  else next.add(dateKey);
+  return [...next].sort();
+}
+
 export function buildFallbackPack(dateKey, words) {
   const items = (words || []).slice(0, 10);
   const sentences = items.slice(0, 5).map((item) => item.example || `Please use ${item.word} in a short sentence.`);

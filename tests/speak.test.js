@@ -1,7 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildFallbackPack, packForDate, resolveSpeakDate, speakingDates, wordBySource, wordCount } from "../site/js/speak.js";
+import {
+  buildFallbackPack,
+  calendarDays,
+  isSpeakDateAvailable,
+  learnedDateSet,
+  monthKey,
+  packForDate,
+  resolveSpeakDate,
+  shiftMonth,
+  speakingDates,
+  toggleLearnedDate,
+  wordBySource,
+  wordCount,
+} from "../site/js/speak.js";
 
 const schedule = JSON.parse(readFileSync(new URL("../site/content/schedule.json", import.meta.url)));
 const speaking = JSON.parse(readFileSync(new URL("../site/content/speaking.json", import.meta.url)));
@@ -65,4 +78,32 @@ test("today's speaking pack uses the day's new words", () => {
   for (const word of ["ransom", "monetary", "audit", "elevate", "wrap", "liable", "in time", "chaos", "set out", "authority"]) {
     assert.equal(text.includes(word), true, word);
   }
+});
+
+test("the speak calendar lays out December 2026 from Sunday and keeps every day", () => {
+  const days = calendarDays("2026-12");
+  assert.equal(days[0].date, "");
+  assert.equal(days[1].date, "");
+  assert.equal(days[2].date, "2026-12-01");
+  assert.equal(days.at(-1).date, "");
+  assert.equal(days.filter((item) => item.date).length, 31);
+  assert.equal(days.find((item) => item.date === "2026-12-30").day, 30);
+  assert.equal(monthKey("2026-12-30"), "2026-12");
+  assert.equal(shiftMonth("2026-12", -1), "2026-11");
+  assert.equal(shiftMonth("2026-01", -1), "2025-12");
+});
+
+test("a calendar day without a speaking pack is not selectable", () => {
+  const dates = speakingDates(speaking.packs, []);
+  assert.equal(isSpeakDateAvailable("2026-12-30", dates), true);
+  assert.equal(isSpeakDateAvailable("2026-12-31", dates), false);
+  assert.equal(isSpeakDateAvailable("2026-10-28", dates), false);
+});
+
+test("a learned speaking date can be marked and unmarked", () => {
+  assert.deepEqual(learnedDateSet(null), []);
+  assert.deepEqual(learnedDateSet({ dates: ["2026-12-30", ""] }), ["2026-12-30"]);
+  const marked = toggleLearnedDate(["2026-12-29"], "2026-12-30");
+  assert.deepEqual(marked, ["2026-12-29", "2026-12-30"]);
+  assert.deepEqual(toggleLearnedDate(marked, "2026-12-30"), ["2026-12-29"]);
 });
