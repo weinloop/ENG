@@ -12,6 +12,7 @@ import {
   resolveSpeakDate,
   shiftMonth,
   speakPassageHtml,
+  speakPassageToolbarHtml,
   speakWordDetail,
   speakingDates,
   toggleLearnedDate,
@@ -104,6 +105,17 @@ test("today's speaking pack uses the day's new words", () => {
   for (const word of ["hitchhike", "bewilder", "pathetic", "depress", "inject", "barren", "modest", "glide", "miserable", "malice"]) {
     assert.equal(text.includes(word), true, word);
   }
+});
+
+test("a Speak passage toolbar can repeat the passage until stopped", () => {
+  const idle = speakPassageToolbarHtml(false);
+  assert.match(idle, /data-action="play-speak"/);
+  assert.match(idle, /data-action="toggle-speak-loop"/);
+  assert.match(idle, /aria-pressed="false"/);
+  assert.match(idle, /aria-label="Repeat passage"/);
+  const looping = speakPassageToolbarHtml(true);
+  assert.match(looping, /aria-pressed="true"/);
+  assert.match(looping, /aria-label="Stop repeating passage"/);
 });
 
 test("a Speak passage bolds that day's learning words and opens them", () => {

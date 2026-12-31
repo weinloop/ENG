@@ -622,7 +622,14 @@ textarea {
   background: rgba(29, 26, 22, 0.06);
 }
 
+.speak-passage-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
 .speaker-icon,
+.loop-icon,
 .chevron-icon {
   width: 22px;
   height: 22px;
@@ -631,6 +638,11 @@ textarea {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.speak-loop.is-on {
+  color: var(--accent);
+  background: rgba(31, 95, 89, 0.1);
 }
 
 .speaker-icon .speaker-body {

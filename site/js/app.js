@@ -25,6 +25,7 @@ import {
   resolveSpeakDate,
   shiftMonth,
   speakPassageHtml,
+  speakPassageToolbarHtml,
   speakWordDetail,
   speakingDates,
   toggleLearnedDate,
@@ -72,6 +73,8 @@ const state = {
   currentQuestionId: "",
   levelDialogOpen: false,
   speakWordSource: "",
+  speakLoop: false,
+  speakLoopDate: "",
   speakCalendarMonth: "",
   speakCalendarOpen: false,
   speakLearnedDates: [],
@@ -139,21 +142,38 @@ function audioUrl(kind, id) {
   return `./audio/${voice}/examples/${id}.mp3`;
 }
 
-function speakFallback(text) {
+function speakFallback(text, loop = false) {
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "en-US";
+  utterance.onend = () => {
+    if (loop && state.speakLoop) speakFallback(text, true);
+  };
   window.speechSynthesis.speak(utterance);
 }
 
-async function playClip(url, fallbackText) {
+function stopSpeakPlayback() {
+  state.speakLoop = false;
+  state.speakLoopDate = "";
+  state.player.loop = false;
   state.player.pause();
+  window.speechSynthesis?.cancel();
+}
+
+async function playClip(url, fallbackText, options = {}) {
+  const loop = Boolean(options.loop);
+  if (!loop) {
+    state.speakLoop = false;
+    state.speakLoopDate = "";
+  }
+  state.player.pause();
+  state.player.loop = loop;
   state.player.src = url;
   try {
     await state.player.play();
   } catch {
-    speakFallback(fallbackText);
+    speakFallback(fallbackText, loop);
   }
 }
 
@@ -940,6 +960,7 @@ async function renderSpeak(requestedDate) {
   const dates = speakingDateList();
   const dateKey = selectedSpeakDate(requestedDate);
   const pack = dateKey ? speakingPackForDate(dateKey) : null;
+  if (state.speakLoop && state.speakLoopDate && state.speakLoopDate !== dateKey) stopSpeakPlayback();
   await readSpeakLearnedDates();
   if (!state.speakCalendarMonth) state.speakCalendarMonth = monthKey(dateKey);
   const datePicker = dates.length ? renderSpeakCalendar(dates, dateKey) : "";
@@ -960,10 +981,7 @@ async function renderSpeak(requestedDate) {
     ${renderSpeakWordList(pack)}
     ${renderSpeakWordDialog()}
     <section class="card vocab-start">
-      <div class="toolbar">
-        <h2>Short passage</h2>
-        <button type="button" class="icon-btn" data-action="play-speak" data-kind="passage" aria-label="Play passage">${speakerIcon()}</button>
-      </div>
+      ${speakPassageToolbarHtml(state.speakLoop && state.speakLoopDate === dateKey)}
       <p class="speak-passage">${speakPassageHtml(
         pack.passage,
         pack.words.map((source) => wordBySource(state.words, source)).filter(Boolean),
@@ -1223,6 +1241,7 @@ async function render() {
       await renderSpeak(parts[1]);
       return;
     }
+    stopSpeakPlayback();
     state.speakWordSource = "";
     state.speakCalendarMonth = "";
     state.speakCalendarOpen = false;
@@ -1582,7 +1601,11 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "play-word") {
     const word = state.words.find((item) => item.id === control.dataset.id);
-    if (word) playClip(audioUrl("word", word.id), word.word);
+    if (word) {
+      const looping = state.speakLoop;
+      playClip(audioUrl("word", word.id), word.word);
+      if (looping && route()[0] === "speak") await renderSpeak(route()[1]);
+    }
     return;
   }
   if (action === "play-speak") {
@@ -1591,7 +1614,25 @@ document.addEventListener("click", async (event) => {
     const text = pack.passage;
     const voice = state.settings.voice === "emma" ? "emma" : "andrew";
     const file = `${pack.date}-passage`;
+    const looping = state.speakLoop;
     playClip(`./audio/${voice}/speaking/${file}.mp3`, text);
+    if (looping) await renderSpeak(route()[1]);
+    return;
+  }
+  if (action === "toggle-speak-loop") {
+    const pack = speakingPackForDate(selectedSpeakDate(route()[1]));
+    if (!pack) return;
+    if (state.speakLoop) {
+      stopSpeakPlayback();
+    } else {
+      const text = pack.passage;
+      const voice = state.settings.voice === "emma" ? "emma" : "andrew";
+      const file = `${pack.date}-passage`;
+      state.speakLoop = true;
+      state.speakLoopDate = pack.date;
+      playClip(`./audio/${voice}/speaking/${file}.mp3`, text, { loop: true });
+    }
+    await renderSpeak(route()[1]);
     return;
   }
   if (action === "play-meaning") {
