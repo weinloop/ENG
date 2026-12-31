@@ -15,11 +15,14 @@ function escapeHtml(value) {
 export function speakPassageHtml(passage, words) {
   const text = String(passage || "");
   const matches = findStoryMatches(text, words);
+  const byId = new Map((words || []).map((item) => [item.id, item]));
   let html = "";
   let cursor = 0;
   for (const match of matches) {
     html += escapeHtml(text.slice(cursor, match.start));
-    html += `<strong>${escapeHtml(text.slice(match.start, match.end))}</strong>`;
+    const item = byId.get(match.id) || {};
+    const source = item.source || item.word || "";
+    html += `<button type="button" class="speak-passage-word" data-action="speak-word" data-source="${escapeHtml(source)}"><strong>${escapeHtml(text.slice(match.start, match.end))}</strong></button>`;
     cursor = match.end;
   }
   html += escapeHtml(text.slice(cursor));

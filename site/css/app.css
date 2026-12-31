@@ -818,15 +818,42 @@ textarea {
   line-height: 1.8;
 }
 
-.speak-word {
+.speak-word-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.speak-word-play {
+  width: 28px;
+  height: 28px;
+}
+
+.speak-word,
+.speak-passage-word {
   display: inline;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+
+.speak-word {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.speak-passage-word {
+  cursor: pointer;
+}
+
+.speak-passage-word strong {
+  font-weight: 700;
 }
 
 .speak-example {

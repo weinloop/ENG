@@ -900,10 +900,13 @@ function renderSpeakWordList(pack) {
     <p class="lede speak-words">
       ${escapeHtml(pack.date)}
       ${pack.words
-        .map(
-          (word) =>
-            ` · <button type="button" class="speak-word" data-action="speak-word" data-source="${escapeHtml(word)}">${escapeHtml(word)}</button>`,
-        )
+        .map((source) => {
+          const word = wordBySource(state.words, source);
+          const play = word
+            ? `<button type="button" class="icon-btn speak-word-play" data-action="play-word" data-id="${escapeHtml(word.id)}" aria-label="Play ${escapeHtml(word.word)}">${speakerIcon()}</button>`
+            : "";
+          return ` · <span class="speak-word-item"><button type="button" class="speak-word" data-action="speak-word" data-source="${escapeHtml(source)}">${escapeHtml(source)}</button>${play}</span>`;
+        })
         .join("")}
     </p>
   `;
@@ -918,6 +921,7 @@ function renderSpeakWordDialog() {
       <div class="dialog card" role="dialog" aria-modal="true" aria-labelledby="speak-word-title">
         <div class="toolbar">
           <h2 id="speak-word-title">${escapeHtml(word.source || word.word)}</h2>
+          <button type="button" class="icon-btn" data-action="play-word" data-id="${escapeHtml(word.id)}" aria-label="Play ${escapeHtml(word.word)}">${speakerIcon()}</button>
         </div>
         ${speakWordDetail(
           pictogramSvg(word.source || word.word),
@@ -1574,6 +1578,11 @@ document.addEventListener("click", async (event) => {
   if (action === "close-speak-word") {
     state.speakWordSource = "";
     await renderSpeak(route()[1]);
+    return;
+  }
+  if (action === "play-word") {
+    const word = state.words.find((item) => item.id === control.dataset.id);
+    if (word) playClip(audioUrl("word", word.id), word.word);
     return;
   }
   if (action === "play-speak") {
