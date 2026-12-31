@@ -85,6 +85,45 @@ const PHRASES = {
   "set in": String.raw`\b(?:set|sets|setting)\s+in\b`,
   "in time": String.raw`\bin time\b`,
   "set out": String.raw`\b(?:set|sets|setting)\s+out\b`,
+  "in no time": String.raw`\bin no time\b`,
+  "come across": String.raw`\b(?:come|comes|came|coming)\s+across\b`,
+  "go back": String.raw`\b(?:go|goes|went|going|gone)\s+back\b`,
+  "go into": String.raw`\b(?:go|goes|went|going|gone)\s+into\b`,
+  "go by": String.raw`\b(?:go|goes|went|going|gone)\s+by\b`,
+  "go through": String.raw`\b(?:go|goes|went|going|gone)\s+through\b`,
+  "go with": String.raw`\b(?:go|goes|went|going|gone)\s+with\b`,
+  "get round": String.raw`\b(?:get|gets|got|getting)\s+round\b`,
+  "get through": String.raw`\b(?:get|gets|got|getting)\s+through\b`,
+  "get away": String.raw`\b(?:get|gets|got|getting)\s+away\b`,
+  "get off": String.raw`\b(?:get|gets|got|getting)\s+off\b`,
+  "get on": String.raw`\b(?:get|gets|got|getting)\s+on\b`,
+  "get at": String.raw`\b(?:get|gets|got|getting)\s+at\b`,
+  "keep off": String.raw`\b(?:keep|keeps|kept|keeping)\s+off\b`,
+  "check out": String.raw`\b(?:check|checks|checked|checking)\s+out\b`,
+  "cast off": String.raw`\b(?:cast|casts|casting)\s+off\b`,
+  "set off": String.raw`\b(?:set|sets|setting)\s+off\b`,
+  "clear out": String.raw`\b(?:clear|clears|cleared|clearing)\s+out\b`,
+  "pull over": String.raw`\b(?:pull|pulls|pulled|pulling)\s+over\b`,
+  "look for": String.raw`\b(?:look|looks|looked|looking)\s+for\b`,
+  "look out for": String.raw`\b(?:look|looks|looked|looking)\s+out for\b`,
+  "leave for": String.raw`\b(?:leave|leaves|left|leaving)\s+for\b`,
+  "leave behind": String.raw`\b(?:leave|leaves|left|leaving)\s+(?:\w+\s+){0,3}behind\b`,
+  "come along": String.raw`\b(?:come|comes|came|coming)\s+along\b`,
+  "stick around": String.raw`\b(?:stick|sticks|stuck|sticking)\s+around\b`,
+  "take off": String.raw`\b(?:take|takes|took|taken|taking)\s+off\b`,
+  "end up": String.raw`\b(?:end|ends|ended|ending)\s+up\b`,
+  "break away": String.raw`\b(?:break|breaks|broke|broken|breaking)\s+away\b`,
+  "give way": String.raw`\b(?:give|gives|gave|given|giving)\s+way\b`,
+  "pass by": String.raw`\b(?:pass|passes|passed|passing)\s+by\b`,
+  "pick up": String.raw`\b(?:pick|picks|picked|picking)\s+(?:\w+\s+){0,2}up\b`,
+  "settle in": String.raw`\b(?:settle|settles|settled|settling)\s+(?:\w+\s+){0,2}in\b`,
+  "stand in line": String.raw`\b(?:stand|stands|stood|standing)\s+in line\b`,
+  "later on": String.raw`\blater on\b`,
+  "at full tilt": String.raw`\bat full tilt\b`,
+  "on board": String.raw`\bon board\b`,
+  "all set": String.raw`\ball set\b`,
+  "find one's bearings": String.raw`\b(?:find|finds|found|finding)\s+(?:one's|his|her|their|my|your)\s+bearings\b`,
+  "lose one's bearings": String.raw`\b(?:lose|loses|lost|losing)\s+(?:one's|his|her|their|my|your)\s+bearings\b`,
 };
 
 const EXTRAS = {
@@ -95,6 +134,9 @@ const EXTRAS = {
   series: ["series"],
   pants: ["pants"],
   focus: ["focus", "focused", "focuses", "focusing"],
+  harbor: ["harbor", "harbors", "harbour", "harbours"],
+  memento: ["memento", "mementos"],
+  laden: ["laden"],
 };
 
 function escapeRegExp(value) {
@@ -130,6 +172,7 @@ function inflections(word) {
 
 function patternFor(item) {
   const word = String(item.word || "").toLowerCase();
+  if (word === "situate") return /\b(?:situate|situates|situating)\b/gi;
   if (PHRASES[word]) return new RegExp(PHRASES[word], "gi");
   if (word.includes(" ") || word.includes("'")) {
     return new RegExp(`\\b${escapeRegExp(word)}\\b`, "gi");

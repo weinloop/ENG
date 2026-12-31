@@ -46,6 +46,7 @@ const state = {
   publishedQuestions: [],
   schedule: { groups: [] },
   speaking: { packs: [] },
+  readerWords: [],
   localWords: [],
   localGroups: [],
   vocabulary: { questions: [] },
@@ -367,6 +368,7 @@ async function renderVocabularyHome() {
       <p><a href="#/vocabulary/phrases">Practice phrases</a></p>
       <p><a href="#/speak">Practice today's spoken English</a></p>
       <p><a href="#/review">Open today's review plan</a></p>
+      <p><a href="#/story/north-harbour">Read The Road Back to North Harbour</a></p>
       <p><a href="#/story">Read the B2 stories</a></p>
       <div class="settings-list">
         <div class="settings-row">
@@ -932,9 +934,16 @@ function renderSpeakWordList(pack) {
   `;
 }
 
-function renderSpeakWordDialog() {
-  if (!state.speakWordSource) return "";
-  const word = wordBySource(state.words, state.speakWordSource);
+function readerWordBySource(source) {
+  const key = String(source || "").toLowerCase();
+  return (
+    state.readerWords.find((item) => String(item.source || "").toLowerCase() === key) ||
+    state.readerWords.find((item) => String(item.word || "").toLowerCase() === key) ||
+    null
+  );
+}
+
+function speakWordDialogHtml(word) {
   if (!word) return "";
   return `
     <div class="dialog-backdrop" id="speak-word-dialog">
@@ -954,6 +963,55 @@ function renderSpeakWordDialog() {
       </div>
     </div>
   `;
+}
+
+function renderSpeakWordDialog() {
+  if (!state.speakWordSource) return "";
+  const word = wordBySource(state.words, state.speakWordSource);
+  if (!word) return "";
+  return speakWordDialogHtml(word);
+}
+
+function closeReaderWordDialog() {
+  document.getElementById("speak-word-dialog")?.remove();
+}
+
+function showReaderWordDialog() {
+  closeReaderWordDialog();
+  const word = readerWordBySource(state.speakWordSource);
+  const html = speakWordDialogHtml(word);
+  if (!html) return;
+  document.body.insertAdjacentHTML("beforeend", html);
+}
+
+function annotateReaderStory(article) {
+  const byId = new Map(state.readerWords.map((item) => [item.id, item]));
+  const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    if (node.parentElement?.closest("button, a, .story-toc")) continue;
+    const matches = findStoryMatches(node.textContent, state.readerWords);
+    if (!matches.length) continue;
+    const fragment = document.createDocumentFragment();
+    let cursor = 0;
+    for (const match of matches) {
+      if (match.start > cursor) fragment.append(node.textContent.slice(cursor, match.start));
+      const item = byId.get(match.id) || {};
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "speak-passage-word";
+      button.dataset.action = "speak-word";
+      button.dataset.source = item.source || item.word || "";
+      const strong = document.createElement("strong");
+      strong.textContent = node.textContent.slice(match.start, match.end);
+      button.append(strong);
+      fragment.append(button);
+      cursor = match.end;
+    }
+    if (cursor < node.textContent.length) fragment.append(node.textContent.slice(cursor));
+    node.parentNode.replaceChild(fragment, node);
+  }
 }
 
 async function renderSpeak(requestedDate) {
@@ -1146,14 +1204,24 @@ const STORIES = {
     file: "./content/eval-set.html",
     lede: "An English short story about how an AI startup finds a hospital problem, builds a model, and learns to run the company around it.",
   },
+  "north-harbour": {
+    file: "./content/north-harbour.html",
+    lede: "Angenla travels back to North Harbour after the storm. Click a bold word to hear it and see the meaning.",
+    reader: true,
+  },
 };
 
 function renderStoryHome() {
   main.innerHTML = `
     <p class="kicker">Reading</p>
     <h1 class="page-title">B2 Stories</h1>
-    <p class="lede">Three English short stories that use the current B2 vocabulary list.</p>
+    <p class="lede">Read a longer story, then the three B2 short stories.</p>
     <div class="card-grid">
+      <article class="card story-card">
+        <h2>The Road Back to North Harbour</h2>
+        <p class="muted">Angenla brings the first supplies home. Bold words open a short meaning card.</p>
+        <p><a href="#/story/north-harbour">Read this story</a></p>
+      </article>
       <article class="card story-card">
         <h2>The Night Shift Model</h2>
         <p class="muted">An IT technical manager learns AI and has to decide what a model is allowed to do.</p>
@@ -1182,6 +1250,30 @@ async function renderStory(storyId) {
   const response = await fetch(story.file);
   if (!response.ok) throw new Error("The story is not available.");
   const storyHtml = await response.text();
+  if (story.reader) {
+    main.innerHTML = `
+      <p class="kicker"><a href="#/story">Reading</a></p>
+      <p class="lede">${escapeHtml(story.lede)}</p>
+      ${storyHtml}
+    `;
+    const reader = main.querySelector(".story");
+    if (reader) annotateReaderStory(reader);
+    const readerHeadings = [...main.querySelectorAll(".story h2")];
+    if (readerHeadings.length) {
+      const toc = document.createElement("nav");
+      toc.className = "story-toc";
+      toc.setAttribute("aria-label", "Story sections");
+      toc.innerHTML = readerHeadings
+        .map((heading, index) => {
+          heading.id = `story-section-${index + 1}`;
+          return `<button type="button" class="secondary" data-action="jump-story" data-target="${heading.id}">${escapeHtml(heading.textContent)}</button>`;
+        })
+        .join("");
+      reader?.insertBefore(toc, reader.querySelector("h2"));
+    }
+    if (state.speakWordSource) showReaderWordDialog();
+    return;
+  }
   const marked = await readMarkedIds();
   main.innerHTML = `
     <p class="kicker"><a href="#/story">Reading</a></p>
@@ -1206,22 +1298,25 @@ async function renderStory(storyId) {
 }
 
 async function render() {
+  closeReaderWordDialog();
   applyTheme();
   applyFontScale();
   offlineBanner.hidden = !state.usedCache;
   const parts = route();
   try {
     if (!state.publishedWords.length) {
-      const [words, vocabulary, schedule, speaking] = await Promise.all([
+      const [words, vocabulary, schedule, speaking, northHarbour] = await Promise.all([
         loadJson("./content/words.json"),
         loadJson("./content/vocabulary.json"),
         loadJson("./content/schedule.json"),
         loadJson("./content/speaking.json"),
+        loadJson("./content/north-harbour.json"),
       ]);
       state.publishedWords = words.words || [];
       state.publishedQuestions = vocabulary.questions || [];
       state.schedule = schedule;
       state.speaking = speaking;
+      state.readerWords = northHarbour.words || [];
       await hydrateLexicon();
     }
     if (parts[0] === "story" && parts[1] === "recall") {
@@ -1453,6 +1548,10 @@ document.addEventListener("submit", async (event) => {
 document.addEventListener("click", async (event) => {
   if (state.speakWordSource && event.target.id === "speak-word-dialog") {
     state.speakWordSource = "";
+    if (route()[0] === "story" && route()[1] === "north-harbour") {
+      closeReaderWordDialog();
+      return;
+    }
     await renderSpeak(route()[1]);
     return;
   }
@@ -1591,16 +1690,26 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "speak-word") {
     state.speakWordSource = control.dataset.source || "";
+    if (route()[0] === "story" && route()[1] === "north-harbour") {
+      showReaderWordDialog();
+      return;
+    }
     await renderSpeak(route()[1]);
     return;
   }
   if (action === "close-speak-word") {
     state.speakWordSource = "";
+    if (route()[0] === "story" && route()[1] === "north-harbour") {
+      closeReaderWordDialog();
+      return;
+    }
     await renderSpeak(route()[1]);
     return;
   }
   if (action === "play-word") {
-    const word = state.words.find((item) => item.id === control.dataset.id);
+    const word =
+      state.words.find((item) => item.id === control.dataset.id) ||
+      state.readerWords.find((item) => item.id === control.dataset.id);
     if (word) {
       const looping = state.speakLoop;
       playClip(audioUrl("word", word.id), word.word);

@@ -1,4 +1,4 @@
-const APP_VERSION = "2026-12-31.8";
+const APP_VERSION = "2026-12-31.9";
 const AUDIO_LIMIT = 240;
 const SHELL_CACHE = `english-practice-shell-${APP_VERSION}`;
 const CONTENT_CACHE = `english-practice-content-${APP_VERSION}`;
@@ -31,6 +31,8 @@ const SHELL = [
   "./content/story.html",
   "./content/runway.html",
   "./content/eval-set.html",
+  "./content/north-harbour.html",
+  "./content/north-harbour.json",
 ];
 
 self.addEventListener("install", (event) => {

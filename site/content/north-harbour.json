@@ -1,0 +1,2175 @@
+{
+  "version": "2026-12-31.1",
+  "words": [
+    {
+      "id": "situate",
+      "word": "situate",
+      "source": "situate",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to put something in a particular place",
+      "example": "We will situate the desk by the door.",
+      "exampleMeaning": "In this sentence, situate means: to put something in a particular place."
+    },
+    {
+      "id": "hitchhike",
+      "word": "hitchhike",
+      "source": "hitchhike",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to travel by getting free rides in cars",
+      "example": "She could not hitchhike because no cars were coming.",
+      "exampleMeaning": "In this sentence, hitchhike means: to travel by getting free rides in cars."
+    },
+    {
+      "id": "in-time",
+      "word": "in time",
+      "source": "in time",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "early enough, or before it is too late",
+      "example": "She jumped back just in time.",
+      "exampleMeaning": "In this sentence, in time means: early enough, or before it is too late."
+    },
+    {
+      "id": "set-out",
+      "word": "set out",
+      "source": "set out",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to start a journey",
+      "example": "The long road home was about to set out.",
+      "exampleMeaning": "In this sentence, set out means: to start a journey."
+    },
+    {
+      "id": "come-upon",
+      "word": "come upon",
+      "source": "come upon",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to find something by chance",
+      "example": "By noon she came upon a junction.",
+      "exampleMeaning": "In this sentence, come upon means: to find something by chance."
+    },
+    {
+      "id": "shelter",
+      "word": "shelter",
+      "source": "shelter",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a place that protects people from weather or danger",
+      "example": "Angenla dashed to a stone shelter.",
+      "exampleMeaning": "In this sentence, shelter means: a place that protects people from weather or danger."
+    },
+    {
+      "id": "excursion",
+      "word": "excursion",
+      "source": "excursion",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a short trip, usually for pleasure",
+      "example": "The poster showed a summer excursion.",
+      "exampleMeaning": "In this sentence, excursion means: a short trip, usually for pleasure."
+    },
+    {
+      "id": "collide",
+      "word": "collide",
+      "source": "collide",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to hit something while moving",
+      "example": "The two cars did not collide hard.",
+      "exampleMeaning": "In this sentence, collide means: to hit something while moving."
+    },
+    {
+      "id": "crash",
+      "word": "crash",
+      "source": "crash",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a sudden accident in which vehicles hit something",
+      "example": "At a corner she came upon a crash.",
+      "exampleMeaning": "In this sentence, crash means: a sudden accident in which vehicles hit something."
+    },
+    {
+      "id": "look-round",
+      "word": "look round",
+      "source": "look round",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to turn and look around a place",
+      "example": "She looked round the room one last time.",
+      "exampleMeaning": "In this sentence, look round means: to turn and look around a place."
+    },
+    {
+      "id": "divert",
+      "word": "divert",
+      "source": "divert",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to change the direction of a route",
+      "example": "The driver said he would divert to the east road.",
+      "exampleMeaning": "In this sentence, divert means: to change the direction of a route."
+    },
+    {
+      "id": "peril",
+      "word": "peril",
+      "source": "peril",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "serious danger",
+      "example": "The cliff path offered peril with lunch.",
+      "exampleMeaning": "In this sentence, peril means: serious danger."
+    },
+    {
+      "id": "puncture",
+      "word": "puncture",
+      "source": "puncture",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a small hole in a tyre",
+      "example": "The shuttle had a puncture and would not come.",
+      "exampleMeaning": "In this sentence, puncture means: a small hole in a tyre."
+    },
+    {
+      "id": "junction",
+      "word": "junction",
+      "source": "junction",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a place where roads meet",
+      "example": "She came upon a junction with three signs.",
+      "exampleMeaning": "In this sentence, junction means: a place where roads meet."
+    },
+    {
+      "id": "block",
+      "word": "block",
+      "source": "block",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to stop a road or path from being used",
+      "example": "The road ahead was blocked by stones.",
+      "exampleMeaning": "In this sentence, block means: to stop a road or path from being used."
+    },
+    {
+      "id": "haven",
+      "word": "haven",
+      "source": "haven",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a safe or peaceful place",
+      "example": "The small room was a haven for one night.",
+      "exampleMeaning": "In this sentence, haven means: a safe or peaceful place."
+    },
+    {
+      "id": "quaint",
+      "word": "quaint",
+      "source": "quaint",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "attractive in an old-fashioned way",
+      "example": "The houses were quaint, with blue doors.",
+      "exampleMeaning": "In this sentence, quaint means: attractive in an old-fashioned way."
+    },
+    {
+      "id": "farewell",
+      "word": "farewell",
+      "source": "farewell",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "an act of saying goodbye",
+      "example": "They said farewell at the bus door.",
+      "exampleMeaning": "In this sentence, farewell means: an act of saying goodbye."
+    },
+    {
+      "id": "swerve",
+      "word": "swerve",
+      "source": "swerve",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to change direction suddenly",
+      "example": "She had to swerve around a fallen tree.",
+      "exampleMeaning": "In this sentence, swerve means: to change direction suddenly."
+    },
+    {
+      "id": "proceed",
+      "word": "proceed",
+      "source": "proceed",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to continue or go forward",
+      "example": "She still had to proceed after breakfast.",
+      "exampleMeaning": "In this sentence, proceed means: to continue or go forward."
+    },
+    {
+      "id": "nowhere",
+      "word": "nowhere",
+      "source": "nowhere",
+      "level": "B2",
+      "partOfSpeech": "adverb",
+      "definition": "in or to no place",
+      "example": "One sign pointed nowhere useful at all.",
+      "exampleMeaning": "In this sentence, nowhere means: in or to no place."
+    },
+    {
+      "id": "odyssey",
+      "word": "odyssey",
+      "source": "odyssey",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a long journey full of difficulty",
+      "example": "The long road home was her own small odyssey.",
+      "exampleMeaning": "In this sentence, odyssey means: a long journey full of difficulty."
+    },
+    {
+      "id": "cut-across",
+      "word": "cut across",
+      "source": "cut across",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to go straight across an area",
+      "example": "She had to cut across a wet field.",
+      "exampleMeaning": "In this sentence, cut across means: to go straight across an area."
+    },
+    {
+      "id": "rescue",
+      "word": "rescue",
+      "source": "rescue",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the act of saving someone from danger",
+      "example": "The museum showed a parachute from a rescue drill.",
+      "exampleMeaning": "In this sentence, rescue means: the act of saving someone from danger."
+    },
+    {
+      "id": "wreck",
+      "word": "wreck",
+      "source": "wreck",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a ship or vehicle that is badly damaged",
+      "example": "She saw a yacht on the rocks, a wreck from the storm.",
+      "exampleMeaning": "In this sentence, wreck means: a ship or vehicle that is badly damaged."
+    },
+    {
+      "id": "paddle",
+      "word": "paddle",
+      "source": "paddle",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to move a small boat with short poles",
+      "example": "Two children paddled in a circle.",
+      "exampleMeaning": "In this sentence, paddle means: to move a small boat with short poles."
+    },
+    {
+      "id": "orientate-oneself",
+      "word": "orientate oneself",
+      "source": "orientate oneself",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to find out where you are and which way to go",
+      "example": "At the top she stopped to orientate herself.",
+      "exampleMeaning": "In this sentence, orientate oneself means: to find out where you are and which way to go."
+    },
+    {
+      "id": "artery",
+      "word": "artery",
+      "source": "artery",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a main road that carries traffic into a place",
+      "example": "The main road was the artery into the city.",
+      "exampleMeaning": "In this sentence, artery means: a main road that carries traffic into a place."
+    },
+    {
+      "id": "maritime",
+      "word": "maritime",
+      "source": "maritime",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "connected with the sea and ships",
+      "example": "The maritime world was hurt, but it was not dead.",
+      "exampleMeaning": "In this sentence, maritime means: connected with the sea and ships."
+    },
+    {
+      "id": "parachute",
+      "word": "parachute",
+      "source": "parachute",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a large cloth that lets a person fall slowly from the air",
+      "example": "The museum showed a dusty parachute.",
+      "exampleMeaning": "In this sentence, parachute means: a large cloth that lets a person fall slowly from the air."
+    },
+    {
+      "id": "pilot",
+      "word": "pilot",
+      "source": "pilot",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a person who flies a plane",
+      "example": "A pilot checked the wing.",
+      "exampleMeaning": "In this sentence, pilot means: a person who flies a plane."
+    },
+    {
+      "id": "port",
+      "word": "port",
+      "source": "port",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a town where ships load and unload",
+      "example": "Send me a message when you reach the port.",
+      "exampleMeaning": "In this sentence, port means: a town where ships load and unload."
+    },
+    {
+      "id": "ferry",
+      "word": "ferry",
+      "source": "ferry",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a boat that carries people across water",
+      "example": "A small ferry sat by the bank.",
+      "exampleMeaning": "In this sentence, ferry means: a boat that carries people across water."
+    },
+    {
+      "id": "check-in",
+      "word": "check in",
+      "source": "check in",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to report your arrival at a hotel or desk",
+      "example": "Angenla checked in and washed her face.",
+      "exampleMeaning": "In this sentence, check in means: to report your arrival at a hotel or desk."
+    },
+    {
+      "id": "platform",
+      "word": "platform",
+      "source": "platform",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the raised area beside a railway track",
+      "example": "People stood on the platform and watched the train stop.",
+      "exampleMeaning": "In this sentence, platform means: the raised area beside a railway track."
+    },
+    {
+      "id": "itinerary",
+      "word": "itinerary",
+      "source": "itinerary",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a plan of a journey",
+      "example": "She wrote a short itinerary on a receipt.",
+      "exampleMeaning": "In this sentence, itinerary means: a plan of a journey."
+    },
+    {
+      "id": "go-round",
+      "word": "go round",
+      "source": "go round",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to travel around something instead of through it",
+      "example": "We will go round the sea road.",
+      "exampleMeaning": "In this sentence, go round means: to travel around something instead of through it."
+    },
+    {
+      "id": "roam",
+      "word": "roam",
+      "source": "roam",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to walk without a fixed plan",
+      "example": "She did not want to roam without a plan.",
+      "exampleMeaning": "In this sentence, roam means: to walk without a fixed plan."
+    },
+    {
+      "id": "embark",
+      "word": "embark",
+      "source": "embark",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to go onto a ship or plane",
+      "example": "The passengers began to embark.",
+      "exampleMeaning": "In this sentence, embark means: to go onto a ship or plane."
+    },
+    {
+      "id": "cosmopolitan",
+      "word": "cosmopolitan",
+      "source": "cosmopolitan",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "including people from many countries",
+      "example": "In a better year this town was cosmopolitan.",
+      "exampleMeaning": "In this sentence, cosmopolitan means: including people from many countries."
+    },
+    {
+      "id": "throng",
+      "word": "throng",
+      "source": "throng",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a large crowd of people",
+      "example": "A throng of people stood near the ticket office.",
+      "exampleMeaning": "In this sentence, throng means: a large crowd of people."
+    },
+    {
+      "id": "navigable",
+      "word": "navigable",
+      "source": "navigable",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "deep and wide enough for boats",
+      "example": "The water was high but navigable.",
+      "exampleMeaning": "In this sentence, navigable means: deep and wide enough for boats."
+    },
+    {
+      "id": "obstruct",
+      "word": "obstruct",
+      "source": "obstruct",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to block a path or make movement difficult",
+      "example": "A cart obstructed the lane.",
+      "exampleMeaning": "In this sentence, obstruct means: to block a path or make movement difficult."
+    },
+    {
+      "id": "aviation",
+      "word": "aviation",
+      "source": "aviation",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the activity of flying aircraft",
+      "example": "A sign pointed to the aviation field.",
+      "exampleMeaning": "In this sentence, aviation means: the activity of flying aircraft."
+    },
+    {
+      "id": "resort",
+      "word": "resort",
+      "source": "resort",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a place where people go for holidays",
+      "example": "One sign pointed to a resort.",
+      "exampleMeaning": "In this sentence, resort means: a place where people go for holidays."
+    },
+    {
+      "id": "transit",
+      "word": "transit",
+      "source": "transit",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the system of buses or trains in a city",
+      "example": "A transit map showed bus lines that no longer ran.",
+      "exampleMeaning": "In this sentence, transit means: the system of buses or trains in a city."
+    },
+    {
+      "id": "go-back",
+      "word": "go back",
+      "source": "go back",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to return to a place",
+      "example": "The next morning Angenla went back to the warehouse.",
+      "exampleMeaning": "In this sentence, go back means: to return to a place."
+    },
+    {
+      "id": "brake",
+      "word": "brake",
+      "source": "brake",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to slow down or stop a vehicle",
+      "example": "The bus had to brake hard.",
+      "exampleMeaning": "In this sentence, brake means: to slow down or stop a vehicle."
+    },
+    {
+      "id": "keep-off",
+      "word": "keep off",
+      "source": "keep off",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to stay away from a place",
+      "example": "A painted sign said keep off the bridge.",
+      "exampleMeaning": "In this sentence, keep off means: to stay away from a place."
+    },
+    {
+      "id": "accompany",
+      "word": "accompany",
+      "source": "accompany",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to go somewhere with someone",
+      "example": "A woman had come to accompany her father.",
+      "exampleMeaning": "In this sentence, accompany means: to go somewhere with someone."
+    },
+    {
+      "id": "lodging",
+      "word": "lodging",
+      "source": "lodging",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a place to stay for the night",
+      "example": "The woman offered lodging for the night.",
+      "exampleMeaning": "In this sentence, lodging means: a place to stay for the night."
+    },
+    {
+      "id": "toll",
+      "word": "toll",
+      "source": "toll",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "money paid to use a road or bridge",
+      "example": "One sheet was from the toll road.",
+      "exampleMeaning": "In this sentence, toll means: money paid to use a road or bridge."
+    },
+    {
+      "id": "admission",
+      "word": "admission",
+      "source": "admission",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the money or permission needed to enter a place",
+      "example": "Admission was free that week.",
+      "exampleMeaning": "In this sentence, admission means: the money or permission needed to enter a place."
+    },
+    {
+      "id": "check-out",
+      "word": "check out",
+      "source": "check out",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to leave a hotel and pay the bill",
+      "example": "In the morning she did not check out at once.",
+      "exampleMeaning": "In this sentence, check out means: to leave a hotel and pay the bill."
+    },
+    {
+      "id": "freight",
+      "word": "freight",
+      "source": "freight",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "goods carried by truck, train, or ship",
+      "example": "Freight trucks stood in a line.",
+      "exampleMeaning": "In this sentence, freight means: goods carried by truck, train, or ship."
+    },
+    {
+      "id": "harbor",
+      "word": "harbor",
+      "source": "harbor",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a sheltered place where ships stay",
+      "example": "Angenla walked toward the harbor.",
+      "exampleMeaning": "In this sentence, harbor means: a sheltered place where ships stay."
+    },
+    {
+      "id": "intersection",
+      "word": "intersection",
+      "source": "intersection",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a place where roads cross",
+      "example": "The bus hit congestion near an intersection.",
+      "exampleMeaning": "In this sentence, intersection means: a place where roads cross."
+    },
+    {
+      "id": "dash",
+      "word": "dash",
+      "source": "dash",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to run quickly",
+      "example": "Angenla dashed to a stone shelter.",
+      "exampleMeaning": "In this sentence, dash means: to run quickly."
+    },
+    {
+      "id": "haul",
+      "word": "haul",
+      "source": "haul",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to pull or carry something heavy",
+      "example": "A farmer was trying to haul the cart out of a ditch.",
+      "exampleMeaning": "In this sentence, haul means: to pull or carry something heavy."
+    },
+    {
+      "id": "lane",
+      "word": "lane",
+      "source": "lane",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a narrow road, or one part of a road",
+      "example": "The cart obstructed the lane.",
+      "exampleMeaning": "In this sentence, lane means: a narrow road, or one part of a road."
+    },
+    {
+      "id": "souvenir",
+      "word": "souvenir",
+      "source": "souvenir",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "something you buy to remember a place",
+      "example": "The gift shop sold one lonely souvenir.",
+      "exampleMeaning": "In this sentence, souvenir means: something you buy to remember a place."
+    },
+    {
+      "id": "consign",
+      "word": "consign",
+      "source": "consign",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to send goods to a person or place",
+      "example": "She asked the clerk to consign the boxes to the clinic.",
+      "exampleMeaning": "In this sentence, consign means: to send goods to a person or place."
+    },
+    {
+      "id": "tunnel",
+      "word": "tunnel",
+      "source": "tunnel",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a passage through a hill or under the ground",
+      "example": "She had to pass a tunnel.",
+      "exampleMeaning": "In this sentence, tunnel means: a passage through a hill or under the ground."
+    },
+    {
+      "id": "courier",
+      "word": "courier",
+      "source": "courier",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a person who delivers messages or packages",
+      "example": "A courier on a bicycle shot past.",
+      "exampleMeaning": "In this sentence, courier means: a person who delivers messages or packages."
+    },
+    {
+      "id": "linger",
+      "word": "linger",
+      "source": "linger",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to stay somewhere longer than needed",
+      "example": "You can linger, the innkeeper said.",
+      "exampleMeaning": "In this sentence, linger means: to stay somewhere longer than needed."
+    },
+    {
+      "id": "transfer",
+      "word": "transfer",
+      "source": "transfer",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to move people or goods from one place to another",
+      "example": "We will stop at West Bay and transfer you.",
+      "exampleMeaning": "In this sentence, transfer means: to move people or goods from one place to another."
+    },
+    {
+      "id": "alongside",
+      "word": "alongside",
+      "source": "alongside",
+      "level": "B2",
+      "partOfSpeech": "preposition",
+      "definition": "next to the side of something",
+      "example": "They walked alongside the water.",
+      "exampleMeaning": "In this sentence, alongside means: next to the side of something."
+    },
+    {
+      "id": "vehicle",
+      "word": "vehicle",
+      "source": "vehicle",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a car, truck, or similar machine for travel",
+      "example": "The vehicle was old, but it ran.",
+      "exampleMeaning": "In this sentence, vehicle means: a car, truck, or similar machine for travel."
+    },
+    {
+      "id": "raft",
+      "word": "raft",
+      "source": "raft",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a flat boat made of wood or other material",
+      "example": "She saw a raft tied to a post.",
+      "exampleMeaning": "In this sentence, raft means: a flat boat made of wood or other material."
+    },
+    {
+      "id": "vicinity",
+      "word": "vicinity",
+      "source": "vicinity",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the area near a place",
+      "example": "She reached a village in the vicinity of the river.",
+      "exampleMeaning": "In this sentence, vicinity means: the area near a place."
+    },
+    {
+      "id": "maiden",
+      "word": "maiden",
+      "source": "maiden",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "first of its kind",
+      "example": "This was the steamer's maiden run after the storm.",
+      "exampleMeaning": "In this sentence, maiden means: first of its kind."
+    },
+    {
+      "id": "anchor",
+      "word": "anchor",
+      "source": "anchor",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a heavy object that keeps a boat in place",
+      "example": "Fishing boats sat at anchor.",
+      "exampleMeaning": "In this sentence, anchor means: a heavy object that keeps a boat in place."
+    },
+    {
+      "id": "rail",
+      "word": "rail",
+      "source": "rail",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a bar that people hold, or a railway track",
+      "example": "She stood by the rail and watched the village.",
+      "exampleMeaning": "In this sentence, rail means: a bar that people hold, or a railway track."
+    },
+    {
+      "id": "nautical",
+      "word": "nautical",
+      "source": "nautical",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "connected with ships and sailing",
+      "example": "An old man showed her a nautical map.",
+      "exampleMeaning": "In this sentence, nautical means: connected with ships and sailing."
+    },
+    {
+      "id": "stationary",
+      "word": "stationary",
+      "source": "stationary",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "not moving",
+      "example": "One boat was stationary, tied and quiet.",
+      "exampleMeaning": "In this sentence, stationary means: not moving."
+    },
+    {
+      "id": "bunk",
+      "word": "bunk",
+      "source": "bunk",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a narrow bed on a ship or train",
+      "example": "The cabin had one bunk and one small window.",
+      "exampleMeaning": "In this sentence, bunk means: a narrow bed on a ship or train."
+    },
+    {
+      "id": "curb",
+      "word": "curb",
+      "source": "curb",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the raised edge of a road",
+      "example": "A van had hit a curb and lost a box.",
+      "exampleMeaning": "In this sentence, curb means: the raised edge of a road."
+    },
+    {
+      "id": "come-across",
+      "word": "come across",
+      "source": "come across sb.(sth.)",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to meet or find someone or something by chance",
+      "example": "On the road they came across a broken cart.",
+      "exampleMeaning": "In this sentence, come across means: to meet or find someone or something by chance."
+    },
+    {
+      "id": "despatch",
+      "word": "despatch",
+      "source": "despatch",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to send something quickly",
+      "example": "Despatch a note with the box.",
+      "exampleMeaning": "In this sentence, despatch means: to send something quickly."
+    },
+    {
+      "id": "verge",
+      "word": "verge",
+      "source": "verge",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the edge of a road",
+      "example": "Priya pulled Angenla to the verge.",
+      "exampleMeaning": "In this sentence, verge means: the edge of a road."
+    },
+    {
+      "id": "hike",
+      "word": "hike",
+      "source": "hike",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a long walk in the country",
+      "example": "They had planned a hike along the cliffs.",
+      "exampleMeaning": "In this sentence, hike means: a long walk in the country."
+    },
+    {
+      "id": "pedal",
+      "word": "pedal",
+      "source": "pedal",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to ride a bicycle",
+      "example": "A boy tried to pedal past the stones.",
+      "exampleMeaning": "In this sentence, pedal means: to ride a bicycle."
+    },
+    {
+      "id": "elsewhere",
+      "word": "elsewhere",
+      "source": "elsewhere",
+      "level": "B2",
+      "partOfSpeech": "adverb",
+      "definition": "in or to another place",
+      "example": "She would have had to sleep elsewhere.",
+      "exampleMeaning": "In this sentence, elsewhere means: in or to another place."
+    },
+    {
+      "id": "vacation",
+      "word": "vacation",
+      "source": "vacation",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a holiday away from home or work",
+      "example": "I was on vacation near the lake.",
+      "exampleMeaning": "In this sentence, vacation means: a holiday away from home or work."
+    },
+    {
+      "id": "depart",
+      "word": "depart",
+      "source": "depart",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to leave a place",
+      "example": "No train would depart today.",
+      "exampleMeaning": "In this sentence, depart means: to leave a place."
+    },
+    {
+      "id": "grope",
+      "word": "grope",
+      "source": "grope",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to search for something with your hands",
+      "example": "One man had to grope for the rail.",
+      "exampleMeaning": "In this sentence, grope means: to search for something with your hands."
+    },
+    {
+      "id": "site",
+      "word": "site",
+      "source": "site",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a place where something is built or happens",
+      "example": "They passed a building site near the old wall.",
+      "exampleMeaning": "In this sentence, site means: a place where something is built or happens."
+    },
+    {
+      "id": "baggage",
+      "word": "baggage",
+      "source": "baggage",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "bags and suitcases taken on a journey",
+      "example": "She walked to the edge of town with her baggage.",
+      "exampleMeaning": "In this sentence, baggage means: bags and suitcases taken on a journey."
+    },
+    {
+      "id": "steamer",
+      "word": "steamer",
+      "source": "steamer",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a large boat driven by steam",
+      "example": "The steamer waited, old and proud.",
+      "exampleMeaning": "In this sentence, steamer means: a large boat driven by steam."
+    },
+    {
+      "id": "yacht",
+      "word": "yacht",
+      "source": "yacht",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a boat used for pleasure or racing",
+      "example": "She saw photos of a yacht race.",
+      "exampleMeaning": "In this sentence, yacht means: a boat used for pleasure or racing."
+    },
+    {
+      "id": "pull-over",
+      "word": "pull over",
+      "source": "pull over",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to stop a vehicle at the side of the road",
+      "example": "A driver had to pull over.",
+      "exampleMeaning": "In this sentence, pull over means: to stop a vehicle at the side of the road."
+    },
+    {
+      "id": "track",
+      "word": "track",
+      "source": "track",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a narrow path or rough road",
+      "example": "She found a narrow track behind the station.",
+      "exampleMeaning": "In this sentence, track means: a narrow path or rough road."
+    },
+    {
+      "id": "leave-behind",
+      "word": "leave behind",
+      "source": "leave sb. (sth.) behind",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to leave someone or something in a place",
+      "example": "The drought left behind dry fields.",
+      "exampleMeaning": "In this sentence, leave behind means: to leave someone or something in a place."
+    },
+    {
+      "id": "memento",
+      "word": "memento",
+      "source": "memento",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "an object kept to remember a person or time",
+      "example": "The sailor kept a box of mementos.",
+      "exampleMeaning": "In this sentence, memento means: an object kept to remember a person or time."
+    },
+    {
+      "id": "get-round",
+      "word": "get round",
+      "source": "get round sth.",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to find a way past a problem or obstacle",
+      "example": "You have to get round the fallen bridge.",
+      "exampleMeaning": "In this sentence, get round means: to find a way past a problem or obstacle."
+    },
+    {
+      "id": "pave",
+      "word": "pave",
+      "source": "pave",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to cover a road or path with stones",
+      "example": "Workers began to pave a broken path.",
+      "exampleMeaning": "In this sentence, pave means: to cover a road or path with stones."
+    },
+    {
+      "id": "berth",
+      "word": "berth",
+      "source": "berth",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a place where a ship can stay",
+      "example": "You can wait for a berth on the night boat.",
+      "exampleMeaning": "In this sentence, berth means: a place where a ship can stay."
+    },
+    {
+      "id": "precarious",
+      "word": "precarious",
+      "source": "precarious",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "not safe or steady",
+      "example": "This bit is precarious. Step to the left.",
+      "exampleMeaning": "In this sentence, precarious means: not safe or steady."
+    },
+    {
+      "id": "suitcase",
+      "word": "suitcase",
+      "source": "suitcase",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a case used for carrying clothes on a journey",
+      "example": "She packed one suitcase.",
+      "exampleMeaning": "In this sentence, suitcase means: a case used for carrying clothes on a journey."
+    },
+    {
+      "id": "get-through",
+      "word": "get through",
+      "source": "get through",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to pass through a place, or to finish a difficult time",
+      "example": "We cannot get through this way.",
+      "exampleMeaning": "In this sentence, get through means: to pass through a place, or to finish a difficult time."
+    },
+    {
+      "id": "leave-for",
+      "word": "leave for",
+      "source": "leave for",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to start a journey to a place",
+      "example": "A shuttle would leave for the coast at ten.",
+      "exampleMeaning": "In this sentence, leave for means: to start a journey to a place."
+    },
+    {
+      "id": "clear-out",
+      "word": "clear out",
+      "source": "clear out",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to empty a place by removing things",
+      "example": "They had to clear out the wet corner.",
+      "exampleMeaning": "In this sentence, clear out means: to empty a place by removing things."
+    },
+    {
+      "id": "steer",
+      "word": "steer",
+      "source": "steer",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to control the direction of a vehicle or your steps",
+      "example": "She had to steer her feet with care.",
+      "exampleMeaning": "In this sentence, steer means: to control the direction of a vehicle or your steps."
+    },
+    {
+      "id": "postage",
+      "word": "postage",
+      "source": "postage",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the money paid to send a letter",
+      "example": "Postage was cheap.",
+      "exampleMeaning": "In this sentence, postage means: the money paid to send a letter."
+    },
+    {
+      "id": "go-by",
+      "word": "go by",
+      "source": "go by",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to pass",
+      "example": "She watched fields go by.",
+      "exampleMeaning": "In this sentence, go by means: to pass."
+    },
+    {
+      "id": "helicopter",
+      "word": "helicopter",
+      "source": "helicopter",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "an aircraft with turning blades on top",
+      "example": "She saw a helicopter over the city.",
+      "exampleMeaning": "In this sentence, helicopter means: an aircraft with turning blades on top."
+    },
+    {
+      "id": "trek",
+      "word": "trek",
+      "source": "trek",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a long hard journey on foot",
+      "example": "The long walk had been a trek.",
+      "exampleMeaning": "In this sentence, trek means: a long hard journey on foot."
+    },
+    {
+      "id": "cast-off",
+      "word": "cast off",
+      "source": "cast off",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to untie a boat and leave",
+      "example": "They cast off. The ferry moved slowly.",
+      "exampleMeaning": "In this sentence, cast off means: to untie a boat and leave."
+    },
+    {
+      "id": "orientate",
+      "word": "orientate",
+      "source": "orientate",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to find your position and direction",
+      "example": "She stopped to orientate herself.",
+      "exampleMeaning": "In this sentence, orientate means: to find your position and direction."
+    },
+    {
+      "id": "compass",
+      "word": "compass",
+      "source": "compass",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "an instrument that shows direction",
+      "example": "She took out a compass.",
+      "exampleMeaning": "In this sentence, compass means: an instrument that shows direction."
+    },
+    {
+      "id": "laden",
+      "word": "laden",
+      "source": "laden",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "heavily loaded",
+      "example": "His cart was laden with apples.",
+      "exampleMeaning": "In this sentence, laden means: heavily loaded."
+    },
+    {
+      "id": "proximity",
+      "word": "proximity",
+      "source": "proximity",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the state of being near something",
+      "example": "In the proximity of the pier, the wind grew colder.",
+      "exampleMeaning": "In this sentence, proximity means: the state of being near something."
+    },
+    {
+      "id": "liner",
+      "word": "liner",
+      "source": "liner",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a large passenger ship",
+      "example": "She saw photos of a liner.",
+      "exampleMeaning": "In this sentence, liner means: a large passenger ship."
+    },
+    {
+      "id": "lounge",
+      "word": "lounge",
+      "source": "lounge",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a room where people can sit and wait",
+      "example": "The waiting room was a small lounge.",
+      "exampleMeaning": "In this sentence, lounge means: a room where people can sit and wait."
+    },
+    {
+      "id": "stumble",
+      "word": "stumble",
+      "source": "stumble",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to hit your foot and almost fall",
+      "example": "Once she stumbled and caught herself on a fence.",
+      "exampleMeaning": "In this sentence, stumble means: to hit your foot and almost fall."
+    },
+    {
+      "id": "overtake",
+      "word": "overtake",
+      "source": "overtake",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to pass someone who is moving more slowly",
+      "example": "A runner tried to overtake on the narrow path.",
+      "exampleMeaning": "In this sentence, overtake means: to pass someone who is moving more slowly."
+    },
+    {
+      "id": "cart",
+      "word": "cart",
+      "source": "cart",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a vehicle with wheels used for carrying goods",
+      "example": "A man with a cart stood nearby.",
+      "exampleMeaning": "In this sentence, cart means: a vehicle with wheels used for carrying goods."
+    },
+    {
+      "id": "adjacent",
+      "word": "adjacent",
+      "source": "adjacent",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "next to something",
+      "example": "A smaller shed stood adjacent to the bakery.",
+      "exampleMeaning": "In this sentence, adjacent means: next to something."
+    },
+    {
+      "id": "fortnight",
+      "word": "fortnight",
+      "source": "fortnight",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "two weeks",
+      "example": "Give me a fortnight.",
+      "exampleMeaning": "In this sentence, fortnight means: two weeks."
+    },
+    {
+      "id": "maneuver",
+      "word": "maneuver",
+      "source": "maneuver",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to move carefully into a position",
+      "example": "She had to maneuver the car close to the wall.",
+      "exampleMeaning": "In this sentence, maneuver means: to move carefully into a position."
+    },
+    {
+      "id": "occupy",
+      "word": "occupy",
+      "source": "occupy",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to fill or take up a space",
+      "example": "Two cars had tried to occupy the same small space.",
+      "exampleMeaning": "In this sentence, occupy means: to fill or take up a space."
+    },
+    {
+      "id": "handbook",
+      "word": "handbook",
+      "source": "handbook",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a small book of instructions or information",
+      "example": "He had a handbook of city walks.",
+      "exampleMeaning": "In this sentence, handbook means: a small book of instructions or information."
+    },
+    {
+      "id": "wander",
+      "word": "wander",
+      "source": "wander",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to walk slowly without a clear plan",
+      "example": "She did not wander far.",
+      "exampleMeaning": "In this sentence, wander means: to walk slowly without a clear plan."
+    },
+    {
+      "id": "shuttle",
+      "word": "shuttle",
+      "source": "shuttle",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a bus or train that travels regularly between two places",
+      "example": "A shuttle would leave for the coast at ten.",
+      "exampleMeaning": "In this sentence, shuttle means: a bus or train that travels regularly between two places."
+    },
+    {
+      "id": "escort",
+      "word": "escort",
+      "source": "escort",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to go with someone to protect or guide them",
+      "example": "Helen asked Angenla to escort a nurse.",
+      "exampleMeaning": "In this sentence, escort means: to go with someone to protect or guide them."
+    },
+    {
+      "id": "steward",
+      "word": "steward",
+      "source": "steward",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a person who serves passengers on a ship or plane",
+      "example": "A steward showed her to a small cabin.",
+      "exampleMeaning": "In this sentence, steward means: a person who serves passengers on a ship or plane."
+    },
+    {
+      "id": "bump",
+      "word": "bump",
+      "source": "bump",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to hit something, or to move with sudden jolts",
+      "example": "The boat began to bump and roll.",
+      "exampleMeaning": "In this sentence, bump means: to hit something, or to move with sudden jolts."
+    },
+    {
+      "id": "deck",
+      "word": "deck",
+      "source": "deck",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the open floor of a ship",
+      "example": "The deck was wet.",
+      "exampleMeaning": "In this sentence, deck means: the open floor of a ship."
+    },
+    {
+      "id": "via",
+      "word": "via",
+      "source": "via",
+      "level": "B2",
+      "partOfSpeech": "preposition",
+      "definition": "through or by way of a place",
+      "example": "The load had come via the east road.",
+      "exampleMeaning": "In this sentence, via means: through or by way of a place."
+    },
+    {
+      "id": "dispatch",
+      "word": "dispatch",
+      "source": "dispatch",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to send someone or something somewhere",
+      "example": "We can dispatch two boxes before dark.",
+      "exampleMeaning": "In this sentence, dispatch means: to send someone or something somewhere."
+    },
+    {
+      "id": "on-board",
+      "word": "on board",
+      "source": "be (go) on board",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "on a ship, plane, or train",
+      "example": "Angenla went on board.",
+      "exampleMeaning": "In this sentence, on board means: on a ship, plane, or train."
+    },
+    {
+      "id": "traverse",
+      "word": "traverse",
+      "source": "traverse",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to travel across an area",
+      "example": "She had to traverse a long valley.",
+      "exampleMeaning": "In this sentence, traverse means: to travel across an area."
+    },
+    {
+      "id": "reception",
+      "word": "reception",
+      "source": "reception",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the desk where visitors are received",
+      "example": "Helen asked her to visit the new reception desk.",
+      "exampleMeaning": "In this sentence, reception means: the desk where visitors are received."
+    },
+    {
+      "id": "sightseeing",
+      "word": "sightseeing",
+      "source": "sightseeing",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the activity of visiting interesting places",
+      "example": "They did not do sightseeing.",
+      "exampleMeaning": "In this sentence, sightseeing means: the activity of visiting interesting places."
+    },
+    {
+      "id": "bypass",
+      "word": "bypass",
+      "source": "bypass",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to go around a place instead of through it",
+      "example": "A driver had to bypass the old bridge.",
+      "exampleMeaning": "In this sentence, bypass means: to go around a place instead of through it."
+    },
+    {
+      "id": "amid",
+      "word": "amid",
+      "source": "amid",
+      "level": "B2",
+      "partOfSpeech": "preposition",
+      "definition": "in the middle of",
+      "example": "Amid the noise, she heard a child ask for water.",
+      "exampleMeaning": "In this sentence, amid means: in the middle of."
+    },
+    {
+      "id": "break-away",
+      "word": "break away",
+      "source": "break away (from)",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to suddenly leave a person or group",
+      "example": "One child broke away from his mother.",
+      "exampleMeaning": "In this sentence, break away means: to suddenly leave a person or group."
+    },
+    {
+      "id": "locomotive",
+      "word": "locomotive",
+      "source": "locomotive",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the engine that pulls a train",
+      "example": "A locomotive stood still.",
+      "exampleMeaning": "In this sentence, locomotive means: the engine that pulls a train."
+    },
+    {
+      "id": "give-way",
+      "word": "give way",
+      "source": "give way (to sth.)",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to break or collapse under pressure",
+      "example": "The ground gave way.",
+      "exampleMeaning": "In this sentence, give way means: to break or collapse under pressure."
+    },
+    {
+      "id": "later-on",
+      "word": "later on",
+      "source": "later on",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "at a later time",
+      "example": "Later on, the innkeeper said a shuttle would leave.",
+      "exampleMeaning": "In this sentence, later on means: at a later time."
+    },
+    {
+      "id": "at-full-tilt",
+      "word": "at full tilt",
+      "source": "at full tilt",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "at full speed or with full force",
+      "example": "Rain arrived at full tilt.",
+      "exampleMeaning": "In this sentence, at full tilt means: at full speed or with full force."
+    },
+    {
+      "id": "glimpse",
+      "word": "glimpse",
+      "source": "glimpse",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a quick look",
+      "example": "She caught a glimpse of the sea.",
+      "exampleMeaning": "In this sentence, glimpse means: a quick look."
+    },
+    {
+      "id": "jolt",
+      "word": "jolt",
+      "source": "jolt",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a sudden rough movement",
+      "example": "She felt the first jolt.",
+      "exampleMeaning": "In this sentence, jolt means: a sudden rough movement."
+    },
+    {
+      "id": "halt",
+      "word": "halt",
+      "source": "halt",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to stop",
+      "example": "The driver had to halt twice.",
+      "exampleMeaning": "In this sentence, halt means: to stop."
+    },
+    {
+      "id": "stick-around",
+      "word": "stick around",
+      "source": "stick around",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to stay in a place for a while",
+      "example": "Do you want to stick around and watch the boats?",
+      "exampleMeaning": "In this sentence, stick around means: to stay in a place for a while."
+    },
+    {
+      "id": "oar",
+      "word": "oar",
+      "source": "oar",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a pole used to row a boat",
+      "example": "The boatman used an oar first.",
+      "exampleMeaning": "In this sentence, oar means: a pole used to row a boat."
+    },
+    {
+      "id": "set-off",
+      "word": "set off",
+      "source": "set off",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to start a journey",
+      "example": "They loaded the boxes and set off.",
+      "exampleMeaning": "In this sentence, set off means: to start a journey."
+    },
+    {
+      "id": "destination",
+      "word": "destination",
+      "source": "destination",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the place you are travelling to",
+      "example": "North Harbour was her destination.",
+      "exampleMeaning": "In this sentence, destination means: the place you are travelling to."
+    },
+    {
+      "id": "terminal",
+      "word": "terminal",
+      "source": "terminal",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a building where journeys by bus, train, or plane begin or end",
+      "example": "They passed a bus terminal.",
+      "exampleMeaning": "In this sentence, terminal means: a building where journeys by bus, train, or plane begin or end."
+    },
+    {
+      "id": "schedule",
+      "word": "schedule",
+      "source": "schedule",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a plan of times for doing things",
+      "example": "That is the real schedule.",
+      "exampleMeaning": "In this sentence, schedule means: a plan of times for doing things."
+    },
+    {
+      "id": "look-for",
+      "word": "look for",
+      "source": "look for",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to try to find someone or something",
+      "example": "She looked for another route.",
+      "exampleMeaning": "In this sentence, look for means: to try to find someone or something."
+    },
+    {
+      "id": "outlying",
+      "word": "outlying",
+      "source": "outlying",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "far from the centre of a town",
+      "example": "A sign pointed to an outlying village.",
+      "exampleMeaning": "In this sentence, outlying means: far from the centre of a town."
+    },
+    {
+      "id": "stern",
+      "word": "stern",
+      "source": "stern",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the back part of a ship",
+      "example": "She saw the stern of a fishing boat.",
+      "exampleMeaning": "In this sentence, stern means: the back part of a ship."
+    },
+    {
+      "id": "fare",
+      "word": "fare",
+      "source": "fare",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the money paid for a journey",
+      "example": "She paid the fare for the ferry.",
+      "exampleMeaning": "In this sentence, fare means: the money paid for a journey."
+    },
+    {
+      "id": "moped",
+      "word": "moped",
+      "source": "moped",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a small motorcycle",
+      "example": "A boy on a moped stopped beside her.",
+      "exampleMeaning": "In this sentence, moped means: a small motorcycle."
+    },
+    {
+      "id": "exotic",
+      "word": "exotic",
+      "source": "exotic",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "unusual and from a distant place",
+      "example": "A boy sold one exotic fruit.",
+      "exampleMeaning": "In this sentence, exotic means: unusual and from a distant place."
+    },
+    {
+      "id": "look-out-for",
+      "word": "look out for",
+      "source": "look out for sb./sth.",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to watch carefully for someone or something",
+      "example": "Look out for the loose stones.",
+      "exampleMeaning": "In this sentence, look out for means: to watch carefully for someone or something."
+    },
+    {
+      "id": "homestay",
+      "word": "homestay",
+      "source": "homestay",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a stay in a local person's home",
+      "example": "It was a simple homestay.",
+      "exampleMeaning": "In this sentence, homestay means: a stay in a local person's home."
+    },
+    {
+      "id": "adjoin",
+      "word": "adjoin",
+      "source": "adjoin",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to be next to and joined with something",
+      "example": "The two buildings seemed to adjoin.",
+      "exampleMeaning": "In this sentence, adjoin means: to be next to and joined with something."
+    },
+    {
+      "id": "pass-by",
+      "word": "pass by",
+      "source": "pass sb. (sth.) by",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to go past someone or something",
+      "example": "The car passed by in a spray of mud.",
+      "exampleMeaning": "In this sentence, pass by means: to go past someone or something."
+    },
+    {
+      "id": "quest",
+      "word": "quest",
+      "source": "quest",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a long search for something",
+      "example": "Same quest, different shoes.",
+      "exampleMeaning": "In this sentence, quest means: a long search for something."
+    },
+    {
+      "id": "slip",
+      "word": "slip",
+      "source": "slip",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to slide by accident",
+      "example": "Stones slipped under her shoes.",
+      "exampleMeaning": "In this sentence, slip means: to slide by accident."
+    },
+    {
+      "id": "come-along",
+      "word": "come along",
+      "source": "come along",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to go with someone",
+      "example": "Then come along. The side street is open.",
+      "exampleMeaning": "In this sentence, come along means: to go with someone."
+    },
+    {
+      "id": "pier",
+      "word": "pier",
+      "source": "pier",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a long structure built out into the water",
+      "example": "A small museum stood near the pier.",
+      "exampleMeaning": "In this sentence, pier means: a long structure built out into the water."
+    },
+    {
+      "id": "accommodate",
+      "word": "accommodate",
+      "source": "accommodate",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to have space for people or things",
+      "example": "I cannot accommodate a crowd.",
+      "exampleMeaning": "In this sentence, accommodate means: to have space for people or things."
+    },
+    {
+      "id": "hospitality",
+      "word": "hospitality",
+      "source": "hospitality",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "kind treatment of guests",
+      "example": "Her hospitality was quiet and real.",
+      "exampleMeaning": "In this sentence, hospitality means: kind treatment of guests."
+    },
+    {
+      "id": "arduous",
+      "word": "arduous",
+      "source": "arduous",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "needing a lot of effort",
+      "example": "The walk was arduous.",
+      "exampleMeaning": "In this sentence, arduous means: needing a lot of effort."
+    },
+    {
+      "id": "get-away",
+      "word": "get away",
+      "source": "get away",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to leave a place",
+      "example": "She had tried to get away from that inland town.",
+      "exampleMeaning": "In this sentence, get away means: to leave a place."
+    },
+    {
+      "id": "obstacle",
+      "word": "obstacle",
+      "source": "obstacle",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "something that blocks the way",
+      "example": "The tree was only the first obstacle.",
+      "exampleMeaning": "In this sentence, obstacle means: something that blocks the way."
+    },
+    {
+      "id": "charter",
+      "word": "charter",
+      "source": "charter",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the hire of a boat, plane, or bus",
+      "example": "A card offered a charter boat for fishing.",
+      "exampleMeaning": "In this sentence, charter means: the hire of a boat, plane, or bus."
+    },
+    {
+      "id": "pick-up",
+      "word": "pick up",
+      "source": "pick sb. up",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to collect someone in a vehicle",
+      "example": "Elena came to pick her up.",
+      "exampleMeaning": "In this sentence, pick up means: to collect someone in a vehicle."
+    },
+    {
+      "id": "get-off",
+      "word": "get off",
+      "source": "get off",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to leave a bus, train, or boat",
+      "example": "The nurse got off with a small bag.",
+      "exampleMeaning": "In this sentence, get off means: to leave a bus, train, or boat."
+    },
+    {
+      "id": "encounter",
+      "word": "encounter",
+      "source": "encounter",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to meet someone or something without planning to",
+      "example": "She did not expect to encounter anyone.",
+      "exampleMeaning": "In this sentence, encounter means: to meet someone or something without planning to."
+    },
+    {
+      "id": "salvage",
+      "word": "salvage",
+      "source": "salvage",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to save goods from a wreck or fire",
+      "example": "Men were trying to salvage what they could.",
+      "exampleMeaning": "In this sentence, salvage means: to save goods from a wreck or fire."
+    },
+    {
+      "id": "stride",
+      "word": "stride",
+      "source": "stride",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a long step",
+      "example": "He came toward her with a quick stride.",
+      "exampleMeaning": "In this sentence, stride means: a long step."
+    },
+    {
+      "id": "tourism",
+      "word": "tourism",
+      "source": "tourism",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the business of providing services for visitors",
+      "example": "Tourism had once filled these streets.",
+      "exampleMeaning": "In this sentence, tourism means: the business of providing services for visitors."
+    },
+    {
+      "id": "find-ones-bearings",
+      "word": "find one's bearings",
+      "source": "find one's bearings",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to find out where you are",
+      "example": "Angenla stopped to find her bearings.",
+      "exampleMeaning": "In this sentence, find one's bearings means: to find out where you are."
+    },
+    {
+      "id": "settle-in",
+      "word": "settle in",
+      "source": "settle (sb.) in",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to help someone become comfortable in a new place",
+      "example": "We can settle you in the small room upstairs.",
+      "exampleMeaning": "In this sentence, settle in means: to help someone become comfortable in a new place."
+    },
+    {
+      "id": "expedition",
+      "word": "expedition",
+      "source": "expedition",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "an organized journey for a purpose",
+      "example": "She saw an old map from a sea expedition.",
+      "exampleMeaning": "In this sentence, expedition means: an organized journey for a purpose."
+    },
+    {
+      "id": "tug",
+      "word": "tug",
+      "source": "tug",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a small strong boat that pulls larger ships",
+      "example": "A tug moved slowly across the water.",
+      "exampleMeaning": "In this sentence, tug means: a small strong boat that pulls larger ships."
+    },
+    {
+      "id": "congestion",
+      "word": "congestion",
+      "source": "congestion",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a situation in which a road is too full to move easily",
+      "example": "The bus hit congestion near an intersection.",
+      "exampleMeaning": "In this sentence, congestion means: a situation in which a road is too full to move easily."
+    },
+    {
+      "id": "cabin",
+      "word": "cabin",
+      "source": "cabin",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a small room on a ship",
+      "example": "A steward showed her to a small cabin.",
+      "exampleMeaning": "In this sentence, cabin means: a small room on a ship."
+    },
+    {
+      "id": "cruise",
+      "word": "cruise",
+      "source": "cruise",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a holiday journey by ship",
+      "example": "She saw photos of a cruise ship.",
+      "exampleMeaning": "In this sentence, cruise means: a holiday journey by ship."
+    },
+    {
+      "id": "throughout",
+      "word": "throughout",
+      "source": "throughout",
+      "level": "B2",
+      "partOfSpeech": "preposition",
+      "definition": "in every part of a period or place",
+      "example": "Throughout the week she had moved from road to river to sea.",
+      "exampleMeaning": "In this sentence, throughout means: in every part of a period or place."
+    },
+    {
+      "id": "explore",
+      "word": "explore",
+      "source": "explore",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to travel around a place to learn about it",
+      "example": "She had no time to explore the rooms.",
+      "exampleMeaning": "In this sentence, explore means: to travel around a place to learn about it."
+    },
+    {
+      "id": "situated",
+      "word": "situated",
+      "source": "situated",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "located in a particular place",
+      "example": "The office was situated over a bakery.",
+      "exampleMeaning": "In this sentence, situated means: located in a particular place."
+    },
+    {
+      "id": "locality",
+      "word": "locality",
+      "source": "locality",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a particular area or neighbourhood",
+      "example": "People in this locality still used the old ferry.",
+      "exampleMeaning": "In this sentence, locality means: a particular area or neighbourhood."
+    },
+    {
+      "id": "go-through",
+      "word": "go through",
+      "source": "go through (sth.)",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to examine or deal with something carefully",
+      "example": "She had to go through the morning papers.",
+      "exampleMeaning": "In this sentence, go through means: to examine or deal with something carefully."
+    },
+    {
+      "id": "contact",
+      "word": "contact",
+      "source": "contact",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to phone, write to, or visit someone",
+      "example": "Angenla had to contact the ferry office.",
+      "exampleMeaning": "In this sentence, contact means: to phone, write to, or visit someone."
+    },
+    {
+      "id": "vessel",
+      "word": "vessel",
+      "source": "vessel",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a ship or large boat",
+      "example": "A local boatman offered a ride in a small vessel.",
+      "exampleMeaning": "In this sentence, vessel means: a ship or large boat."
+    },
+    {
+      "id": "entry",
+      "word": "entry",
+      "source": "entry",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the act or right of going into a place",
+      "example": "A sign said no entry.",
+      "exampleMeaning": "In this sentence, entry means: the act or right of going into a place."
+    },
+    {
+      "id": "go-into",
+      "word": "go into",
+      "source": "go into",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to enter a place",
+      "example": "Angenla went into the tiny ticket hall.",
+      "exampleMeaning": "In this sentence, go into means: to enter a place."
+    },
+    {
+      "id": "in-no-time",
+      "word": "in no time",
+      "source": "in no time",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "very quickly",
+      "example": "The numbers were clean in no time.",
+      "exampleMeaning": "In this sentence, in no time means: very quickly."
+    },
+    {
+      "id": "downtown",
+      "word": "downtown",
+      "source": "downtown",
+      "level": "B2",
+      "partOfSpeech": "adverb",
+      "definition": "in or to the centre of a city",
+      "example": "Are you going downtown?",
+      "exampleMeaning": "In this sentence, downtown means: in or to the centre of a city."
+    },
+    {
+      "id": "transport",
+      "word": "transport",
+      "source": "transport",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a system for moving people or goods",
+      "example": "Stories were also a kind of transport.",
+      "exampleMeaning": "In this sentence, transport means: a system for moving people or goods."
+    },
+    {
+      "id": "brochure",
+      "word": "brochure",
+      "source": "brochure",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a thin book that gives information",
+      "example": "An attendant sold her a local brochure.",
+      "exampleMeaning": "In this sentence, brochure means: a thin book that gives information."
+    },
+    {
+      "id": "ramble",
+      "word": "ramble",
+      "source": "ramble",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a long walk for pleasure",
+      "example": "She took a short ramble through the market.",
+      "exampleMeaning": "In this sentence, ramble means: a long walk for pleasure."
+    },
+    {
+      "id": "take-off",
+      "word": "take off",
+      "source": "take off",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to leave the ground and begin to fly",
+      "example": "The plane cannot take off.",
+      "exampleMeaning": "In this sentence, take off means: to leave the ground and begin to fly."
+    },
+    {
+      "id": "stand-in-line",
+      "word": "stand in line",
+      "source": "stand in line",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to wait in a queue",
+      "example": "Angenla stood in line with six other travellers.",
+      "exampleMeaning": "In this sentence, stand in line means: to wait in a queue."
+    },
+    {
+      "id": "mishap",
+      "word": "mishap",
+      "source": "mishap",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a small accident or piece of bad luck",
+      "example": "A third sheet was a short report of a mishap.",
+      "exampleMeaning": "In this sentence, mishap means: a small accident or piece of bad luck."
+    },
+    {
+      "id": "deviate",
+      "word": "deviate",
+      "source": "deviate",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to leave the usual path or plan",
+      "example": "She did not deviate for long.",
+      "exampleMeaning": "In this sentence, deviate means: to leave the usual path or plan."
+    },
+    {
+      "id": "shamble",
+      "word": "shamble",
+      "source": "shamble",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to walk slowly and awkwardly",
+      "example": "A tired man shambled along the pier.",
+      "exampleMeaning": "In this sentence, shamble means: to walk slowly and awkwardly."
+    },
+    {
+      "id": "end-up",
+      "word": "end up",
+      "source": "end up",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to finally be in a place or situation",
+      "example": "She might end up waiting another night.",
+      "exampleMeaning": "In this sentence, end up means: to finally be in a place or situation."
+    },
+    {
+      "id": "all-set",
+      "word": "all set",
+      "source": "be all set",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "ready to start",
+      "example": "She was all set.",
+      "exampleMeaning": "In this sentence, all set means: ready to start."
+    },
+    {
+      "id": "reverse",
+      "word": "reverse",
+      "source": "reverse",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to drive a vehicle backwards",
+      "example": "The driver tried to reverse, then stopped.",
+      "exampleMeaning": "In this sentence, reverse means: to drive a vehicle backwards."
+    },
+    {
+      "id": "atlas",
+      "word": "atlas",
+      "source": "atlas",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a book of maps",
+      "example": "She opened an old atlas on the table.",
+      "exampleMeaning": "In this sentence, atlas means: a book of maps."
+    },
+    {
+      "id": "descend",
+      "word": "descend",
+      "source": "descend",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to go down",
+      "example": "She had to descend slowly.",
+      "exampleMeaning": "In this sentence, descend means: to go down."
+    },
+    {
+      "id": "get-on",
+      "word": "get on",
+      "source": "get on",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to board a bus, train, or boat",
+      "example": "They got on. The bus moved through the city.",
+      "exampleMeaning": "In this sentence, get on means: to board a bus, train, or boat."
+    },
+    {
+      "id": "lose-ones-bearings",
+      "word": "lose one's bearings",
+      "source": "lose one's bearings",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to become unsure of where you are",
+      "example": "Once she almost lost her bearings in a dark lane.",
+      "exampleMeaning": "In this sentence, lose one's bearings means: to become unsure of where you are."
+    },
+    {
+      "id": "go-with",
+      "word": "go with",
+      "source": "go with sb. (sth.)",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to accompany someone, or to accept a plan",
+      "example": "I can go with that plan.",
+      "exampleMeaning": "In this sentence, go with means: to accompany someone, or to accept a plan."
+    },
+    {
+      "id": "commute",
+      "word": "commute",
+      "source": "commute",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to travel regularly between home and work",
+      "example": "People who commute into the city faced a daily fight.",
+      "exampleMeaning": "In this sentence, commute means: to travel regularly between home and work."
+    },
+    {
+      "id": "carrier",
+      "word": "carrier",
+      "source": "carrier",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a person or company that carries goods",
+      "example": "A carrier from the market pushed a load of bread.",
+      "exampleMeaning": "In this sentence, carrier means: a person or company that carries goods."
+    },
+    {
+      "id": "emigrate",
+      "word": "emigrate",
+      "source": "emigrate",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to leave your country to live in another",
+      "example": "Some want to emigrate.",
+      "exampleMeaning": "In this sentence, emigrate means: to leave your country to live in another."
+    },
+    {
+      "id": "outskirts",
+      "word": "outskirts",
+      "source": "outskirts",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the outer parts of a town",
+      "example": "The outskirts were quiet.",
+      "exampleMeaning": "In this sentence, outskirts means: the outer parts of a town."
+    },
+    {
+      "id": "attendant",
+      "word": "attendant",
+      "source": "attendant",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a person whose job is to help customers",
+      "example": "An attendant sold her a bottle of water.",
+      "exampleMeaning": "In this sentence, attendant means: a person whose job is to help customers."
+    },
+    {
+      "id": "tramp",
+      "word": "tramp",
+      "source": "tramp",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a person with no home who walks from place to place",
+      "example": "A tramp sat by a wall with a paper cup.",
+      "exampleMeaning": "In this sentence, tramp means: a person with no home who walks from place to place."
+    },
+    {
+      "id": "get-at",
+      "word": "get at",
+      "source": "get at sb.(sth.)",
+      "level": "B2",
+      "partOfSpeech": "phrase",
+      "definition": "to reach something, often with difficulty",
+      "example": "A man tried to get at a locked box.",
+      "exampleMeaning": "In this sentence, get at means: to reach something, often with difficulty."
+    }
+  ]
+}

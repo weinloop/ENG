@@ -785,6 +785,24 @@ textarea {
   margin-top: 8px;
 }
 
+.reader-story {
+  width: min(66ch, 100%);
+  margin: 18px auto 0;
+}
+
+.reader-story .page-title {
+  margin-bottom: 18px;
+}
+
+.reader-story p {
+  font-size: 1.16rem;
+  line-height: 1.8;
+}
+
+.reader-story .speak-passage-word strong {
+  font-weight: 700;
+}
+
 .story h2 {
   font-family: var(--serif);
   font-weight: 600;
