@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { findStoryMatches } from "../site/js/marks.js";
 import {
   buildFallbackPack,
   calendarDays,
@@ -30,6 +31,17 @@ test("every dated word group has five spoken sentences and a 50 to 60 word passa
     assert.equal(pack.sentences.length, 5);
     const count = wordCount(pack.passage);
     assert.ok(count >= 50 && count <= 60, `${group.date} has ${count} words`);
+  }
+});
+
+test("every Speak passage uses that day's words in natural form", () => {
+  for (const group of schedule.groups) {
+    const pack = speaking.packs.find((item) => item.date === group.date);
+    const dayWords = group.words.map((source) => wordBySource(words, source));
+    const found = new Set(findStoryMatches(pack.passage, dayWords).map((item) => item.id));
+    for (const item of dayWords) {
+      assert.equal(found.has(item.id), true, `${group.date} passage is missing ${item.source}`);
+    }
   }
 });
 
