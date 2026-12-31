@@ -916,9 +916,22 @@ textarea {
 }
 
 .speak-word-detail .definition,
-.speak-word-detail .speak-example {
+.speak-word-detail .speak-example,
+.speak-word-detail .word-relations {
   margin: 0;
   max-width: 36ch;
+}
+
+.speak-word-detail .word-relations {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.speak-word-detail .relation-label {
+  display: block;
+  color: var(--ink);
+  font-weight: 650;
 }
 
 .speak-gap {

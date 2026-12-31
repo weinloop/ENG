@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31.1",
+  "version": "2026-12-31.2",
   "words": [
     {
       "id": "situate",
@@ -8,6 +8,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to put something in a particular place",
+      "definitionDetail": "to put a building, object, or person in a particular place, especially with care about the surroundings",
+      "synonyms": [
+        "place",
+        "locate",
+        "position"
+      ],
+      "antonyms": [
+        "remove",
+        "displace"
+      ],
       "example": "We will situate the desk by the door.",
       "exampleMeaning": "In this sentence, situate means: to put something in a particular place."
     },
@@ -18,6 +28,14 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to travel by getting free rides in cars",
+      "definitionDetail": "to travel by standing beside the road and getting free rides from drivers who are willing to stop",
+      "synonyms": [
+        "thumb a lift",
+        "hitch a ride"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She could not hitchhike because no cars were coming.",
       "exampleMeaning": "In this sentence, hitchhike means: to travel by getting free rides in cars."
     },
@@ -28,6 +46,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "early enough, or before it is too late",
+      "definitionDetail": "early enough to do something, or before a particular moment when it would be too late",
+      "synonyms": [
+        "early enough",
+        "before too late"
+      ],
+      "antonyms": [
+        "too late",
+        "late"
+      ],
       "example": "She jumped back just in time.",
       "exampleMeaning": "In this sentence, in time means: early enough, or before it is too late."
     },
@@ -38,6 +65,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to start a journey",
+      "definitionDetail": "to start a journey, especially one that is long or carefully planned",
+      "synonyms": [
+        "start off",
+        "set off",
+        "depart"
+      ],
+      "antonyms": [
+        "arrive",
+        "return"
+      ],
       "example": "The long road home was about to set out.",
       "exampleMeaning": "In this sentence, set out means: to start a journey."
     },
@@ -48,6 +85,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to find something by chance",
+      "definitionDetail": "to find someone or something by chance, without having planned to look for them",
+      "synonyms": [
+        "come across",
+        "find",
+        "discover"
+      ],
+      "antonyms": [
+        "miss",
+        "overlook"
+      ],
       "example": "By noon she came upon a junction.",
       "exampleMeaning": "In this sentence, come upon means: to find something by chance."
     },
@@ -58,6 +105,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a place that protects people from weather or danger",
+      "definitionDetail": "a place that gives protection from bad weather, danger, or attack",
+      "synonyms": [
+        "refuge",
+        "cover",
+        "sanctuary"
+      ],
+      "antonyms": [
+        "exposure"
+      ],
       "example": "Angenla dashed to a stone shelter.",
       "exampleMeaning": "In this sentence, shelter means: a place that protects people from weather or danger."
     },
@@ -68,6 +124,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a short trip, usually for pleasure",
+      "definitionDetail": "a short journey made for pleasure, often by a group and usually returning the same day",
+      "synonyms": [
+        "outing",
+        "trip",
+        "jaunt"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The poster showed a summer excursion.",
       "exampleMeaning": "In this sentence, excursion means: a short trip, usually for pleasure."
     },
@@ -78,6 +143,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to hit something while moving",
+      "definitionDetail": "to crash into something or someone while moving, often with force",
+      "synonyms": [
+        "crash",
+        "hit",
+        "smash"
+      ],
+      "antonyms": [
+        "miss",
+        "avoid"
+      ],
       "example": "The two cars did not collide hard.",
       "exampleMeaning": "In this sentence, collide means: to hit something while moving."
     },
@@ -88,6 +163,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a sudden accident in which vehicles hit something",
+      "definitionDetail": "a sudden accident in which a vehicle hits something, or the loud noise of things breaking",
+      "synonyms": [
+        "collision",
+        "accident",
+        "smash"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "At a corner she came upon a crash.",
       "exampleMeaning": "In this sentence, crash means: a sudden accident in which vehicles hit something."
     },
@@ -98,6 +182,14 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to turn and look around a place",
+      "definitionDetail": "to turn your head or body in order to see what is behind or around you",
+      "synonyms": [
+        "look around",
+        "glance round"
+      ],
+      "antonyms": [
+        "look ahead"
+      ],
       "example": "She looked round the room one last time.",
       "exampleMeaning": "In this sentence, look round means: to turn and look around a place."
     },
@@ -108,6 +200,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to change the direction of a route",
+      "definitionDetail": "to change the direction or course of traffic, a river, or someone's attention",
+      "synonyms": [
+        "redirect",
+        "reroute",
+        "turn aside"
+      ],
+      "antonyms": [
+        "keep on course"
+      ],
       "example": "The driver said he would divert to the east road.",
       "exampleMeaning": "In this sentence, divert means: to change the direction of a route."
     },
@@ -118,6 +219,16 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "serious danger",
+      "definitionDetail": "serious danger, especially of being harmed, lost, or killed",
+      "synonyms": [
+        "danger",
+        "risk",
+        "hazard"
+      ],
+      "antonyms": [
+        "safety",
+        "security"
+      ],
       "example": "The cliff path offered peril with lunch.",
       "exampleMeaning": "In this sentence, peril means: serious danger."
     },
@@ -128,6 +239,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a small hole in a tyre",
+      "definitionDetail": "a small hole in a tyre or other surface, often made by a sharp object",
+      "synonyms": [
+        "hole",
+        "flat tyre",
+        "leak"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The shuttle had a puncture and would not come.",
       "exampleMeaning": "In this sentence, puncture means: a small hole in a tyre."
     },
@@ -138,6 +258,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a place where roads meet",
+      "definitionDetail": "a place where two or more roads, railway lines, or rivers meet or cross",
+      "synonyms": [
+        "crossroads",
+        "intersection",
+        "crossing"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She came upon a junction with three signs.",
       "exampleMeaning": "In this sentence, junction means: a place where roads meet."
     },
@@ -148,6 +277,17 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to stop a road or path from being used",
+      "definitionDetail": "to stop people or vehicles from moving through a road, path, or entrance",
+      "synonyms": [
+        "obstruct",
+        "bar",
+        "close off"
+      ],
+      "antonyms": [
+        "open",
+        "clear",
+        "unblock"
+      ],
       "example": "The road ahead was blocked by stones.",
       "exampleMeaning": "In this sentence, block means: to stop a road or path from being used."
     },
@@ -158,6 +298,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a safe or peaceful place",
+      "definitionDetail": "a safe or peaceful place where someone can rest or escape from danger or trouble",
+      "synonyms": [
+        "refuge",
+        "sanctuary",
+        "shelter"
+      ],
+      "antonyms": [
+        "danger zone"
+      ],
       "example": "The small room was a haven for one night.",
       "exampleMeaning": "In this sentence, haven means: a safe or peaceful place."
     },
@@ -168,6 +317,16 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "attractive in an old-fashioned way",
+      "definitionDetail": "attractive in an unusual or old-fashioned way, often used of houses, streets, or villages",
+      "synonyms": [
+        "charming",
+        "old-world",
+        "picturesque"
+      ],
+      "antonyms": [
+        "modern",
+        "ordinary"
+      ],
       "example": "The houses were quaint, with blue doors.",
       "exampleMeaning": "In this sentence, quaint means: attractive in an old-fashioned way."
     },
@@ -178,6 +337,16 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "an act of saying goodbye",
+      "definitionDetail": "the act of saying goodbye, or a goodbye itself, especially when someone is leaving",
+      "synonyms": [
+        "goodbye",
+        "leave-taking",
+        "send-off"
+      ],
+      "antonyms": [
+        "greeting",
+        "welcome"
+      ],
       "example": "They said farewell at the bus door.",
       "exampleMeaning": "In this sentence, farewell means: an act of saying goodbye."
     },
@@ -188,6 +357,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to change direction suddenly",
+      "definitionDetail": "to change direction suddenly, especially in order to avoid hitting someone or something",
+      "synonyms": [
+        "veer",
+        "swing",
+        "dodge"
+      ],
+      "antonyms": [
+        "stay on course"
+      ],
       "example": "She had to swerve around a fallen tree.",
       "exampleMeaning": "In this sentence, swerve means: to change direction suddenly."
     },
@@ -198,6 +376,17 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to continue or go forward",
+      "definitionDetail": "to continue doing something, or to move forward after stopping or waiting",
+      "synonyms": [
+        "continue",
+        "go on",
+        "advance"
+      ],
+      "antonyms": [
+        "stop",
+        "halt",
+        "retreat"
+      ],
       "example": "She still had to proceed after breakfast.",
       "exampleMeaning": "In this sentence, proceed means: to continue or go forward."
     },
@@ -208,6 +397,14 @@
       "level": "B2",
       "partOfSpeech": "adverb",
       "definition": "in or to no place",
+      "definitionDetail": "in, at, or to no place; not anywhere",
+      "synonyms": [
+        "not anywhere"
+      ],
+      "antonyms": [
+        "everywhere",
+        "somewhere"
+      ],
       "example": "One sign pointed nowhere useful at all.",
       "exampleMeaning": "In this sentence, nowhere means: in or to no place."
     },
@@ -218,6 +415,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a long journey full of difficulty",
+      "definitionDetail": "a long journey full of adventure, difficulty, or important experiences",
+      "synonyms": [
+        "journey",
+        "voyage",
+        "quest"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The long road home was her own small odyssey.",
       "exampleMeaning": "In this sentence, odyssey means: a long journey full of difficulty."
     },
@@ -228,6 +434,14 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to go straight across an area",
+      "definitionDetail": "to go across an area in a straight or shorter way, instead of following the usual path",
+      "synonyms": [
+        "cross",
+        "take a short cut"
+      ],
+      "antonyms": [
+        "go round"
+      ],
       "example": "She had to cut across a wet field.",
       "exampleMeaning": "In this sentence, cut across means: to go straight across an area."
     },
@@ -238,6 +452,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the act of saving someone from danger",
+      "definitionDetail": "the act of saving someone or something from danger, harm, or a difficult situation",
+      "synonyms": [
+        "saving",
+        "deliverance",
+        "recovery"
+      ],
+      "antonyms": [
+        "abandonment"
+      ],
       "example": "The museum showed a parachute from a rescue drill.",
       "exampleMeaning": "In this sentence, rescue means: the act of saving someone from danger."
     },
@@ -248,6 +471,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a ship or vehicle that is badly damaged",
+      "definitionDetail": "a ship, car, or plane that has been badly damaged in an accident",
+      "synonyms": [
+        "wreckage",
+        "ruin",
+        "crash"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She saw a yacht on the rocks, a wreck from the storm.",
       "exampleMeaning": "In this sentence, wreck means: a ship or vehicle that is badly damaged."
     },
@@ -258,6 +490,14 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to move a small boat with short poles",
+      "definitionDetail": "to move a small boat through water using a short pole with a flat end",
+      "synonyms": [
+        "row",
+        "oar"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "Two children paddled in a circle.",
       "exampleMeaning": "In this sentence, paddle means: to move a small boat with short poles."
     },
@@ -268,6 +508,14 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to find out where you are and which way to go",
+      "definitionDetail": "to find out where you are and which direction you should go, often using a map or landmarks",
+      "synonyms": [
+        "find your bearings",
+        "get oriented"
+      ],
+      "antonyms": [
+        "lose your bearings"
+      ],
       "example": "At the top she stopped to orientate herself.",
       "exampleMeaning": "In this sentence, orientate oneself means: to find out where you are and which way to go."
     },
@@ -278,6 +526,16 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a main road that carries traffic into a place",
+      "definitionDetail": "a main road, railway, or river that carries traffic or goods into and out of a place",
+      "synonyms": [
+        "main road",
+        "highway",
+        "trunk road"
+      ],
+      "antonyms": [
+        "side road",
+        "lane"
+      ],
       "example": "The main road was the artery into the city.",
       "exampleMeaning": "In this sentence, artery means: a main road that carries traffic into a place."
     },
@@ -288,6 +546,16 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "connected with the sea and ships",
+      "definitionDetail": "connected with the sea, ships, or sailing, especially trade and travel by sea",
+      "synonyms": [
+        "nautical",
+        "marine",
+        "seafaring"
+      ],
+      "antonyms": [
+        "inland",
+        "landlocked"
+      ],
       "example": "The maritime world was hurt, but it was not dead.",
       "exampleMeaning": "In this sentence, maritime means: connected with the sea and ships."
     },
@@ -298,6 +566,13 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a large cloth that lets a person fall slowly from the air",
+      "definitionDetail": "a large cloth device that opens in the air and lets a person or object fall slowly to the ground",
+      "synonyms": [
+        "chute"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The museum showed a dusty parachute.",
       "exampleMeaning": "In this sentence, parachute means: a large cloth that lets a person fall slowly from the air."
     },
@@ -308,6 +583,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a person who flies a plane",
+      "definitionDetail": "a person who flies an aircraft, or who guides a ship into or out of a harbour",
+      "synonyms": [
+        "aviator",
+        "flyer",
+        "captain"
+      ],
+      "antonyms": [
+        "passenger"
+      ],
       "example": "A pilot checked the wing.",
       "exampleMeaning": "In this sentence, pilot means: a person who flies a plane."
     },
@@ -318,6 +602,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a town where ships load and unload",
+      "definitionDetail": "a town or harbour where ships load and unload goods or passengers",
+      "synonyms": [
+        "harbour",
+        "seaport",
+        "dock"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "Send me a message when you reach the port.",
       "exampleMeaning": "In this sentence, port means: a town where ships load and unload."
     },
@@ -328,6 +621,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a boat that carries people across water",
+      "definitionDetail": "a boat that carries people, vehicles, or goods regularly across a stretch of water",
+      "synonyms": [
+        "ferryboat",
+        "boat"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A small ferry sat by the bank.",
       "exampleMeaning": "In this sentence, ferry means: a boat that carries people across water."
     },
@@ -338,6 +639,14 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to report your arrival at a hotel or desk",
+      "definitionDetail": "to report your arrival at a hotel, airport, or desk and complete the necessary formalities",
+      "synonyms": [
+        "register",
+        "arrive"
+      ],
+      "antonyms": [
+        "check out"
+      ],
       "example": "Angenla checked in and washed her face.",
       "exampleMeaning": "In this sentence, check in means: to report your arrival at a hotel or desk."
     },
@@ -348,6 +657,13 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the raised area beside a railway track",
+      "definitionDetail": "the raised flat area beside a railway track where people wait to get on or off a train",
+      "synonyms": [
+        "railway platform"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "People stood on the platform and watched the train stop.",
       "exampleMeaning": "In this sentence, platform means: the raised area beside a railway track."
     },
@@ -358,6 +674,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a plan of a journey",
+      "definitionDetail": "a plan or list of the places you will visit and the route you will take on a journey",
+      "synonyms": [
+        "route",
+        "schedule",
+        "travel plan"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She wrote a short itinerary on a receipt.",
       "exampleMeaning": "In this sentence, itinerary means: a plan of a journey."
     },
@@ -368,6 +693,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to travel around something instead of through it",
+      "definitionDetail": "to travel around something instead of going through it, often to avoid a problem",
+      "synonyms": [
+        "bypass",
+        "detour",
+        "skirt"
+      ],
+      "antonyms": [
+        "go through"
+      ],
       "example": "We will go round the sea road.",
       "exampleMeaning": "In this sentence, go round means: to travel around something instead of through it."
     },
@@ -378,6 +712,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to walk without a fixed plan",
+      "definitionDetail": "to walk or travel around an area with no definite purpose or fixed route",
+      "synonyms": [
+        "wander",
+        "rove",
+        "ramble"
+      ],
+      "antonyms": [
+        "stay",
+        "remain"
+      ],
       "example": "She did not want to roam without a plan.",
       "exampleMeaning": "In this sentence, roam means: to walk without a fixed plan."
     },
@@ -388,6 +732,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to go onto a ship or plane",
+      "definitionDetail": "to go onto a ship or aircraft at the start of a journey",
+      "synonyms": [
+        "board",
+        "go aboard"
+      ],
+      "antonyms": [
+        "disembark",
+        "get off"
+      ],
       "example": "The passengers began to embark.",
       "exampleMeaning": "In this sentence, embark means: to go onto a ship or plane."
     },
@@ -398,6 +751,16 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "including people from many countries",
+      "definitionDetail": "containing people from many different countries and cultures, or familiar with the wider world",
+      "synonyms": [
+        "international",
+        "multicultural",
+        "worldly"
+      ],
+      "antonyms": [
+        "provincial",
+        "insular"
+      ],
       "example": "In a better year this town was cosmopolitan.",
       "exampleMeaning": "In this sentence, cosmopolitan means: including people from many countries."
     },
@@ -408,6 +771,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a large crowd of people",
+      "definitionDetail": "a large crowd of people gathered closely together in one place",
+      "synonyms": [
+        "crowd",
+        "mass",
+        "multitude"
+      ],
+      "antonyms": [
+        "few people"
+      ],
       "example": "A throng of people stood near the ticket office.",
       "exampleMeaning": "In this sentence, throng means: a large crowd of people."
     },
@@ -418,6 +790,15 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "deep and wide enough for boats",
+      "definitionDetail": "deep, wide, and safe enough for boats or ships to travel along",
+      "synonyms": [
+        "passable",
+        "sailable"
+      ],
+      "antonyms": [
+        "unnavigable",
+        "impassable"
+      ],
       "example": "The water was high but navigable.",
       "exampleMeaning": "In this sentence, navigable means: deep and wide enough for boats."
     },
@@ -428,6 +809,17 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to block a path or make movement difficult",
+      "definitionDetail": "to block a road, path, or passage so that movement becomes difficult or impossible",
+      "synonyms": [
+        "block",
+        "hinder",
+        "impede"
+      ],
+      "antonyms": [
+        "clear",
+        "open",
+        "free"
+      ],
       "example": "A cart obstructed the lane.",
       "exampleMeaning": "In this sentence, obstruct means: to block a path or make movement difficult."
     },
@@ -438,6 +830,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the activity of flying aircraft",
+      "definitionDetail": "the activity of designing, building, flying, or operating aircraft",
+      "synonyms": [
+        "flying",
+        "flight",
+        "aeronautics"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A sign pointed to the aviation field.",
       "exampleMeaning": "In this sentence, aviation means: the activity of flying aircraft."
     },
@@ -448,6 +849,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a place where people go for holidays",
+      "definitionDetail": "a place where people go for holidays, often with hotels, beaches, or other attractions",
+      "synonyms": [
+        "holiday centre",
+        "spa",
+        "retreat"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "One sign pointed to a resort.",
       "exampleMeaning": "In this sentence, resort means: a place where people go for holidays."
     },
@@ -458,6 +868,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the system of buses or trains in a city",
+      "definitionDetail": "the process of being moved from one place to another, or a city's system of buses and trains",
+      "synonyms": [
+        "transport",
+        "passage",
+        "public transport"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A transit map showed bus lines that no longer ran.",
       "exampleMeaning": "In this sentence, transit means: the system of buses or trains in a city."
     },
@@ -468,6 +887,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to return to a place",
+      "definitionDetail": "to return to a place, person, or earlier point that you have left",
+      "synonyms": [
+        "return",
+        "go home"
+      ],
+      "antonyms": [
+        "leave",
+        "go away"
+      ],
       "example": "The next morning Angenla went back to the warehouse.",
       "exampleMeaning": "In this sentence, go back means: to return to a place."
     },
@@ -478,6 +906,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to slow down or stop a vehicle",
+      "definitionDetail": "to slow down or stop a vehicle by using its brakes",
+      "synonyms": [
+        "slow down",
+        "stop"
+      ],
+      "antonyms": [
+        "accelerate",
+        "speed up"
+      ],
       "example": "The bus had to brake hard.",
       "exampleMeaning": "In this sentence, brake means: to slow down or stop a vehicle."
     },
@@ -488,6 +925,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to stay away from a place",
+      "definitionDetail": "to stay away from a place, surface, or subject, often because it is unsafe or not allowed",
+      "synonyms": [
+        "stay off",
+        "avoid",
+        "keep away"
+      ],
+      "antonyms": [
+        "go on",
+        "enter"
+      ],
       "example": "A painted sign said keep off the bridge.",
       "exampleMeaning": "In this sentence, keep off means: to stay away from a place."
     },
@@ -498,6 +945,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to go somewhere with someone",
+      "definitionDetail": "to go somewhere with someone, often to help, guide, or keep them company",
+      "synonyms": [
+        "go with",
+        "escort",
+        "attend"
+      ],
+      "antonyms": [
+        "leave",
+        "abandon"
+      ],
       "example": "A woman had come to accompany her father.",
       "exampleMeaning": "In this sentence, accompany means: to go somewhere with someone."
     },
@@ -508,6 +965,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a place to stay for the night",
+      "definitionDetail": "a temporary place to stay, such as a room in a house, hotel, or inn",
+      "synonyms": [
+        "accommodation",
+        "lodgings",
+        "quarters"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The woman offered lodging for the night.",
       "exampleMeaning": "In this sentence, lodging means: a place to stay for the night."
     },
@@ -518,6 +984,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "money paid to use a road or bridge",
+      "definitionDetail": "money that you pay to use a particular road, bridge, or tunnel",
+      "synonyms": [
+        "fee",
+        "charge",
+        "levy"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "One sheet was from the toll road.",
       "exampleMeaning": "In this sentence, toll means: money paid to use a road or bridge."
     },
@@ -528,6 +1003,16 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the money or permission needed to enter a place",
+      "definitionDetail": "permission to enter a place, or the money you pay for that permission",
+      "synonyms": [
+        "entry",
+        "entrance fee",
+        "access"
+      ],
+      "antonyms": [
+        "exclusion",
+        "refusal"
+      ],
       "example": "Admission was free that week.",
       "exampleMeaning": "In this sentence, admission means: the money or permission needed to enter a place."
     },
@@ -538,6 +1023,14 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to leave a hotel and pay the bill",
+      "definitionDetail": "to leave a hotel after paying the bill and returning the key",
+      "synonyms": [
+        "leave",
+        "vacate"
+      ],
+      "antonyms": [
+        "check in"
+      ],
       "example": "In the morning she did not check out at once.",
       "exampleMeaning": "In this sentence, check out means: to leave a hotel and pay the bill."
     },
@@ -548,6 +1041,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "goods carried by truck, train, or ship",
+      "definitionDetail": "goods that are carried by ship, train, lorry, or aircraft, or the system for carrying them",
+      "synonyms": [
+        "cargo",
+        "goods",
+        "shipment"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "Freight trucks stood in a line.",
       "exampleMeaning": "In this sentence, freight means: goods carried by truck, train, or ship."
     },
@@ -558,6 +1060,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a sheltered place where ships stay",
+      "definitionDetail": "an area of water next to the land where ships can shelter, load, or unload safely",
+      "synonyms": [
+        "harbour",
+        "port",
+        "haven"
+      ],
+      "antonyms": [
+        "open sea"
+      ],
       "example": "Angenla walked toward the harbor.",
       "exampleMeaning": "In this sentence, harbor means: a sheltered place where ships stay."
     },
@@ -568,6 +1079,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a place where roads cross",
+      "definitionDetail": "a place where two or more roads, lines, or routes cross each other",
+      "synonyms": [
+        "junction",
+        "crossroads",
+        "crossing"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The bus hit congestion near an intersection.",
       "exampleMeaning": "In this sentence, intersection means: a place where roads cross."
     },
@@ -578,6 +1098,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to run quickly",
+      "definitionDetail": "to run or go somewhere very quickly, often for a short distance",
+      "synonyms": [
+        "rush",
+        "sprint",
+        "race"
+      ],
+      "antonyms": [
+        "amble",
+        "dawdle"
+      ],
       "example": "Angenla dashed to a stone shelter.",
       "exampleMeaning": "In this sentence, dash means: to run quickly."
     },
@@ -588,6 +1118,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to pull or carry something heavy",
+      "definitionDetail": "to pull or carry something heavy with a lot of effort",
+      "synonyms": [
+        "drag",
+        "pull",
+        "lug"
+      ],
+      "antonyms": [
+        "push"
+      ],
       "example": "A farmer was trying to haul the cart out of a ditch.",
       "exampleMeaning": "In this sentence, haul means: to pull or carry something heavy."
     },
@@ -598,6 +1137,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a narrow road, or one part of a road",
+      "definitionDetail": "a narrow road, especially in the country, or one strip of a wider road for a line of traffic",
+      "synonyms": [
+        "track",
+        "path",
+        "carriageway"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The cart obstructed the lane.",
       "exampleMeaning": "In this sentence, lane means: a narrow road, or one part of a road."
     },
@@ -608,6 +1156,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "something you buy to remember a place",
+      "definitionDetail": "something you buy or keep to remember a place, person, or special occasion",
+      "synonyms": [
+        "memento",
+        "keepsake",
+        "reminder"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The gift shop sold one lonely souvenir.",
       "exampleMeaning": "In this sentence, souvenir means: something you buy to remember a place."
     },
@@ -618,6 +1175,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to send goods to a person or place",
+      "definitionDetail": "to send goods to a person or place, or to hand something over to someone's care",
+      "synonyms": [
+        "send",
+        "dispatch",
+        "deliver"
+      ],
+      "antonyms": [
+        "receive",
+        "keep"
+      ],
       "example": "She asked the clerk to consign the boxes to the clinic.",
       "exampleMeaning": "In this sentence, consign means: to send goods to a person or place."
     },
@@ -628,6 +1195,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a passage through a hill or under the ground",
+      "definitionDetail": "a long passage built through a hill, under the ground, or under water for people or vehicles",
+      "synonyms": [
+        "underpass",
+        "passage",
+        "subway"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She had to pass a tunnel.",
       "exampleMeaning": "In this sentence, tunnel means: a passage through a hill or under the ground."
     },
@@ -638,6 +1214,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a person who delivers messages or packages",
+      "definitionDetail": "a person or company that delivers messages, letters, or packages quickly",
+      "synonyms": [
+        "messenger",
+        "delivery rider"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A courier on a bicycle shot past.",
       "exampleMeaning": "In this sentence, courier means: a person who delivers messages or packages."
     },
@@ -648,6 +1232,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to stay somewhere longer than needed",
+      "definitionDetail": "to stay in a place longer than necessary, often because you do not want to leave",
+      "synonyms": [
+        "stay",
+        "loiter",
+        "hang about"
+      ],
+      "antonyms": [
+        "leave",
+        "hurry away"
+      ],
       "example": "You can linger, the innkeeper said.",
       "exampleMeaning": "In this sentence, linger means: to stay somewhere longer than needed."
     },
@@ -658,6 +1252,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to move people or goods from one place to another",
+      "definitionDetail": "to move people or goods from one place, vehicle, or job to another",
+      "synonyms": [
+        "move",
+        "shift",
+        "relocate"
+      ],
+      "antonyms": [
+        "keep",
+        "leave in place"
+      ],
       "example": "We will stop at West Bay and transfer you.",
       "exampleMeaning": "In this sentence, transfer means: to move people or goods from one place to another."
     },
@@ -668,6 +1272,15 @@
       "level": "B2",
       "partOfSpeech": "preposition",
       "definition": "next to the side of something",
+      "definitionDetail": "next to the side of something, especially a ship, road, or building",
+      "synonyms": [
+        "beside",
+        "next to",
+        "by"
+      ],
+      "antonyms": [
+        "away from"
+      ],
       "example": "They walked alongside the water.",
       "exampleMeaning": "In this sentence, alongside means: next to the side of something."
     },
@@ -678,6 +1291,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a car, truck, or similar machine for travel",
+      "definitionDetail": "a machine with wheels or tracks that is used for carrying people or goods, such as a car or bus",
+      "synonyms": [
+        "car",
+        "conveyance",
+        "transport"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The vehicle was old, but it ran.",
       "exampleMeaning": "In this sentence, vehicle means: a car, truck, or similar machine for travel."
     },
@@ -688,6 +1310,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a flat boat made of wood or other material",
+      "definitionDetail": "a flat floating platform made of wood or other material, used as a simple boat",
+      "synonyms": [
+        "float",
+        "pontoon"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She saw a raft tied to a post.",
       "exampleMeaning": "In this sentence, raft means: a flat boat made of wood or other material."
     },
@@ -698,6 +1328,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the area near a place",
+      "definitionDetail": "the area that is near or around a particular place",
+      "synonyms": [
+        "neighbourhood",
+        "area",
+        "surroundings"
+      ],
+      "antonyms": [
+        "distance"
+      ],
       "example": "She reached a village in the vicinity of the river.",
       "exampleMeaning": "In this sentence, vicinity means: the area near a place."
     },
@@ -708,6 +1347,16 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "first of its kind",
+      "definitionDetail": "first of its kind, especially the first voyage of a ship or the first flight of an aircraft",
+      "synonyms": [
+        "first",
+        "inaugural",
+        "initial"
+      ],
+      "antonyms": [
+        "final",
+        "last"
+      ],
       "example": "This was the steamer's maiden run after the storm.",
       "exampleMeaning": "In this sentence, maiden means: first of its kind."
     },
@@ -718,6 +1367,13 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a heavy object that keeps a boat in place",
+      "definitionDetail": "a heavy metal object dropped into the water to stop a boat from moving away",
+      "synonyms": [
+        "mooring"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "Fishing boats sat at anchor.",
       "exampleMeaning": "In this sentence, anchor means: a heavy object that keeps a boat in place."
     },
@@ -728,6 +1384,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a bar that people hold, or a railway track",
+      "definitionDetail": "a metal bar that people hold for safety, or the railway system and its tracks",
+      "synonyms": [
+        "handrail",
+        "railway",
+        "track"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She stood by the rail and watched the village.",
       "exampleMeaning": "In this sentence, rail means: a bar that people hold, or a railway track."
     },
@@ -738,6 +1403,15 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "connected with ships and sailing",
+      "definitionDetail": "connected with ships, sailors, or the skill of sailing and navigating at sea",
+      "synonyms": [
+        "maritime",
+        "naval",
+        "marine"
+      ],
+      "antonyms": [
+        "inland"
+      ],
       "example": "An old man showed her a nautical map.",
       "exampleMeaning": "In this sentence, nautical means: connected with ships and sailing."
     },
@@ -748,6 +1422,16 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "not moving",
+      "definitionDetail": "not moving, or not able to be moved from a fixed position",
+      "synonyms": [
+        "still",
+        "motionless",
+        "static"
+      ],
+      "antonyms": [
+        "moving",
+        "mobile"
+      ],
       "example": "One boat was stationary, tied and quiet.",
       "exampleMeaning": "In this sentence, stationary means: not moving."
     },
@@ -758,6 +1442,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a narrow bed on a ship or train",
+      "definitionDetail": "a narrow bed, often one of two fixed one above the other on a ship or train",
+      "synonyms": [
+        "berth",
+        "cot",
+        "bed"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The cabin had one bunk and one small window.",
       "exampleMeaning": "In this sentence, bunk means: a narrow bed on a ship or train."
     },
@@ -768,6 +1461,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the raised edge of a road",
+      "definitionDetail": "the raised stone or concrete edge between a road and the pavement",
+      "synonyms": [
+        "kerb",
+        "edge"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A van had hit a curb and lost a box.",
       "exampleMeaning": "In this sentence, curb means: the raised edge of a road."
     },
@@ -778,6 +1479,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to meet or find someone or something by chance",
+      "definitionDetail": "to meet someone or find something by chance, without having planned or searched for it",
+      "synonyms": [
+        "come upon",
+        "encounter",
+        "find"
+      ],
+      "antonyms": [
+        "miss",
+        "overlook"
+      ],
       "example": "On the road they came across a broken cart.",
       "exampleMeaning": "In this sentence, come across means: to meet or find someone or something by chance."
     },
@@ -788,6 +1499,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to send something quickly",
+      "definitionDetail": "to send someone or something somewhere quickly, especially for an official purpose",
+      "synonyms": [
+        "dispatch",
+        "send",
+        "ship"
+      ],
+      "antonyms": [
+        "receive",
+        "hold back"
+      ],
       "example": "Despatch a note with the box.",
       "exampleMeaning": "In this sentence, despatch means: to send something quickly."
     },
@@ -798,6 +1519,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the edge of a road",
+      "definitionDetail": "the strip of grass or ground along the edge of a road",
+      "synonyms": [
+        "roadside",
+        "edge",
+        "shoulder"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "Priya pulled Angenla to the verge.",
       "exampleMeaning": "In this sentence, verge means: the edge of a road."
     },
@@ -808,6 +1538,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a long walk in the country",
+      "definitionDetail": "a long walk in the country or hills, often for pleasure or exercise",
+      "synonyms": [
+        "walk",
+        "trek",
+        "ramble"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "They had planned a hike along the cliffs.",
       "exampleMeaning": "In this sentence, hike means: a long walk in the country."
     },
@@ -818,6 +1557,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to ride a bicycle",
+      "definitionDetail": "to ride a bicycle by pushing the pedals with your feet",
+      "synonyms": [
+        "cycle",
+        "bike",
+        "ride"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A boy tried to pedal past the stones.",
       "exampleMeaning": "In this sentence, pedal means: to ride a bicycle."
     },
@@ -828,6 +1576,14 @@
       "level": "B2",
       "partOfSpeech": "adverb",
       "definition": "in or to another place",
+      "definitionDetail": "in, at, or to another place; somewhere different from the place already mentioned",
+      "synonyms": [
+        "somewhere else",
+        "abroad"
+      ],
+      "antonyms": [
+        "here"
+      ],
       "example": "She would have had to sleep elsewhere.",
       "exampleMeaning": "In this sentence, elsewhere means: in or to another place."
     },
@@ -838,6 +1594,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a holiday away from home or work",
+      "definitionDetail": "a period of rest away from work or school, often spent travelling or staying in another place",
+      "synonyms": [
+        "holiday",
+        "break",
+        "leave"
+      ],
+      "antonyms": [
+        "work time"
+      ],
       "example": "I was on vacation near the lake.",
       "exampleMeaning": "In this sentence, vacation means: a holiday away from home or work."
     },
@@ -848,6 +1613,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to leave a place",
+      "definitionDetail": "to leave a place, especially at the start of a journey by train, bus, ship, or plane",
+      "synonyms": [
+        "leave",
+        "set off",
+        "go"
+      ],
+      "antonyms": [
+        "arrive",
+        "reach"
+      ],
       "example": "No train would depart today.",
       "exampleMeaning": "In this sentence, depart means: to leave a place."
     },
@@ -858,6 +1633,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to search for something with your hands",
+      "definitionDetail": "to search for something by feeling with your hands, especially in the dark or without looking",
+      "synonyms": [
+        "feel",
+        "fumble",
+        "scrabble"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "One man had to grope for the rail.",
       "exampleMeaning": "In this sentence, grope means: to search for something with your hands."
     },
@@ -868,6 +1652,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a place where something is built or happens",
+      "definitionDetail": "a place where a building stands, where something happened, or where work is being done",
+      "synonyms": [
+        "location",
+        "spot",
+        "place"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "They passed a building site near the old wall.",
       "exampleMeaning": "In this sentence, site means: a place where something is built or happens."
     },
@@ -878,6 +1671,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "bags and suitcases taken on a journey",
+      "definitionDetail": "the bags and suitcases that you take with you when you travel",
+      "synonyms": [
+        "luggage",
+        "bags",
+        "cases"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She walked to the edge of town with her baggage.",
       "exampleMeaning": "In this sentence, baggage means: bags and suitcases taken on a journey."
     },
@@ -888,6 +1690,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a large boat driven by steam",
+      "definitionDetail": "a large boat or ship that is driven by steam power",
+      "synonyms": [
+        "steamship",
+        "steam boat"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The steamer waited, old and proud.",
       "exampleMeaning": "In this sentence, steamer means: a large boat driven by steam."
     },
@@ -898,6 +1708,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a boat used for pleasure or racing",
+      "definitionDetail": "a large sailing boat or motor boat used for pleasure, racing, or cruising",
+      "synonyms": [
+        "sailing boat",
+        "pleasure boat"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She saw photos of a yacht race.",
       "exampleMeaning": "In this sentence, yacht means: a boat used for pleasure or racing."
     },
@@ -908,6 +1726,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to stop a vehicle at the side of the road",
+      "definitionDetail": "to drive a vehicle to the side of the road and stop",
+      "synonyms": [
+        "stop",
+        "draw up",
+        "park"
+      ],
+      "antonyms": [
+        "pull away",
+        "drive on"
+      ],
       "example": "A driver had to pull over.",
       "exampleMeaning": "In this sentence, pull over means: to stop a vehicle at the side of the road."
     },
@@ -918,6 +1746,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a narrow path or rough road",
+      "definitionDetail": "a narrow rough path or road, especially one made by the frequent passage of people or vehicles",
+      "synonyms": [
+        "path",
+        "trail",
+        "lane"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She found a narrow track behind the station.",
       "exampleMeaning": "In this sentence, track means: a narrow path or rough road."
     },
@@ -928,6 +1765,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to leave someone or something in a place",
+      "definitionDetail": "to go away from a place without taking someone or something with you",
+      "synonyms": [
+        "leave",
+        "abandon",
+        "forget"
+      ],
+      "antonyms": [
+        "take",
+        "bring"
+      ],
       "example": "The drought left behind dry fields.",
       "exampleMeaning": "In this sentence, leave behind means: to leave someone or something in a place."
     },
@@ -938,6 +1785,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "an object kept to remember a person or time",
+      "definitionDetail": "an object that you keep to remind you of a person, place, or happy time",
+      "synonyms": [
+        "souvenir",
+        "keepsake",
+        "reminder"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The sailor kept a box of mementos.",
       "exampleMeaning": "In this sentence, memento means: an object kept to remember a person or time."
     },
@@ -948,6 +1804,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to find a way past a problem or obstacle",
+      "definitionDetail": "to find a way of dealing with a problem or of passing an obstacle that is in your way",
+      "synonyms": [
+        "overcome",
+        "bypass",
+        "avoid"
+      ],
+      "antonyms": [
+        "be stopped by"
+      ],
       "example": "You have to get round the fallen bridge.",
       "exampleMeaning": "In this sentence, get round means: to find a way past a problem or obstacle."
     },
@@ -958,6 +1823,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to cover a road or path with stones",
+      "definitionDetail": "to cover a road, path, or area of ground with flat stones, bricks, or concrete",
+      "synonyms": [
+        "surface",
+        "flag",
+        "cobble"
+      ],
+      "antonyms": [
+        "unpave"
+      ],
       "example": "Workers began to pave a broken path.",
       "exampleMeaning": "In this sentence, pave means: to cover a road or path with stones."
     },
@@ -968,6 +1842,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a place where a ship can stay",
+      "definitionDetail": "a place in a harbour where a ship can stay, or a bed on a ship or train",
+      "synonyms": [
+        "dock",
+        "mooring",
+        "bunk"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "You can wait for a berth on the night boat.",
       "exampleMeaning": "In this sentence, berth means: a place where a ship can stay."
     },
@@ -978,6 +1861,17 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "not safe or steady",
+      "definitionDetail": "not safe or steady, and likely to fall, fail, or become worse at any moment",
+      "synonyms": [
+        "unstable",
+        "unsafe",
+        "insecure"
+      ],
+      "antonyms": [
+        "safe",
+        "stable",
+        "secure"
+      ],
       "example": "This bit is precarious. Step to the left.",
       "exampleMeaning": "In this sentence, precarious means: not safe or steady."
     },
@@ -988,6 +1882,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a case used for carrying clothes on a journey",
+      "definitionDetail": "a large flat bag with a handle, used for carrying clothes and other things when travelling",
+      "synonyms": [
+        "case",
+        "bag",
+        "luggage"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She packed one suitcase.",
       "exampleMeaning": "In this sentence, suitcase means: a case used for carrying clothes on a journey."
     },
@@ -998,6 +1901,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to pass through a place, or to finish a difficult time",
+      "definitionDetail": "to succeed in passing through a place, or to manage to finish a difficult period or task",
+      "synonyms": [
+        "pass through",
+        "survive",
+        "complete"
+      ],
+      "antonyms": [
+        "be blocked",
+        "fail"
+      ],
       "example": "We cannot get through this way.",
       "exampleMeaning": "In this sentence, get through means: to pass through a place, or to finish a difficult time."
     },
@@ -1008,6 +1921,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to start a journey to a place",
+      "definitionDetail": "to start a journey towards a particular place",
+      "synonyms": [
+        "set off for",
+        "depart for",
+        "head for"
+      ],
+      "antonyms": [
+        "arrive from",
+        "return from"
+      ],
       "example": "A shuttle would leave for the coast at ten.",
       "exampleMeaning": "In this sentence, leave for means: to start a journey to a place."
     },
@@ -1018,6 +1941,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to empty a place by removing things",
+      "definitionDetail": "to empty a place by removing unwanted things, or to leave a place quickly",
+      "synonyms": [
+        "empty",
+        "clean out",
+        "leave"
+      ],
+      "antonyms": [
+        "fill",
+        "stay"
+      ],
       "example": "They had to clear out the wet corner.",
       "exampleMeaning": "In this sentence, clear out means: to empty a place by removing things."
     },
@@ -1028,6 +1961,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to control the direction of a vehicle or your steps",
+      "definitionDetail": "to control the direction in which a vehicle, boat, or person moves",
+      "synonyms": [
+        "guide",
+        "direct",
+        "pilot"
+      ],
+      "antonyms": [
+        "drift"
+      ],
       "example": "She had to steer her feet with care.",
       "exampleMeaning": "In this sentence, steer means: to control the direction of a vehicle or your steps."
     },
@@ -1038,6 +1980,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the money paid to send a letter",
+      "definitionDetail": "the money that you pay to send a letter or parcel by post",
+      "synonyms": [
+        "postal charge",
+        "stamp cost"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "Postage was cheap.",
       "exampleMeaning": "In this sentence, postage means: the money paid to send a letter."
     },
@@ -1048,6 +1998,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to pass",
+      "definitionDetail": "to pass a place or person while moving, or for time to pass",
+      "synonyms": [
+        "pass",
+        "pass by",
+        "elapse"
+      ],
+      "antonyms": [
+        "stop",
+        "stay"
+      ],
       "example": "She watched fields go by.",
       "exampleMeaning": "In this sentence, go by means: to pass."
     },
@@ -1058,6 +2018,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "an aircraft with turning blades on top",
+      "definitionDetail": "an aircraft that can rise straight up and stay in one place, with long blades that turn on top",
+      "synonyms": [
+        "chopper",
+        "aircraft"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She saw a helicopter over the city.",
       "exampleMeaning": "In this sentence, helicopter means: an aircraft with turning blades on top."
     },
@@ -1068,6 +2036,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a long hard journey on foot",
+      "definitionDetail": "a long hard journey, especially on foot through difficult country",
+      "synonyms": [
+        "hike",
+        "expedition",
+        "march"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The long walk had been a trek.",
       "exampleMeaning": "In this sentence, trek means: a long hard journey on foot."
     },
@@ -1078,6 +2055,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to untie a boat and leave",
+      "definitionDetail": "to untie a boat from the shore so that it can leave",
+      "synonyms": [
+        "set sail",
+        "leave harbour"
+      ],
+      "antonyms": [
+        "tie up",
+        "dock"
+      ],
       "example": "They cast off. The ferry moved slowly.",
       "exampleMeaning": "In this sentence, cast off means: to untie a boat and leave."
     },
@@ -1088,6 +2074,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to find your position and direction",
+      "definitionDetail": "to find your position and the direction you need to take, or to place something facing a certain way",
+      "synonyms": [
+        "orient",
+        "locate",
+        "align"
+      ],
+      "antonyms": [
+        "disorient"
+      ],
       "example": "She stopped to orientate herself.",
       "exampleMeaning": "In this sentence, orientate means: to find your position and direction."
     },
@@ -1098,6 +2093,13 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "an instrument that shows direction",
+      "definitionDetail": "an instrument with a magnetic needle that always points north, used for finding direction",
+      "synonyms": [
+        "magnetic compass"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She took out a compass.",
       "exampleMeaning": "In this sentence, compass means: an instrument that shows direction."
     },
@@ -1108,6 +2110,16 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "heavily loaded",
+      "definitionDetail": "heavily loaded with goods, or carrying a large amount of something",
+      "synonyms": [
+        "loaded",
+        "burdened",
+        "full"
+      ],
+      "antonyms": [
+        "empty",
+        "unladen"
+      ],
       "example": "His cart was laden with apples.",
       "exampleMeaning": "In this sentence, laden means: heavily loaded."
     },
@@ -1118,6 +2130,16 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the state of being near something",
+      "definitionDetail": "the state of being near someone or something in distance or time",
+      "synonyms": [
+        "nearness",
+        "closeness",
+        "vicinity"
+      ],
+      "antonyms": [
+        "distance",
+        "remoteness"
+      ],
       "example": "In the proximity of the pier, the wind grew colder.",
       "exampleMeaning": "In this sentence, proximity means: the state of being near something."
     },
@@ -1128,6 +2150,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a large passenger ship",
+      "definitionDetail": "a large passenger ship that travels on a regular route across the sea",
+      "synonyms": [
+        "ocean liner",
+        "passenger ship"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She saw photos of a liner.",
       "exampleMeaning": "In this sentence, liner means: a large passenger ship."
     },
@@ -1138,6 +2168,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a room where people can sit and wait",
+      "definitionDetail": "a comfortable room in a hotel, airport, or ship where people can sit, wait, or relax",
+      "synonyms": [
+        "sitting room",
+        "waiting room",
+        "lobby"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The waiting room was a small lounge.",
       "exampleMeaning": "In this sentence, lounge means: a room where people can sit and wait."
     },
@@ -1148,6 +2187,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to hit your foot and almost fall",
+      "definitionDetail": "to hit your foot against something and almost fall while walking or running",
+      "synonyms": [
+        "trip",
+        "stagger",
+        "lurch"
+      ],
+      "antonyms": [
+        "walk steadily"
+      ],
       "example": "Once she stumbled and caught herself on a fence.",
       "exampleMeaning": "In this sentence, stumble means: to hit your foot and almost fall."
     },
@@ -1158,6 +2206,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to pass someone who is moving more slowly",
+      "definitionDetail": "to catch up with and pass someone or something that is moving more slowly in the same direction",
+      "synonyms": [
+        "pass",
+        "get ahead of"
+      ],
+      "antonyms": [
+        "fall behind",
+        "trail"
+      ],
       "example": "A runner tried to overtake on the narrow path.",
       "exampleMeaning": "In this sentence, overtake means: to pass someone who is moving more slowly."
     },
@@ -1168,6 +2225,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a vehicle with wheels used for carrying goods",
+      "definitionDetail": "a vehicle with two or four wheels, pulled by a person or animal and used for carrying goods",
+      "synonyms": [
+        "wagon",
+        "barrow",
+        "trolley"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A man with a cart stood nearby.",
       "exampleMeaning": "In this sentence, cart means: a vehicle with wheels used for carrying goods."
     },
@@ -1178,6 +2244,16 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "next to something",
+      "definitionDetail": "next to or very near something, often sharing a border or wall",
+      "synonyms": [
+        "neighbouring",
+        "adjoining",
+        "beside"
+      ],
+      "antonyms": [
+        "distant",
+        "remote"
+      ],
       "example": "A smaller shed stood adjacent to the bakery.",
       "exampleMeaning": "In this sentence, adjacent means: next to something."
     },
@@ -1188,6 +2264,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "two weeks",
+      "definitionDetail": "a period of two weeks, or fourteen days",
+      "synonyms": [
+        "two weeks",
+        "fourteen days"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "Give me a fortnight.",
       "exampleMeaning": "In this sentence, fortnight means: two weeks."
     },
@@ -1198,6 +2282,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to move carefully into a position",
+      "definitionDetail": "to move something carefully and skilfully into a particular position, often in a small space",
+      "synonyms": [
+        "manoeuvre",
+        "steer",
+        "guide"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She had to maneuver the car close to the wall.",
       "exampleMeaning": "In this sentence, maneuver means: to move carefully into a position."
     },
@@ -1208,6 +2301,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to fill or take up a space",
+      "definitionDetail": "to fill or take up a space, seat, or period of time",
+      "synonyms": [
+        "fill",
+        "take up",
+        "hold"
+      ],
+      "antonyms": [
+        "vacate",
+        "leave empty"
+      ],
       "example": "Two cars had tried to occupy the same small space.",
       "exampleMeaning": "In this sentence, occupy means: to fill or take up a space."
     },
@@ -1218,6 +2321,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a small book of instructions or information",
+      "definitionDetail": "a small book that gives useful facts or instructions about a subject, place, or machine",
+      "synonyms": [
+        "guide",
+        "manual",
+        "guidebook"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "He had a handbook of city walks.",
       "exampleMeaning": "In this sentence, handbook means: a small book of instructions or information."
     },
@@ -1228,6 +2340,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to walk slowly without a clear plan",
+      "definitionDetail": "to walk slowly around a place without a clear direction or purpose",
+      "synonyms": [
+        "roam",
+        "ramble",
+        "stroll"
+      ],
+      "antonyms": [
+        "hurry",
+        "march"
+      ],
       "example": "She did not wander far.",
       "exampleMeaning": "In this sentence, wander means: to walk slowly without a clear plan."
     },
@@ -1238,6 +2360,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a bus or train that travels regularly between two places",
+      "definitionDetail": "a bus, train, or plane that makes regular short journeys between two places",
+      "synonyms": [
+        "shuttle bus",
+        "service"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A shuttle would leave for the coast at ten.",
       "exampleMeaning": "In this sentence, shuttle means: a bus or train that travels regularly between two places."
     },
@@ -1248,6 +2378,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to go with someone to protect or guide them",
+      "definitionDetail": "to go with someone in order to protect, guide, or show them the way",
+      "synonyms": [
+        "accompany",
+        "guide",
+        "conduct"
+      ],
+      "antonyms": [
+        "abandon",
+        "leave"
+      ],
       "example": "Helen asked Angenla to escort a nurse.",
       "exampleMeaning": "In this sentence, escort means: to go with someone to protect or guide them."
     },
@@ -1258,6 +2398,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a person who serves passengers on a ship or plane",
+      "definitionDetail": "a person whose job is to serve passengers on a ship, plane, or train",
+      "synonyms": [
+        "attendant",
+        "cabin crew"
+      ],
+      "antonyms": [
+        "passenger"
+      ],
       "example": "A steward showed her to a small cabin.",
       "exampleMeaning": "In this sentence, steward means: a person who serves passengers on a ship or plane."
     },
@@ -1268,6 +2416,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to hit something, or to move with sudden jolts",
+      "definitionDetail": "to hit something with sudden force, or to move along with sudden rough shakes",
+      "synonyms": [
+        "knock",
+        "jolt",
+        "bang"
+      ],
+      "antonyms": [
+        "glide"
+      ],
       "example": "The boat began to bump and roll.",
       "exampleMeaning": "In this sentence, bump means: to hit something, or to move with sudden jolts."
     },
@@ -1278,6 +2435,13 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the open floor of a ship",
+      "definitionDetail": "the open flat floor of a ship, or one of the floors on a bus or ship",
+      "synonyms": [
+        "ship floor"
+      ],
+      "antonyms": [
+        "hold"
+      ],
       "example": "The deck was wet.",
       "exampleMeaning": "In this sentence, deck means: the open floor of a ship."
     },
@@ -1288,6 +2452,15 @@
       "level": "B2",
       "partOfSpeech": "preposition",
       "definition": "through or by way of a place",
+      "definitionDetail": "travelling through a place on the way to another place; by way of",
+      "synonyms": [
+        "by way of",
+        "through",
+        "by"
+      ],
+      "antonyms": [
+        "direct"
+      ],
       "example": "The load had come via the east road.",
       "exampleMeaning": "In this sentence, via means: through or by way of a place."
     },
@@ -1298,6 +2471,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to send someone or something somewhere",
+      "definitionDetail": "to send someone or something somewhere, especially quickly or for a particular purpose",
+      "synonyms": [
+        "send",
+        "despatch",
+        "ship"
+      ],
+      "antonyms": [
+        "receive",
+        "recall"
+      ],
       "example": "We can dispatch two boxes before dark.",
       "exampleMeaning": "In this sentence, dispatch means: to send someone or something somewhere."
     },
@@ -1308,6 +2491,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "on a ship, plane, or train",
+      "definitionDetail": "to be on, or to go onto, a ship, aircraft, train, or bus",
+      "synonyms": [
+        "aboard",
+        "on the ship"
+      ],
+      "antonyms": [
+        "ashore",
+        "off board"
+      ],
       "example": "Angenla went on board.",
       "exampleMeaning": "In this sentence, on board means: on a ship, plane, or train."
     },
@@ -1318,6 +2510,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to travel across an area",
+      "definitionDetail": "to travel across or through a large area of land, water, or a difficult route",
+      "synonyms": [
+        "cross",
+        "travel across",
+        "pass through"
+      ],
+      "antonyms": [
+        "stay",
+        "remain"
+      ],
       "example": "She had to traverse a long valley.",
       "exampleMeaning": "In this sentence, traverse means: to travel across an area."
     },
@@ -1328,6 +2530,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the desk where visitors are received",
+      "definitionDetail": "the desk or area in a hotel or office where visitors are greeted and given information",
+      "synonyms": [
+        "front desk",
+        "reception desk"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "Helen asked her to visit the new reception desk.",
       "exampleMeaning": "In this sentence, reception means: the desk where visitors are received."
     },
@@ -1338,6 +2548,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the activity of visiting interesting places",
+      "definitionDetail": "the activity of visiting famous or interesting places as a tourist",
+      "synonyms": [
+        "touring",
+        "tourism"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "They did not do sightseeing.",
       "exampleMeaning": "In this sentence, sightseeing means: the activity of visiting interesting places."
     },
@@ -1348,6 +2566,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to go around a place instead of through it",
+      "definitionDetail": "to go around a place, town, or problem instead of going through it",
+      "synonyms": [
+        "go round",
+        "avoid",
+        "skirt"
+      ],
+      "antonyms": [
+        "go through",
+        "enter"
+      ],
       "example": "A driver had to bypass the old bridge.",
       "exampleMeaning": "In this sentence, bypass means: to go around a place instead of through it."
     },
@@ -1358,6 +2586,16 @@
       "level": "B2",
       "partOfSpeech": "preposition",
       "definition": "in the middle of",
+      "definitionDetail": "in the middle of something, or surrounded by it",
+      "synonyms": [
+        "among",
+        "in the midst of",
+        "surrounded by"
+      ],
+      "antonyms": [
+        "outside",
+        "apart from"
+      ],
       "example": "Amid the noise, she heard a child ask for water.",
       "exampleMeaning": "In this sentence, amid means: in the middle of."
     },
@@ -1368,6 +2606,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to suddenly leave a person or group",
+      "definitionDetail": "to suddenly leave a person, group, or place, often by escaping from control",
+      "synonyms": [
+        "escape",
+        "break free",
+        "leave"
+      ],
+      "antonyms": [
+        "stay with",
+        "remain"
+      ],
       "example": "One child broke away from his mother.",
       "exampleMeaning": "In this sentence, break away means: to suddenly leave a person or group."
     },
@@ -1378,6 +2626,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the engine that pulls a train",
+      "definitionDetail": "the engine that pulls a train along a railway track",
+      "synonyms": [
+        "engine",
+        "train engine"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A locomotive stood still.",
       "exampleMeaning": "In this sentence, locomotive means: the engine that pulls a train."
     },
@@ -1388,6 +2644,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to break or collapse under pressure",
+      "definitionDetail": "to break, collapse, or stop supporting weight under pressure",
+      "synonyms": [
+        "collapse",
+        "break",
+        "yield"
+      ],
+      "antonyms": [
+        "hold",
+        "stand firm"
+      ],
       "example": "The ground gave way.",
       "exampleMeaning": "In this sentence, give way means: to break or collapse under pressure."
     },
@@ -1398,6 +2664,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "at a later time",
+      "definitionDetail": "at a time in the future after the time already mentioned",
+      "synonyms": [
+        "later",
+        "afterwards",
+        "subsequently"
+      ],
+      "antonyms": [
+        "earlier",
+        "before"
+      ],
       "example": "Later on, the innkeeper said a shuttle would leave.",
       "exampleMeaning": "In this sentence, later on means: at a later time."
     },
@@ -1408,6 +2684,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "at full speed or with full force",
+      "definitionDetail": "at the highest possible speed, or with as much force or energy as possible",
+      "synonyms": [
+        "at full speed",
+        "flat out"
+      ],
+      "antonyms": [
+        "slowly",
+        "gently"
+      ],
       "example": "Rain arrived at full tilt.",
       "exampleMeaning": "In this sentence, at full tilt means: at full speed or with full force."
     },
@@ -1418,6 +2703,16 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a quick look",
+      "definitionDetail": "a very quick look at someone or something that is only partly or briefly seen",
+      "synonyms": [
+        "glance",
+        "peek",
+        "sight"
+      ],
+      "antonyms": [
+        "stare",
+        "long look"
+      ],
       "example": "She caught a glimpse of the sea.",
       "exampleMeaning": "In this sentence, glimpse means: a quick look."
     },
@@ -1428,6 +2723,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a sudden rough movement",
+      "definitionDetail": "a sudden rough movement or shake, often caused by a vehicle stopping or hitting something",
+      "synonyms": [
+        "jerk",
+        "bump",
+        "shake"
+      ],
+      "antonyms": [
+        "smooth motion"
+      ],
       "example": "She felt the first jolt.",
       "exampleMeaning": "In this sentence, jolt means: a sudden rough movement."
     },
@@ -1438,6 +2742,17 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to stop",
+      "definitionDetail": "to stop, or to make someone or something stop moving or continuing",
+      "synonyms": [
+        "stop",
+        "cease",
+        "pull up"
+      ],
+      "antonyms": [
+        "continue",
+        "proceed",
+        "start"
+      ],
       "example": "The driver had to halt twice.",
       "exampleMeaning": "In this sentence, halt means: to stop."
     },
@@ -1448,6 +2763,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to stay in a place for a while",
+      "definitionDetail": "to stay in a place for a while, often while waiting for something to happen",
+      "synonyms": [
+        "stay",
+        "wait",
+        "hang around"
+      ],
+      "antonyms": [
+        "leave",
+        "go away"
+      ],
       "example": "Do you want to stick around and watch the boats?",
       "exampleMeaning": "In this sentence, stick around means: to stay in a place for a while."
     },
@@ -1458,6 +2783,13 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a pole used to row a boat",
+      "definitionDetail": "a long pole with a flat end, used for rowing a boat through water",
+      "synonyms": [
+        "paddle"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The boatman used an oar first.",
       "exampleMeaning": "In this sentence, oar means: a pole used to row a boat."
     },
@@ -1468,6 +2800,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to start a journey",
+      "definitionDetail": "to start a journey, especially after preparing to leave",
+      "synonyms": [
+        "set out",
+        "start off",
+        "depart"
+      ],
+      "antonyms": [
+        "arrive",
+        "return"
+      ],
       "example": "They loaded the boxes and set off.",
       "exampleMeaning": "In this sentence, set off means: to start a journey."
     },
@@ -1478,6 +2820,16 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the place you are travelling to",
+      "definitionDetail": "the place that someone or something is travelling to, or the end point of a journey",
+      "synonyms": [
+        "goal",
+        "end point",
+        "terminus"
+      ],
+      "antonyms": [
+        "origin",
+        "starting point"
+      ],
       "example": "North Harbour was her destination.",
       "exampleMeaning": "In this sentence, destination means: the place you are travelling to."
     },
@@ -1488,6 +2840,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a building where journeys by bus, train, or plane begin or end",
+      "definitionDetail": "a large building where journeys by bus, train, ship, or plane begin or end",
+      "synonyms": [
+        "station",
+        "depot",
+        "terminus"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "They passed a bus terminal.",
       "exampleMeaning": "In this sentence, terminal means: a building where journeys by bus, train, or plane begin or end."
     },
@@ -1498,6 +2859,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a plan of times for doing things",
+      "definitionDetail": "a plan that lists the times when things will happen or when vehicles will arrive and leave",
+      "synonyms": [
+        "timetable",
+        "programme",
+        "plan"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "That is the real schedule.",
       "exampleMeaning": "In this sentence, schedule means: a plan of times for doing things."
     },
@@ -1508,6 +2878,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to try to find someone or something",
+      "definitionDetail": "to try to find someone or something by searching",
+      "synonyms": [
+        "search for",
+        "seek",
+        "hunt for"
+      ],
+      "antonyms": [
+        "ignore",
+        "overlook"
+      ],
       "example": "She looked for another route.",
       "exampleMeaning": "In this sentence, look for means: to try to find someone or something."
     },
@@ -1518,6 +2898,16 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "far from the centre of a town",
+      "definitionDetail": "far from the centre of a town, city, or main area",
+      "synonyms": [
+        "remote",
+        "outer",
+        "distant"
+      ],
+      "antonyms": [
+        "central",
+        "inner"
+      ],
       "example": "A sign pointed to an outlying village.",
       "exampleMeaning": "In this sentence, outlying means: far from the centre of a town."
     },
@@ -1528,6 +2918,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the back part of a ship",
+      "definitionDetail": "the back part of a ship or boat",
+      "synonyms": [
+        "rear",
+        "back"
+      ],
+      "antonyms": [
+        "bow",
+        "prow"
+      ],
       "example": "She saw the stern of a fishing boat.",
       "exampleMeaning": "In this sentence, stern means: the back part of a ship."
     },
@@ -1538,6 +2937,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the money paid for a journey",
+      "definitionDetail": "the money that you pay for a journey on a bus, train, ship, or plane",
+      "synonyms": [
+        "ticket price",
+        "charge",
+        "fee"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She paid the fare for the ferry.",
       "exampleMeaning": "In this sentence, fare means: the money paid for a journey."
     },
@@ -1548,6 +2956,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a small motorcycle",
+      "definitionDetail": "a small motorcycle with a low-powered engine, often with pedals as well",
+      "synonyms": [
+        "scooter",
+        "motorbike"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A boy on a moped stopped beside her.",
       "exampleMeaning": "In this sentence, moped means: a small motorcycle."
     },
@@ -1558,6 +2974,17 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "unusual and from a distant place",
+      "definitionDetail": "unusual and interesting because of coming from a distant or foreign country",
+      "synonyms": [
+        "foreign",
+        "unusual",
+        "tropical"
+      ],
+      "antonyms": [
+        "familiar",
+        "ordinary",
+        "native"
+      ],
       "example": "A boy sold one exotic fruit.",
       "exampleMeaning": "In this sentence, exotic means: unusual and from a distant place."
     },
@@ -1568,6 +2995,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to watch carefully for someone or something",
+      "definitionDetail": "to watch carefully so that you notice someone or something, especially a danger",
+      "synonyms": [
+        "watch for",
+        "be alert to"
+      ],
+      "antonyms": [
+        "ignore",
+        "overlook"
+      ],
       "example": "Look out for the loose stones.",
       "exampleMeaning": "In this sentence, look out for means: to watch carefully for someone or something."
     },
@@ -1578,6 +3014,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a stay in a local person's home",
+      "definitionDetail": "an arrangement in which a visitor stays in the home of a local family, usually for a short time",
+      "synonyms": [
+        "home stay",
+        "family stay"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "It was a simple homestay.",
       "exampleMeaning": "In this sentence, homestay means: a stay in a local person's home."
     },
@@ -1588,6 +3032,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to be next to and joined with something",
+      "definitionDetail": "to be next to and joined with a building, room, or piece of land",
+      "synonyms": [
+        "border",
+        "neighbour",
+        "abut"
+      ],
+      "antonyms": [
+        "be separate from"
+      ],
       "example": "The two buildings seemed to adjoin.",
       "exampleMeaning": "In this sentence, adjoin means: to be next to and joined with something."
     },
@@ -1598,6 +3051,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to go past someone or something",
+      "definitionDetail": "to go past someone or something without stopping",
+      "synonyms": [
+        "go past",
+        "pass",
+        "overtake"
+      ],
+      "antonyms": [
+        "stop",
+        "visit"
+      ],
       "example": "The car passed by in a spray of mud.",
       "exampleMeaning": "In this sentence, pass by means: to go past someone or something."
     },
@@ -1608,6 +3071,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a long search for something",
+      "definitionDetail": "a long search for something that is important or difficult to find",
+      "synonyms": [
+        "search",
+        "hunt",
+        "pursuit"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "Same quest, different shoes.",
       "exampleMeaning": "In this sentence, quest means: a long search for something."
     },
@@ -1618,6 +3090,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to slide by accident",
+      "definitionDetail": "to slide accidentally and lose your balance, often on a wet or smooth surface",
+      "synonyms": [
+        "slide",
+        "skid",
+        "slither"
+      ],
+      "antonyms": [
+        "grip",
+        "stand firm"
+      ],
       "example": "Stones slipped under her shoes.",
       "exampleMeaning": "In this sentence, slip means: to slide by accident."
     },
@@ -1628,6 +3110,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to go with someone",
+      "definitionDetail": "to go somewhere with someone, or to arrive or appear",
+      "synonyms": [
+        "come with",
+        "accompany",
+        "join"
+      ],
+      "antonyms": [
+        "stay behind"
+      ],
       "example": "Then come along. The side street is open.",
       "exampleMeaning": "In this sentence, come along means: to go with someone."
     },
@@ -1638,6 +3129,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a long structure built out into the water",
+      "definitionDetail": "a long structure built from the land out into the sea, used for walking or for boats to stop",
+      "synonyms": [
+        "jetty",
+        "wharf",
+        "landing"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A small museum stood near the pier.",
       "exampleMeaning": "In this sentence, pier means: a long structure built out into the water."
     },
@@ -1648,6 +3148,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to have space for people or things",
+      "definitionDetail": "to have enough space for a particular number of people or things",
+      "synonyms": [
+        "hold",
+        "house",
+        "fit"
+      ],
+      "antonyms": [
+        "exclude"
+      ],
       "example": "I cannot accommodate a crowd.",
       "exampleMeaning": "In this sentence, accommodate means: to have space for people or things."
     },
@@ -1658,6 +3167,16 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "kind treatment of guests",
+      "definitionDetail": "friendly and generous treatment of guests or visitors",
+      "synonyms": [
+        "welcome",
+        "friendliness",
+        "kindness"
+      ],
+      "antonyms": [
+        "hostility",
+        "unfriendliness"
+      ],
       "example": "Her hospitality was quiet and real.",
       "exampleMeaning": "In this sentence, hospitality means: kind treatment of guests."
     },
@@ -1668,6 +3187,16 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "needing a lot of effort",
+      "definitionDetail": "needing a lot of effort, strength, or determination over a long time",
+      "synonyms": [
+        "hard",
+        "difficult",
+        "strenuous"
+      ],
+      "antonyms": [
+        "easy",
+        "effortless"
+      ],
       "example": "The walk was arduous.",
       "exampleMeaning": "In this sentence, arduous means: needing a lot of effort."
     },
@@ -1678,6 +3207,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to leave a place",
+      "definitionDetail": "to leave a place, especially in order to escape or to have a holiday",
+      "synonyms": [
+        "escape",
+        "leave",
+        "depart"
+      ],
+      "antonyms": [
+        "stay",
+        "remain"
+      ],
       "example": "She had tried to get away from that inland town.",
       "exampleMeaning": "In this sentence, get away means: to leave a place."
     },
@@ -1688,6 +3227,16 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "something that blocks the way",
+      "definitionDetail": "something that blocks your way or makes it difficult to do or achieve something",
+      "synonyms": [
+        "barrier",
+        "hurdle",
+        "hindrance"
+      ],
+      "antonyms": [
+        "aid",
+        "help"
+      ],
       "example": "The tree was only the first obstacle.",
       "exampleMeaning": "In this sentence, obstacle means: something that blocks the way."
     },
@@ -1698,6 +3247,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the hire of a boat, plane, or bus",
+      "definitionDetail": "the hiring of a plane, boat, or bus for a special journey or purpose",
+      "synonyms": [
+        "hire",
+        "lease",
+        "rental"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A card offered a charter boat for fishing.",
       "exampleMeaning": "In this sentence, charter means: the hire of a boat, plane, or bus."
     },
@@ -1708,6 +3266,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to collect someone in a vehicle",
+      "definitionDetail": "to collect someone from a place, usually in a car or other vehicle",
+      "synonyms": [
+        "collect",
+        "fetch",
+        "call for"
+      ],
+      "antonyms": [
+        "drop off"
+      ],
       "example": "Elena came to pick her up.",
       "exampleMeaning": "In this sentence, pick up means: to collect someone in a vehicle."
     },
@@ -1718,6 +3285,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to leave a bus, train, or boat",
+      "definitionDetail": "to leave a bus, train, plane, or boat at the end of a ride",
+      "synonyms": [
+        "alight",
+        "disembark",
+        "exit"
+      ],
+      "antonyms": [
+        "get on",
+        "board"
+      ],
       "example": "The nurse got off with a small bag.",
       "exampleMeaning": "In this sentence, get off means: to leave a bus, train, or boat."
     },
@@ -1728,6 +3305,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to meet someone or something without planning to",
+      "definitionDetail": "to meet someone, or to experience something, especially when you did not expect it",
+      "synonyms": [
+        "meet",
+        "come across",
+        "face"
+      ],
+      "antonyms": [
+        "avoid",
+        "miss"
+      ],
       "example": "She did not expect to encounter anyone.",
       "exampleMeaning": "In this sentence, encounter means: to meet someone or something without planning to."
     },
@@ -1738,6 +3325,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to save goods from a wreck or fire",
+      "definitionDetail": "to save goods, a ship, or materials from a wreck, fire, or other disaster",
+      "synonyms": [
+        "rescue",
+        "recover",
+        "save"
+      ],
+      "antonyms": [
+        "abandon",
+        "lose"
+      ],
       "example": "Men were trying to salvage what they could.",
       "exampleMeaning": "In this sentence, salvage means: to save goods from a wreck or fire."
     },
@@ -1748,6 +3345,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a long step",
+      "definitionDetail": "a long step, or the way someone walks with long confident steps",
+      "synonyms": [
+        "step",
+        "pace",
+        "gait"
+      ],
+      "antonyms": [
+        "shuffle"
+      ],
       "example": "He came toward her with a quick stride.",
       "exampleMeaning": "In this sentence, stride means: a long step."
     },
@@ -1758,6 +3364,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the business of providing services for visitors",
+      "definitionDetail": "the business of providing travel, hotels, and entertainment for people on holiday",
+      "synonyms": [
+        "travel industry",
+        "holiday trade"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "Tourism had once filled these streets.",
       "exampleMeaning": "In this sentence, tourism means: the business of providing services for visitors."
     },
@@ -1768,6 +3382,14 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to find out where you are",
+      "definitionDetail": "to discover where you are and which direction you should take",
+      "synonyms": [
+        "orientate yourself",
+        "get oriented"
+      ],
+      "antonyms": [
+        "lose one's bearings"
+      ],
       "example": "Angenla stopped to find her bearings.",
       "exampleMeaning": "In this sentence, find one's bearings means: to find out where you are."
     },
@@ -1778,6 +3400,14 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to help someone become comfortable in a new place",
+      "definitionDetail": "to become comfortable in a new home or job, or to help someone do this",
+      "synonyms": [
+        "settle",
+        "make comfortable"
+      ],
+      "antonyms": [
+        "unsettle"
+      ],
       "example": "We can settle you in the small room upstairs.",
       "exampleMeaning": "In this sentence, settle in means: to help someone become comfortable in a new place."
     },
@@ -1788,6 +3418,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "an organized journey for a purpose",
+      "definitionDetail": "an organized journey made for a particular purpose, such as exploration or research",
+      "synonyms": [
+        "journey",
+        "voyage",
+        "trek"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She saw an old map from a sea expedition.",
       "exampleMeaning": "In this sentence, expedition means: an organized journey for a purpose."
     },
@@ -1798,6 +3437,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a small strong boat that pulls larger ships",
+      "definitionDetail": "a small powerful boat used for pulling larger ships in a harbour or river",
+      "synonyms": [
+        "tugboat",
+        "towboat"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A tug moved slowly across the water.",
       "exampleMeaning": "In this sentence, tug means: a small strong boat that pulls larger ships."
     },
@@ -1808,6 +3455,16 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a situation in which a road is too full to move easily",
+      "definitionDetail": "a situation in which a road or place is so full of traffic or people that movement is slow",
+      "synonyms": [
+        "traffic jam",
+        "crowding",
+        "blockage"
+      ],
+      "antonyms": [
+        "clear road",
+        "free flow"
+      ],
       "example": "The bus hit congestion near an intersection.",
       "exampleMeaning": "In this sentence, congestion means: a situation in which a road is too full to move easily."
     },
@@ -1818,6 +3475,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a small room on a ship",
+      "definitionDetail": "a small private room on a ship or aircraft, or a simple wooden house",
+      "synonyms": [
+        "stateroom",
+        "compartment",
+        "hut"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A steward showed her to a small cabin.",
       "exampleMeaning": "In this sentence, cabin means: a small room on a ship."
     },
@@ -1828,6 +3494,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a holiday journey by ship",
+      "definitionDetail": "a holiday journey by ship, visiting several places and returning to the starting port",
+      "synonyms": [
+        "voyage",
+        "sea trip"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She saw photos of a cruise ship.",
       "exampleMeaning": "In this sentence, cruise means: a holiday journey by ship."
     },
@@ -1838,6 +3512,14 @@
       "level": "B2",
       "partOfSpeech": "preposition",
       "definition": "in every part of a period or place",
+      "definitionDetail": "in every part of a place, or during the whole of a period of time",
+      "synonyms": [
+        "all through",
+        "everywhere in"
+      ],
+      "antonyms": [
+        "nowhere in"
+      ],
       "example": "Throughout the week she had moved from road to river to sea.",
       "exampleMeaning": "In this sentence, throughout means: in every part of a period or place."
     },
@@ -1848,6 +3530,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to travel around a place to learn about it",
+      "definitionDetail": "to travel around a place in order to learn about it or discover what is there",
+      "synonyms": [
+        "investigate",
+        "tour",
+        "survey"
+      ],
+      "antonyms": [
+        "ignore",
+        "stay put"
+      ],
       "example": "She had no time to explore the rooms.",
       "exampleMeaning": "In this sentence, explore means: to travel around a place to learn about it."
     },
@@ -1858,6 +3550,15 @@
       "level": "B2",
       "partOfSpeech": "adjective",
       "definition": "located in a particular place",
+      "definitionDetail": "in a particular place or position, especially when describing a building or town",
+      "synonyms": [
+        "located",
+        "placed",
+        "sited"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "The office was situated over a bakery.",
       "exampleMeaning": "In this sentence, situated means: located in a particular place."
     },
@@ -1868,6 +3569,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a particular area or neighbourhood",
+      "definitionDetail": "a particular area, district, or neighbourhood in a town or region",
+      "synonyms": [
+        "area",
+        "district",
+        "neighbourhood"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "People in this locality still used the old ferry.",
       "exampleMeaning": "In this sentence, locality means: a particular area or neighbourhood."
     },
@@ -1878,6 +3588,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to examine or deal with something carefully",
+      "definitionDetail": "to examine or deal with something carefully, item by item",
+      "synonyms": [
+        "examine",
+        "review",
+        "check"
+      ],
+      "antonyms": [
+        "skip",
+        "ignore"
+      ],
       "example": "She had to go through the morning papers.",
       "exampleMeaning": "In this sentence, go through means: to examine or deal with something carefully."
     },
@@ -1888,6 +3608,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to phone, write to, or visit someone",
+      "definitionDetail": "to communicate with someone by phone, letter, email, or a visit",
+      "synonyms": [
+        "reach",
+        "get in touch",
+        "call"
+      ],
+      "antonyms": [
+        "avoid",
+        "ignore"
+      ],
       "example": "Angenla had to contact the ferry office.",
       "exampleMeaning": "In this sentence, contact means: to phone, write to, or visit someone."
     },
@@ -1898,6 +3628,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a ship or large boat",
+      "definitionDetail": "a ship or large boat used for travelling or carrying goods on water",
+      "synonyms": [
+        "ship",
+        "boat",
+        "craft"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A local boatman offered a ride in a small vessel.",
       "exampleMeaning": "In this sentence, vessel means: a ship or large boat."
     },
@@ -1908,6 +3647,16 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the act or right of going into a place",
+      "definitionDetail": "the act or right of going into a place, or the door or gate used to enter",
+      "synonyms": [
+        "entrance",
+        "access",
+        "admission"
+      ],
+      "antonyms": [
+        "exit",
+        "departure"
+      ],
       "example": "A sign said no entry.",
       "exampleMeaning": "In this sentence, entry means: the act or right of going into a place."
     },
@@ -1918,6 +3667,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to enter a place",
+      "definitionDetail": "to enter a place, room, or building and go inside it",
+      "synonyms": [
+        "enter",
+        "go in"
+      ],
+      "antonyms": [
+        "leave",
+        "go out"
+      ],
       "example": "Angenla went into the tiny ticket hall.",
       "exampleMeaning": "In this sentence, go into means: to enter a place."
     },
@@ -1928,6 +3686,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "very quickly",
+      "definitionDetail": "very quickly, or after only a short time has passed",
+      "synonyms": [
+        "quickly",
+        "rapidly",
+        "at once"
+      ],
+      "antonyms": [
+        "slowly",
+        "eventually"
+      ],
       "example": "The numbers were clean in no time.",
       "exampleMeaning": "In this sentence, in no time means: very quickly."
     },
@@ -1938,6 +3706,15 @@
       "level": "B2",
       "partOfSpeech": "adverb",
       "definition": "in or to the centre of a city",
+      "definitionDetail": "in or towards the centre of a city, especially the main business area",
+      "synonyms": [
+        "city centre",
+        "town centre"
+      ],
+      "antonyms": [
+        "uptown",
+        "outskirts"
+      ],
       "example": "Are you going downtown?",
       "exampleMeaning": "In this sentence, downtown means: in or to the centre of a city."
     },
@@ -1948,6 +3725,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a system for moving people or goods",
+      "definitionDetail": "a system or method for carrying people or goods from one place to another",
+      "synonyms": [
+        "transit",
+        "conveyance",
+        "shipping"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "Stories were also a kind of transport.",
       "exampleMeaning": "In this sentence, transport means: a system for moving people or goods."
     },
@@ -1958,6 +3744,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a thin book that gives information",
+      "definitionDetail": "a thin magazine or booklet that gives information about a place, product, or service",
+      "synonyms": [
+        "leaflet",
+        "pamphlet",
+        "booklet"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "An attendant sold her a local brochure.",
       "exampleMeaning": "In this sentence, brochure means: a thin book that gives information."
     },
@@ -1968,6 +3763,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a long walk for pleasure",
+      "definitionDetail": "a long walk for pleasure, especially in the countryside",
+      "synonyms": [
+        "walk",
+        "hike",
+        "stroll"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She took a short ramble through the market.",
       "exampleMeaning": "In this sentence, ramble means: a long walk for pleasure."
     },
@@ -1978,6 +3782,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to leave the ground and begin to fly",
+      "definitionDetail": "to leave the ground and begin to fly, used of a plane or helicopter",
+      "synonyms": [
+        "lift off",
+        "become airborne"
+      ],
+      "antonyms": [
+        "land",
+        "touch down"
+      ],
       "example": "The plane cannot take off.",
       "exampleMeaning": "In this sentence, take off means: to leave the ground and begin to fly."
     },
@@ -1988,6 +3801,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to wait in a queue",
+      "definitionDetail": "to wait in a queue of people, one behind another",
+      "synonyms": [
+        "queue",
+        "wait in line"
+      ],
+      "antonyms": [
+        "go ahead",
+        "skip the queue"
+      ],
       "example": "Angenla stood in line with six other travellers.",
       "exampleMeaning": "In this sentence, stand in line means: to wait in a queue."
     },
@@ -1998,6 +3820,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a small accident or piece of bad luck",
+      "definitionDetail": "a small accident or piece of bad luck that does not usually cause serious harm",
+      "synonyms": [
+        "accident",
+        "misfortune",
+        "hitch"
+      ],
+      "antonyms": [
+        "success"
+      ],
       "example": "A third sheet was a short report of a mishap.",
       "exampleMeaning": "In this sentence, mishap means: a small accident or piece of bad luck."
     },
@@ -2008,6 +3839,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to leave the usual path or plan",
+      "definitionDetail": "to leave the usual or planned route, course, or way of doing something",
+      "synonyms": [
+        "diverge",
+        "stray",
+        "veer"
+      ],
+      "antonyms": [
+        "keep to",
+        "stick to"
+      ],
       "example": "She did not deviate for long.",
       "exampleMeaning": "In this sentence, deviate means: to leave the usual path or plan."
     },
@@ -2018,6 +3859,16 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to walk slowly and awkwardly",
+      "definitionDetail": "to walk slowly and awkwardly, dragging the feet and looking tired or weak",
+      "synonyms": [
+        "shuffle",
+        "trudge",
+        "hobble"
+      ],
+      "antonyms": [
+        "stride",
+        "march"
+      ],
       "example": "A tired man shambled along the pier.",
       "exampleMeaning": "In this sentence, shamble means: to walk slowly and awkwardly."
     },
@@ -2028,6 +3879,15 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to finally be in a place or situation",
+      "definitionDetail": "to finally be in a particular place or situation, often without planning it",
+      "synonyms": [
+        "finish up",
+        "wind up",
+        "land"
+      ],
+      "antonyms": [
+        "start out"
+      ],
       "example": "She might end up waiting another night.",
       "exampleMeaning": "In this sentence, end up means: to finally be in a place or situation."
     },
@@ -2038,6 +3898,14 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "ready to start",
+      "definitionDetail": "to be fully ready to start doing something or to leave",
+      "synonyms": [
+        "be ready",
+        "be prepared"
+      ],
+      "antonyms": [
+        "be unprepared"
+      ],
       "example": "She was all set.",
       "exampleMeaning": "In this sentence, all set means: ready to start."
     },
@@ -2048,6 +3916,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to drive a vehicle backwards",
+      "definitionDetail": "to drive a vehicle backwards, or to change something to its opposite direction",
+      "synonyms": [
+        "back up",
+        "go backwards"
+      ],
+      "antonyms": [
+        "go forward",
+        "advance"
+      ],
       "example": "The driver tried to reverse, then stopped.",
       "exampleMeaning": "In this sentence, reverse means: to drive a vehicle backwards."
     },
@@ -2058,6 +3935,14 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a book of maps",
+      "definitionDetail": "a book of maps showing countries, cities, roads, and other geographical features",
+      "synonyms": [
+        "map book",
+        "book of maps"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "She opened an old atlas on the table.",
       "exampleMeaning": "In this sentence, atlas means: a book of maps."
     },
@@ -2068,6 +3953,17 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to go down",
+      "definitionDetail": "to go or come down from a higher place to a lower one",
+      "synonyms": [
+        "go down",
+        "climb down",
+        "drop"
+      ],
+      "antonyms": [
+        "ascend",
+        "climb",
+        "rise"
+      ],
       "example": "She had to descend slowly.",
       "exampleMeaning": "In this sentence, descend means: to go down."
     },
@@ -2078,6 +3974,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to board a bus, train, or boat",
+      "definitionDetail": "to board a bus, train, plane, or boat in order to travel",
+      "synonyms": [
+        "board",
+        "embark",
+        "enter"
+      ],
+      "antonyms": [
+        "get off",
+        "alight"
+      ],
       "example": "They got on. The bus moved through the city.",
       "exampleMeaning": "In this sentence, get on means: to board a bus, train, or boat."
     },
@@ -2088,6 +3994,14 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to become unsure of where you are",
+      "definitionDetail": "to become unsure of where you are or which direction you should take",
+      "synonyms": [
+        "get lost",
+        "become disoriented"
+      ],
+      "antonyms": [
+        "find one's bearings"
+      ],
       "example": "Once she almost lost her bearings in a dark lane.",
       "exampleMeaning": "In this sentence, lose one's bearings means: to become unsure of where you are."
     },
@@ -2098,6 +4012,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to accompany someone, or to accept a plan",
+      "definitionDetail": "to accompany someone, or to accept a plan, idea, or choice",
+      "synonyms": [
+        "accompany",
+        "agree to",
+        "accept"
+      ],
+      "antonyms": [
+        "refuse",
+        "reject"
+      ],
       "example": "I can go with that plan.",
       "exampleMeaning": "In this sentence, go with means: to accompany someone, or to accept a plan."
     },
@@ -2108,6 +4032,13 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to travel regularly between home and work",
+      "definitionDetail": "to travel regularly between home and work or school, often over a long distance",
+      "synonyms": [
+        "travel to work"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "People who commute into the city faced a daily fight.",
       "exampleMeaning": "In this sentence, commute means: to travel regularly between home and work."
     },
@@ -2118,6 +4049,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a person or company that carries goods",
+      "definitionDetail": "a person or company whose job is to carry goods or passengers from one place to another",
+      "synonyms": [
+        "transporter",
+        "courier",
+        "haulier"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A carrier from the market pushed a load of bread.",
       "exampleMeaning": "In this sentence, carrier means: a person or company that carries goods."
     },
@@ -2128,6 +4068,15 @@
       "level": "B2",
       "partOfSpeech": "verb",
       "definition": "to leave your country to live in another",
+      "definitionDetail": "to leave your own country in order to live permanently in another country",
+      "synonyms": [
+        "migrate",
+        "move abroad"
+      ],
+      "antonyms": [
+        "immigrate",
+        "stay"
+      ],
       "example": "Some want to emigrate.",
       "exampleMeaning": "In this sentence, emigrate means: to leave your country to live in another."
     },
@@ -2138,6 +4087,16 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "the outer parts of a town",
+      "definitionDetail": "the parts of a town or city that are farthest from the centre",
+      "synonyms": [
+        "edge",
+        "suburbs",
+        "periphery"
+      ],
+      "antonyms": [
+        "centre",
+        "downtown"
+      ],
       "example": "The outskirts were quiet.",
       "exampleMeaning": "In this sentence, outskirts means: the outer parts of a town."
     },
@@ -2148,6 +4107,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a person whose job is to help customers",
+      "definitionDetail": "a person whose job is to help or serve customers in a public place",
+      "synonyms": [
+        "assistant",
+        "steward",
+        "helper"
+      ],
+      "antonyms": [
+        "customer"
+      ],
       "example": "An attendant sold her a bottle of water.",
       "exampleMeaning": "In this sentence, attendant means: a person whose job is to help customers."
     },
@@ -2158,6 +4126,15 @@
       "level": "B2",
       "partOfSpeech": "noun",
       "definition": "a person with no home who walks from place to place",
+      "definitionDetail": "a person with no home or job who walks from place to place",
+      "synonyms": [
+        "vagrant",
+        "vagabond",
+        "wanderer"
+      ],
+      "antonyms": [
+        "none"
+      ],
       "example": "A tramp sat by a wall with a paper cup.",
       "exampleMeaning": "In this sentence, tramp means: a person with no home who walks from place to place."
     },
@@ -2168,6 +4145,16 @@
       "level": "B2",
       "partOfSpeech": "phrase",
       "definition": "to reach something, often with difficulty",
+      "definitionDetail": "to reach something, often with difficulty, or to find out the true meaning of something",
+      "synonyms": [
+        "reach",
+        "access",
+        "grasp"
+      ],
+      "antonyms": [
+        "miss",
+        "fail to reach"
+      ],
       "example": "A man tried to get at a locked box.",
       "exampleMeaning": "In this sentence, get at means: to reach something, often with difficulty."
     }

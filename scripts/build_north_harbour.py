@@ -8,6 +8,8 @@ import json
 import re
 from pathlib import Path
 
+from north_harbour_details import DETAILS
+
 ROOT = Path(__file__).resolve().parents[1]
 THEME = ROOT / "words-by-theme.txt"
 STORY = ROOT / "stories/north-harbour-year/01-the-road-back-to-north-harbour.md"
@@ -275,6 +277,9 @@ def build_words() -> list[dict]:
     for source in sources:
         _, word, pos, definition, example, _icons = by_source[source]
         existing = published.get(source)
+        extra = DETAILS.get(source)
+        if not extra:
+            raise SystemExit(f"missing detail for {source}")
         words.append(
             {
                 "id": existing["id"] if existing else slug(word),
@@ -283,6 +288,9 @@ def build_words() -> list[dict]:
                 "level": "B2",
                 "partOfSpeech": pos,
                 "definition": definition,
+                "definitionDetail": extra["definitionDetail"],
+                "synonyms": extra["synonyms"],
+                "antonyms": extra["antonyms"],
                 "example": example,
                 "exampleMeaning": f"In this sentence, {word} means: {definition}.",
             }
@@ -344,7 +352,7 @@ def update_pictograms() -> None:
 
 def main() -> None:
     words = build_words()
-    OUT_WORDS.write_text(json.dumps({"version": "2026-12-31.1", "words": words}, indent=2) + "\n", encoding="utf-8")
+    OUT_WORDS.write_text(json.dumps({"version": "2026-12-31.2", "words": words}, indent=2) + "\n", encoding="utf-8")
     OUT_HTML.write_text(story_html(), encoding="utf-8")
     update_pictograms()
     print(f"wrote {len(words)} words")

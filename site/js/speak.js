@@ -147,6 +147,22 @@ export function speakWordDetail(svg, definition, example) {
   `;
 }
 
+export function readerWordDetail(svg, definitionDetail, synonyms, antonyms, example) {
+  const picture = svg ? `<div class="word-pictogram-wrap">${svg}</div>` : "";
+  const synonymText = (synonyms || []).join(", ");
+  const antonymText = (antonyms || []).join(", ");
+  return `
+    <div class="speak-word-detail">
+      ${picture}
+      <p class="definition">${definitionDetail}</p>
+      <p class="word-relations"><span class="relation-label">Synonyms</span> ${synonymText}</p>
+      <p class="word-relations"><span class="relation-label">Antonyms</span> ${antonymText}</p>
+      <p class="speak-gap" aria-hidden="true"></p>
+      <p class="speak-example">${example}</p>
+    </div>
+  `;
+}
+
 export function buildFallbackPack(dateKey, words) {
   const items = (words || []).slice(0, 10);
   const sentences = items.slice(0, 5).map((item) => item.example || `Please use ${item.word} in a short sentence.`);

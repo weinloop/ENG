@@ -27,6 +27,7 @@ import {
   speakPassageHtml,
   speakPassageToolbarHtml,
   speakWordDetail,
+  readerWordDetail,
   speakingDates,
   toggleLearnedDate,
   wordBySource,
@@ -952,11 +953,21 @@ function speakWordDialogHtml(word) {
           <h2 id="speak-word-title">${escapeHtml(word.source || word.word)}</h2>
           <button type="button" class="icon-btn" data-action="play-word" data-id="${escapeHtml(word.id)}" aria-label="Play ${escapeHtml(word.word)}">${speakerIcon()}</button>
         </div>
-        ${speakWordDetail(
-          pictogramSvg(word.source || word.word),
-          escapeHtml(word.definition),
-          escapeHtml(word.example),
-        )}
+        ${
+          word.definitionDetail
+            ? readerWordDetail(
+                pictogramSvg(word.source || word.word),
+                escapeHtml(word.definitionDetail),
+                (word.synonyms || []).map((item) => escapeHtml(item)),
+                (word.antonyms || []).map((item) => escapeHtml(item)),
+                escapeHtml(word.example),
+              )
+            : speakWordDetail(
+                pictogramSvg(word.source || word.word),
+                escapeHtml(word.definition),
+                escapeHtml(word.example),
+              )
+        }
         <div class="actions dialog-actions">
           <button type="button" class="secondary" data-action="close-speak-word">Close</button>
         </div>
