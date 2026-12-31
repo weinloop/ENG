@@ -33,22 +33,50 @@ test("30 December plan follows the six review groups", () => {
   assert.equal(plan.reviewCount, 50);
 });
 
+test("31 December plan follows the six review groups", () => {
+  const plan = buildDailyPlan(schedule.groups, "2026-12-31");
+  assert.deepEqual(
+    plan.slots.map((slot) => [slot.id, slot.date, slot.words.length]),
+    [
+      ["new", "2026-12-31", 10],
+      ["yesterday", "2026-12-30", 10],
+      ["day3", "2026-12-28", 10],
+      ["day7", "2026-12-24", 10],
+      ["day14", "2026-12-17", 10],
+      ["older", "2026-12-14", 10],
+    ],
+  );
+  assert.deepEqual(plan.slots[0].words, [
+    "hitchhike",
+    "bewilder",
+    "pathetic",
+    "depress",
+    "inject",
+    "barren",
+    "modest",
+    "glide",
+    "miserable",
+    "malice",
+  ]);
+  assert.equal(plan.reviewCount, 50);
+});
+
 test("a newly added day becomes the next day's new words and yesterday review", () => {
   const groups = mergeSchedule(schedule.groups, [
     {
-      date: "2026-12-31",
+      date: "2027-01-01",
       words: ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet"],
     },
   ]);
-  const today = buildDailyPlan(groups, "2026-12-31");
-  const tomorrow = buildDailyPlan(groups, "2027-01-01");
-  assert.equal(today.slots[0].date, "2026-12-31");
+  const today = buildDailyPlan(groups, "2027-01-01");
+  const tomorrow = buildDailyPlan(groups, "2027-01-02");
+  assert.equal(today.slots[0].date, "2027-01-01");
   assert.deepEqual(today.slots[0].words.slice(0, 2), ["alpha", "bravo"]);
-  assert.equal(today.slots[1].date, "2026-12-30");
+  assert.equal(today.slots[1].date, "2026-12-31");
   assert.equal(tomorrow.slots[0].missing, true);
-  assert.equal(tomorrow.slots[1].date, "2026-12-31");
-  assert.equal(tomorrow.slots[2].date, "2026-12-29");
-  assert.equal(tomorrow.slots[5].date, "2026-12-13");
+  assert.equal(tomorrow.slots[1].date, "2027-01-01");
+  assert.equal(tomorrow.slots[2].date, "2026-12-30");
+  assert.equal(tomorrow.slots[5].date, "2026-12-12");
 });
 
 test("older groups rotate forward by one group each day", () => {

@@ -1,7 +1,107 @@
 {
-  "version": "2026-12-30.1",
+  "version": "2026-12-31.1",
   "topicId": "b2-vocabulary",
   "words": [
+    {
+      "id": "hitchhike",
+      "word": "hitchhike",
+      "source": "hitchhike",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to travel by getting free rides from passing drivers",
+      "example": "After the train stopped, they had to hitchhike to the next town.",
+      "exampleMeaning": "In this sentence, hitchhike means: to travel by getting free rides from passing drivers."
+    },
+    {
+      "id": "bewilder",
+      "word": "bewilder",
+      "source": "bewilder",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to confuse someone so much that they do not know what to do",
+      "example": "The sudden change of plan will bewilder the new staff.",
+      "exampleMeaning": "In this sentence, bewilder means: to confuse someone so much that they do not know what to do."
+    },
+    {
+      "id": "pathetic",
+      "word": "pathetic",
+      "source": "pathetic",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "causing pity, or so weak that it deserves no respect",
+      "example": "His pathetic excuse did not explain the missing files.",
+      "exampleMeaning": "In this sentence, pathetic means: causing pity, or so weak that it deserves no respect."
+    },
+    {
+      "id": "depress",
+      "word": "depress",
+      "source": "depress",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to make someone feel very sad, or to press something down",
+      "example": "Bad sales figures can depress the whole team.",
+      "exampleMeaning": "In this sentence, depress means: to make someone feel very sad, or to press something down."
+    },
+    {
+      "id": "inject",
+      "word": "inject",
+      "source": "inject",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to put a liquid into the body with a needle, or to add something new",
+      "example": "The nurse will inject the medicine before the scan.",
+      "exampleMeaning": "In this sentence, inject means: to put a liquid into the body with a needle, or to add something new."
+    },
+    {
+      "id": "barren",
+      "word": "barren",
+      "source": "barren",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "unable to grow plants, or empty and without interest",
+      "example": "Nothing useful grew on that barren hill.",
+      "exampleMeaning": "In this sentence, barren means: unable to grow plants, or empty and without interest."
+    },
+    {
+      "id": "modest",
+      "word": "modest",
+      "source": "modest",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "not large, expensive, or proud",
+      "example": "They rented a modest office near the station.",
+      "exampleMeaning": "In this sentence, modest means: not large, expensive, or proud."
+    },
+    {
+      "id": "glide",
+      "word": "glide",
+      "source": "glide",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to move smoothly and quietly",
+      "example": "The boat began to glide across the still lake.",
+      "exampleMeaning": "In this sentence, glide means: to move smoothly and quietly."
+    },
+    {
+      "id": "miserable",
+      "word": "miserable",
+      "source": "miserable",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "very unhappy, or very unpleasant",
+      "example": "The long delay left every passenger miserable.",
+      "exampleMeaning": "In this sentence, miserable means: very unhappy, or very unpleasant."
+    },
+    {
+      "id": "malice",
+      "word": "malice",
+      "source": "malice",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "the wish to harm or upset someone",
+      "example": "The report found no malice in the late reply.",
+      "exampleMeaning": "In this sentence, malice means: the wish to harm or upset someone."
+    },
     {
       "id": "ransom",
       "word": "ransom",

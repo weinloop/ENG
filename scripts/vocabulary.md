@@ -1,3 +1,13 @@
+- hitchhike
+- bewilder
+- pathetic
+- depress
+- inject
+- barren
+- modest
+- glide
+- miserable
+- malice
 - ransom
 - monetary
 - audit

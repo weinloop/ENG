@@ -1,6 +1,30 @@
 {
-  "version": "2026-12-30.2",
+  "version": "2026-12-31.1",
   "packs": [
+    {
+      "date": "2026-12-31",
+      "words": [
+        "hitchhike",
+        "bewilder",
+        "pathetic",
+        "depress",
+        "inject",
+        "barren",
+        "modest",
+        "glide",
+        "miserable",
+        "malice"
+      ],
+      "sentences": [
+        "They had to hitchhike after the last bus left.",
+        "The coded warning did not bewilder the night guard.",
+        "Do not offer a pathetic excuse for the delay.",
+        "Please inject the sample only when the nurse is ready.",
+        "Malice can depress a team faster than a modest mistake."
+      ],
+      "passage": "Two students had to hitchhike into town after the last bus left. The dark road did not bewilder them. A pathetic delay made the driver depress the horn. A nurse had to inject the sample. The barren yard looked modest. A bird began to glide over the gate. The wait felt miserable, yet no one acted with malice.",
+      "passageWords": 58
+    },
     {
       "date": "2026-12-30",
       "words": [

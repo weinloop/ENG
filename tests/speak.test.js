@@ -45,11 +45,11 @@ test("a newly added day can fall back to that day's example sentences", () => {
 
 test("speaking dates include every authored day and any later local group", () => {
   const dates = speakingDates(speaking.packs, [
-    { date: "2026-12-31", words: ["alpha"] },
-    { date: "2026-12-30", words: ["ransom"] },
+    { date: "2027-01-01", words: ["alpha"] },
+    { date: "2026-12-31", words: ["hitchhike"] },
   ]);
-  assert.equal(dates[0], "2026-12-31");
-  assert.equal(dates[1], "2026-12-30");
+  assert.equal(dates[0], "2027-01-01");
+  assert.equal(dates[1], "2026-12-31");
   assert.equal(dates.at(-1), "2026-10-29");
   assert.equal(dates.length, speaking.packs.length + 1);
 });
@@ -73,9 +73,9 @@ test("a speaking word list item can open that word's English meaning and example
 });
 
 test("today's speaking pack uses the day's new words", () => {
-  const pack = speaking.packs.find((item) => item.date === "2026-12-30");
+  const pack = speaking.packs.find((item) => item.date === "2026-12-31");
   const text = `${pack.passage} ${pack.sentences.join(" ")}`.toLowerCase();
-  for (const word of ["ransom", "monetary", "audit", "elevate", "wrap", "liable", "in time", "chaos", "set out", "authority"]) {
+  for (const word of ["hitchhike", "bewilder", "pathetic", "depress", "inject", "barren", "modest", "glide", "miserable", "malice"]) {
     assert.equal(text.includes(word), true, word);
   }
 });
@@ -96,7 +96,8 @@ test("the speak calendar lays out December 2026 from Sunday and keeps every day"
 test("a calendar day without a speaking pack is not selectable", () => {
   const dates = speakingDates(speaking.packs, []);
   assert.equal(isSpeakDateAvailable("2026-12-30", dates), true);
-  assert.equal(isSpeakDateAvailable("2026-12-31", dates), false);
+  assert.equal(isSpeakDateAvailable("2026-12-31", dates), true);
+  assert.equal(isSpeakDateAvailable("2027-01-01", dates), false);
   assert.equal(isSpeakDateAvailable("2026-10-28", dates), false);
 });
 
