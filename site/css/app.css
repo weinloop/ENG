@@ -854,14 +854,25 @@ textarea {
 
 .speak-word-detail {
   display: flex;
-  gap: 14px;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   margin-top: 8px;
+}
+
+.speak-word-detail .word-pictogram-wrap {
+  margin: 4px 0 12px;
 }
 
 .speak-word-detail .definition,
 .speak-word-detail .speak-example {
-  margin-top: 0;
+  margin: 0;
+  max-width: 36ch;
+}
+
+.speak-gap {
+  height: 1.5em;
+  margin: 0;
 }
 
 .speak-calendar-bar {

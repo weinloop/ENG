@@ -10,6 +10,7 @@ import {
   packForDate,
   resolveSpeakDate,
   shiftMonth,
+  speakWordDetail,
   speakingDates,
   toggleLearnedDate,
   wordBySource,
@@ -60,6 +61,20 @@ test("the speak page opens the requested date, then today, then the newest date"
   assert.equal(resolveSpeakDate("", dates, "2026-12-30"), "2026-12-30");
   assert.equal(resolveSpeakDate("2026-01-01", dates, "2026-12-30"), "2026-12-30");
   assert.equal(resolveSpeakDate("", dates, "2027-01-01"), "2026-12-31");
+});
+
+test("a Speak word popup stacks the pictogram, meaning, a blank line, and the example", () => {
+  const html = speakWordDetail(
+    '<svg class="word-pictogram" viewBox="0 0 96 96" aria-hidden="true"></svg>',
+    "to travel by getting free rides from passing drivers",
+    "After the train stopped, they had to hitchhike to the next town.",
+  );
+  const pic = html.indexOf("word-pictogram");
+  const meaning = html.indexOf("to travel by getting free rides");
+  const gap = html.indexOf("speak-gap");
+  const example = html.indexOf("After the train stopped");
+  assert.ok(pic >= 0 && meaning > pic && gap > meaning && example > gap);
+  assert.match(html, /class="speak-word-detail"/);
 });
 
 test("a speaking word list item can open that word's English meaning and example", () => {

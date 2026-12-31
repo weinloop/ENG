@@ -24,6 +24,7 @@ import {
   packForDate,
   resolveSpeakDate,
   shiftMonth,
+  speakWordDetail,
   speakingDates,
   toggleLearnedDate,
   wordBySource,
@@ -917,13 +918,11 @@ function renderSpeakWordDialog() {
         <div class="toolbar">
           <h2 id="speak-word-title">${escapeHtml(word.source || word.word)}</h2>
         </div>
-        <div class="speak-word-detail">
-          ${renderWordPictogram(word.source || word.word)}
-          <div>
-            <p class="definition">${escapeHtml(word.definition)}</p>
-            <p class="speak-example">${escapeHtml(word.example)}</p>
-          </div>
-        </div>
+        ${speakWordDetail(
+          pictogramSvg(word.source || word.word),
+          escapeHtml(word.definition),
+          escapeHtml(word.example),
+        )}
         <div class="actions dialog-actions">
           <button type="button" class="secondary" data-action="close-speak-word">Close</button>
         </div>
