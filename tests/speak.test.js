@@ -11,6 +11,7 @@ import {
   packForDate,
   resolveSpeakDate,
   shiftMonth,
+  speakPassageHtml,
   speakWordDetail,
   speakingDates,
   toggleLearnedDate,
@@ -22,13 +23,12 @@ const schedule = JSON.parse(readFileSync(new URL("../site/content/schedule.json"
 const speaking = JSON.parse(readFileSync(new URL("../site/content/speaking.json", import.meta.url)));
 const words = JSON.parse(readFileSync(new URL("../site/content/words.json", import.meta.url))).words;
 
-test("every dated word group has five spoken sentences and a 50 to 60 word passage", () => {
+test("every dated word group has a 50 to 60 word passage", () => {
   assert.equal(speaking.packs.length, schedule.groups.length);
   for (const group of schedule.groups) {
     const pack = speaking.packs.find((item) => item.date === group.date);
     assert.ok(pack, group.date);
     assert.deepEqual(pack.words, group.words);
-    assert.equal(pack.sentences.length, 5);
     const count = wordCount(pack.passage);
     assert.ok(count >= 50 && count <= 60, `${group.date} has ${count} words`);
   }
@@ -51,7 +51,6 @@ test("a newly added day can fall back to that day's example sentences", () => {
     { word: "beta", source: "beta", example: "The beta note is ready." },
   ]);
   assert.equal(pack.fallback, true);
-  assert.equal(pack.sentences.length, 5);
   assert.equal(packForDate([pack], "2026-12-31").date, "2026-12-31");
   assert.ok(wordCount(pack.passage) > 0);
 });
@@ -101,10 +100,20 @@ test("a speaking word list item can open that word's English meaning and example
 
 test("today's speaking pack uses the day's new words", () => {
   const pack = speaking.packs.find((item) => item.date === "2026-12-31");
-  const text = `${pack.passage} ${pack.sentences.join(" ")}`.toLowerCase();
+  const text = pack.passage.toLowerCase();
   for (const word of ["hitchhike", "bewilder", "pathetic", "depress", "inject", "barren", "modest", "glide", "miserable", "malice"]) {
     assert.equal(text.includes(word), true, word);
   }
+});
+
+test("a Speak passage bolds that day's learning words", () => {
+  const pack = speaking.packs.find((item) => item.date === "2026-12-31");
+  const dayWords = pack.words.map((source) => wordBySource(words, source));
+  const html = speakPassageHtml(pack.passage, dayWords);
+  assert.match(html, /<strong>hitchhike<\/strong>/);
+  assert.match(html, /<strong>bewilder<\/strong>/);
+  assert.doesNotMatch(html, /<strong>After<\/strong>/);
+  assert.equal(html.includes("<script>"), false);
 });
 
 test("the speak calendar lays out December 2026 from Sunday and keeps every day", () => {

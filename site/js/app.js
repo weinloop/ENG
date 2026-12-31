@@ -24,6 +24,7 @@ import {
   packForDate,
   resolveSpeakDate,
   shiftMonth,
+  speakPassageHtml,
   speakWordDetail,
   speakingDates,
   toggleLearnedDate,
@@ -955,26 +956,14 @@ async function renderSpeak(requestedDate) {
     ${renderSpeakWordList(pack)}
     ${renderSpeakWordDialog()}
     <section class="card vocab-start">
-      <h2>Five spoken sentences</h2>
-      <ol class="speak-list">
-        ${pack.sentences
-          .map(
-            (sentence, index) => `
-              <li>
-                <p>${escapeHtml(sentence)}</p>
-                <button type="button" class="icon-btn" data-action="play-speak" data-kind="sentence" data-index="${index}" aria-label="Play sentence ${index + 1}">${speakerIcon()}</button>
-              </li>
-            `,
-          )
-          .join("")}
-      </ol>
-    </section>
-    <section class="card vocab-start">
       <div class="toolbar">
         <h2>Short passage</h2>
         <button type="button" class="icon-btn" data-action="play-speak" data-kind="passage" aria-label="Play passage">${speakerIcon()}</button>
       </div>
-      <p class="speak-passage">${escapeHtml(pack.passage)}</p>
+      <p class="speak-passage">${speakPassageHtml(
+        pack.passage,
+        pack.words.map((source) => wordBySource(state.words, source)).filter(Boolean),
+      )}</p>
       <p class="muted">${wordCount(pack.passage)} words. Listen once, then say it back.</p>
     </section>
     ${renderSpeakLearnedAction(dateKey)}
@@ -1590,9 +1579,9 @@ document.addEventListener("click", async (event) => {
   if (action === "play-speak") {
     const pack = speakingPackForDate(selectedSpeakDate(route()[1]));
     if (!pack) return;
-    const text = control.dataset.kind === "passage" ? pack.passage : pack.sentences[Number(control.dataset.index)];
+    const text = pack.passage;
     const voice = state.settings.voice === "emma" ? "emma" : "andrew";
-    const file = control.dataset.kind === "passage" ? `${pack.date}-passage` : `${pack.date}-s${Number(control.dataset.index) + 1}`;
+    const file = `${pack.date}-passage`;
     playClip(`./audio/${voice}/speaking/${file}.mp3`, text);
     return;
   }

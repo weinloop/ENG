@@ -1,5 +1,29 @@
+import { findStoryMatches } from "./marks.js";
+
 export function wordCount(text) {
   return (String(text || "").match(/[A-Za-z0-9']+/g) || []).length;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+export function speakPassageHtml(passage, words) {
+  const text = String(passage || "");
+  const matches = findStoryMatches(text, words);
+  let html = "";
+  let cursor = 0;
+  for (const match of matches) {
+    html += escapeHtml(text.slice(cursor, match.start));
+    html += `<strong>${escapeHtml(text.slice(match.start, match.end))}</strong>`;
+    cursor = match.end;
+  }
+  html += escapeHtml(text.slice(cursor));
+  return html;
 }
 
 export function packForDate(packs, dateKey) {

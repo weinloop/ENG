@@ -21,12 +21,9 @@ test("Andrew and Emma neural clips exist for every B2 word and example", () => {
   }
 });
 
-test("Andrew and Emma neural clips exist for every daily speaking sentence and passage", () => {
+test("Andrew and Emma neural clips exist for every daily speaking passage", () => {
   for (const voice of voices) {
     for (const pack of speaking) {
-      for (let index = 1; index <= 5; index += 1) {
-        assertClip(new URL(`../site/audio/${voice}/speaking/${pack.date}-s${index}.mp3`, import.meta.url));
-      }
       assertClip(new URL(`../site/audio/${voice}/speaking/${pack.date}-passage.mp3`, import.meta.url));
     }
   }
