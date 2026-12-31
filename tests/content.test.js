@@ -56,6 +56,21 @@ test("eval set story page explains how an AI startup operates", () => {
   assert.doesNotMatch(story, /Hannah/);
 });
 
+test("every definition is a short unique explanation in plain English", () => {
+  const definitions = words.map((item) => item.definition);
+  assert.equal(new Set(definitions).size, definitions.length);
+  for (const word of words) {
+    const count = word.definition.trim().split(/\s+/).length;
+    assert.ok(count >= 2 && count <= 12, `${word.source}: ${word.definition}`);
+    assert.doesNotMatch(
+      word.definition,
+      /;|especially|relating to|related to|the act of|the state of|the quality of|official examination/i,
+      word.source,
+    );
+    assert.equal(word.exampleMeaning, `In this sentence, ${word.word} means: ${word.definition}.`);
+  }
+});
+
 test("vocabulary quiz has one B2 question per word and four options", () => {
   assert.equal(quiz.length, words.length);
   for (const question of quiz) {

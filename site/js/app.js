@@ -614,7 +614,7 @@ async function renderAddWords(message = "", draft = {}) {
         <input type="date" name="date" value="${escapeHtml(dateKey)}" required />
       </label>
       <label>Ten words
-        <textarea name="words" rows="12" placeholder="ransom | money paid to free someone or something that is being held | The company refused to pay the ransom." required>${escapeHtml(draft.words || "")}</textarea>
+        <textarea name="words" rows="12" placeholder="ransom | money paid to free someone who is being held | The company refused to pay the ransom." required>${escapeHtml(draft.words || "")}</textarea>
       </label>
       ${message ? `<p class="notice">${escapeHtml(message)}</p>` : ""}
       <div class="actions">

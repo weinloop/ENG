@@ -1,236 +1,1640 @@
 [
-  ["culminate", "culminate", "verb", "to reach the highest or final point", "Months of practice culminate in the final concert."],
-  ["blast", "blast", "noun", "a sudden strong rush of air, or an explosion", "A blast of cold air entered when the door opened."],
-  ["betray", "betray", "verb", "to be disloyal to someone, or to reveal a secret", "He refused to betray the friend who had helped him."],
-  ["sociology", "sociology", "noun", "the study of society and social relationships", "She studied sociology because she wanted to understand city life."],
-  ["to one's face", "to one's face", "phrase", "directly to someone, rather than behind their back", "If you disagree with a colleague, say it to one's face rather than in a private message."],
-  ["prospectus", "prospectus", "noun", "a printed document that describes a school, business, or plan", "The college prospectus lists every course and its fees."],
-  ["protein", "protein", "noun", "a substance in food that the body needs to grow and repair itself", "Beans are a useful source of protein."],
-  ["annuity", "annuity", "noun", "a fixed sum of money paid to someone each year", "The annuity helped cover her living costs after retirement."],
-  ["stand by sth.", "stand by something", "verb", "to continue to support a decision, promise, or statement", "The committee will stand by something it has already approved."],
-  ["evoke", "evoke", "verb", "to bring a memory, feeling, or image to mind", "The old song can evoke memories of summer by the sea."],
-  ["temptation", "temptation", "noun", "a desire to do something that may be wrong or unwise", "There is a temptation to skip the final check."],
-  ["petty", "petty", "adjective", "small and unimportant, or unkind about small matters", "Do not start a petty quarrel over a missing pen."],
-  ["convict", "convict", "verb", "to prove in court that someone is guilty", "The jury did not convict the driver because the evidence was weak."],
-  ["gross", "gross", "adjective", "total before deductions, or extremely unpleasant", "The gross weight includes the box and the goods."],
-  ["title", "title", "noun", "the name of a book, film, or piece of work, or a word showing rank", "Write the title of the essay at the top of the page."],
-  ["arise", "arise", "verb", "to begin to exist or happen", "Problems arise when the instructions are unclear."],
-  ["harmony", "harmony", "noun", "a state of agreement, or a pleasing combination of musical notes", "The two choirs sang in harmony."],
-  ["ferry", "ferry", "noun", "a boat that carries people or vehicles across water", "The ferry leaves the harbour every hour."],
-  ["upbringing", "upbringing", "noun", "the way a child is cared for and taught", "Her upbringing taught her to share and to listen."],
-  ["hand sth. down to sb.", "hand something down", "verb", "to give something to a younger person, or to announce a formal decision", "Parents often hand something down to a younger child."],
-  ["cunning", "cunning", "adjective", "clever at deceiving people", "The cunning thief hid the key inside a loaf of bread."],
-  ["check in", "check in", "verb", "to report your arrival at a hotel, airport, or event", "Passengers must check in two hours before the flight."],
-  ["dramatic", "dramatic", "adjective", "sudden and striking, or relating to drama", "There was a dramatic fall in temperature after sunset."],
-  ["triumph", "triumph", "noun", "a great success or victory", "The rescue was a triumph for the small mountain team."],
-  ["mitigate", "mitigate", "verb", "to make something less harmful or severe", "Trees can mitigate the heat in a city street."],
-  ["reign", "reign", "noun", "the period during which a king, queen, or ruler is in power", "The museum covers the reign of the last queen."],
-  ["flake", "flake", "noun", "a small thin piece of something", "A flake of paint fell from the ceiling."],
-  ["Fahrenheit", "Fahrenheit", "noun", "a scale for measuring temperature", "The recipe says to heat the oven to 350 degrees Fahrenheit."],
-  ["painstaking", "painstaking", "adjective", "done with great care and effort", "The repair required painstaking work on each small part."],
-  ["on time", "on time", "phrase", "at the planned time, not late", "The train arrived on time despite the rain."],
-  ["disrupt", "disrupt", "verb", "to interrupt something and stop it continuing normally", "A power cut can disrupt the whole factory."],
-  ["bacterium", "bacterium", "noun", "a very small living thing, some of which cause disease", "This bacterium can grow quickly in warm food."],
-  ["shrink", "shrink", "verb", "to become smaller", "Wool clothes shrink if you wash them in hot water."],
-  ["lens", "lens", "noun", "a curved piece of glass that focuses light", "He cleaned the lens of the camera before the ceremony."],
-  ["strait", "strait", "noun", "a narrow passage of water between two areas of land", "Ships must slow down in the narrow strait."],
-  ["spokesman", "spokesman", "noun", "a person who speaks officially for a group", "The spokesman confirmed that the talks would continue."],
-  ["stoop", "stoop", "verb", "to bend the body forward and down", "You have to stoop to enter the low doorway."],
-  ["platform", "platform", "noun", "a raised flat surface, or the area beside a railway track", "The train to the coast leaves from platform four."],
-  ["addict", "addict", "noun", "a person who cannot stop taking a drug or doing an activity", "The clinic helps each addict find medical support."],
-  ["mall", "mall", "noun", "a large building or area with many shops", "They met at the mall to buy school supplies."],
-  ["bind", "bind", "verb", "to tie or fasten, or to hold people together", "Use string to bind the papers into one bundle."],
-  ["pigment", "pigment", "noun", "a substance that gives colour to paint, skin, or plants", "The artist mixed a blue pigment with oil."],
-  ["prevalent", "prevalent", "adjective", "common in a particular place or time", "Colds are prevalent in the first weeks of school."],
-  ["flask", "flask", "noun", "a bottle with a narrow neck, used in a laboratory or for carrying a drink", "The scientist poured the liquid into a glass flask."],
-  ["predecessor", "predecessor", "noun", "the person who had a job or position before someone else", "The new director thanked her predecessor for the clear records."],
-  ["suppress", "suppress", "verb", "to stop something from being seen, felt, or known", "He tried to suppress a smile during the serious speech."],
-  ["focus", "focus", "verb", "to give full attention to one thing, or to adjust a lens", "Please focus on the main question first."],
-  ["pour", "pour", "verb", "to make a liquid flow from a container", "Pour the soup into the bowls while it is hot."],
-  ["come over sb.", "come over someone", "verb", "to suddenly affect someone's feelings or behaviour", "A sudden fear can come over someone in a dark tunnel."],
-  ["dispose", "dispose", "verb", "to get rid of something, usually with of", "Please dispose of the batteries at the recycling point."],
-  ["launch", "launch", "verb", "to start something new, or to send a boat or rocket into motion", "The company will launch the new service in April."],
-  ["single out", "single out", "verb", "to choose one person or thing from a group for special attention", "Do not single out one student for blame when the whole group was late."],
-  ["story", "story", "noun", "a description of events, real or invented, or a floor of a building", "The children asked for a story before bed."],
-  ["likelihood", "likelihood", "noun", "the chance that something will happen", "There is little likelihood of snow this week."],
-  ["itinerary", "itinerary", "noun", "a plan of a journey, including places and times", "The itinerary includes two nights in the mountain town."],
-  ["calendar", "calendar", "noun", "a chart or system that shows days, weeks, and months", "Mark the appointment on the calendar."],
-  ["come up", "come up", "verb", "to happen or be mentioned, or to move toward someone", "A new problem can come up during the inspection."],
-  ["exceed", "exceed", "verb", "to be greater than a number, amount, or limit", "Do not exceed the speed limit on this road."],
-  ["substantiate", "substantiate", "verb", "to provide evidence that something is true", "The lawyer asked for documents to substantiate the claim."],
-  ["sensitive", "sensitive", "adjective", "easily affected, or able to notice small changes", "This film is sensitive to light."],
-  ["goad", "goad", "verb", "to urge or provoke someone to do something", "Do not goad a tired animal, or it may kick."],
-  ["hold on", "hold on", "verb", "to wait, or to keep gripping something", "Please hold on while I find the address."],
-  ["look one's best", "look one's best", "phrase", "to appear as attractive or well dressed as possible", "The note asks every guest to look one's best for the evening ceremony."],
-  ["vanish", "vanish", "verb", "to disappear suddenly", "The footprints vanish where the path meets the rocks."],
-  ["hygiene", "hygiene", "noun", "practices that keep people and places clean and healthy", "Kitchen hygiene includes washing hands before cooking."],
-  ["renowned", "renowned", "adjective", "famous and admired", "The town is renowned for its glass makers."],
-  ["bitumen", "bitumen", "noun", "a black sticky substance used in road surfaces", "Workers spread hot bitumen across the new road."],
-  ["get down to business", "get down to business", "phrase", "to start dealing with the important work", "After the introductions, the committee began to get down to business."],
-  ["preach", "preach", "verb", "to give a religious speech, or to advise people in a moralizing way", "The priest will preach at the morning service."],
-  ["convention", "convention", "noun", "a large formal meeting, or a usual way of doing something", "The medical convention will meet in the city hall."],
-  ["go round", "go round", "verb", "to be enough for everyone, or to visit or move in a circle", "There may not be enough chairs to go round."],
-  ["timely", "timely", "adjective", "happening at a suitable or useful time", "The timely warning allowed farmers to cover the crops."],
-  ["hang on", "hang on", "verb", "to wait, or to hold tightly", "Hang on to the rail while the boat turns."],
-  ["vulnerable", "vulnerable", "adjective", "easily hurt or attacked", "Young plants are vulnerable to frost."],
-  ["policy", "policy", "noun", "a plan or set of rules used by a government or organization", "The school policy requires visitors to sign in."],
-  ["translucent", "translucent", "adjective", "allowing some light through but not a clear view", "The translucent curtain softens the afternoon sun."],
-  ["roam", "roam", "verb", "to walk or travel without a fixed plan", "Sheep roam freely on the open hill."],
-  ["sack", "sack", "noun", "a large bag made of strong material", "He carried a sack of rice on his shoulder."],
-  ["confine", "confine", "verb", "to keep someone or something within limits", "Please confine the discussion to the main topic."],
-  ["circumstance", "circumstance", "noun", "a fact or condition that affects a situation", "Under this circumstance, the trip must be delayed."],
-  ["go on about sth.", "go on about something", "verb", "to talk about something for a long time in an annoying way", "He can go on about something unimportant for an hour."],
-  ["balcony", "balcony", "noun", "a platform on the outside of a building, with a rail", "They ate breakfast on the balcony above the street."],
-  ["keep away", "keep away", "verb", "to stay at a distance, or to prevent someone from coming near", "Keep away from the edge of the cliff."],
-  ["grease", "grease", "noun", "a thick oily substance used on machines or left after cooking", "Wipe the grease from the pan before you wash it."],
-  ["assert", "assert", "verb", "to state something firmly", "The witness continued to assert that the light was red."],
-  ["logic", "logic", "noun", "a clear and reasonable way of thinking", "There is no logic in closing the only bridge during the day."],
-  ["slap", "slap", "verb", "to hit someone with the flat part of the hand", "Do not slap a child as a form of punishment."],
-  ["lottery", "lottery", "noun", "a game of chance in which tickets are sold and prizes are given", "She bought a lottery ticket at the corner shop."],
-  ["ruffle", "ruffle", "verb", "to disturb a smooth surface, or to annoy someone", "The wind began to ruffle the pages of the notebook."],
-  ["embark", "embark", "verb", "to go on board a ship or plane, or to start a new project", "Passengers may embark when the gate opens."],
-  ["embassy", "embassy", "noun", "the official office of one country in another country", "You must apply for the visa at the embassy."],
-  ["accumulate", "accumulate", "verb", "to collect or increase gradually", "Dust can accumulate behind the books."],
-  ["carve", "carve", "verb", "to cut wood or stone into a shape, or to cut cooked meat", "The artist will carve a bird from the block of wood."],
-  ["constant", "constant", "adjective", "happening all the time, or not changing", "The constant noise made it hard to sleep."],
-  ["armour", "armour", "noun", "protective metal covering worn by soldiers or used on vehicles", "The museum displays a suit of armour from the castle."],
-  ["slice", "slice", "noun", "a thin flat piece cut from something", "She ate a slice of bread with cheese."],
-  ["initiate", "initiate", "verb", "to start something, or to admit someone into a group", "The council will initiate a review of the bus routes."],
-  ["soak", "soak", "verb", "to make something very wet, or to leave it in liquid", "Soak the beans overnight before cooking."],
-  ["proficiency", "proficiency", "noun", "a high degree of skill", "The job requires proficiency in two languages."],
-  ["spectator", "spectator", "noun", "a person who watches an event", "Every spectator stood when the race began."],
-  ["cork", "cork", "noun", "a light material used to close bottles, or the stopper itself", "He pulled the cork from the bottle."],
-  ["phobia", "phobia", "noun", "an extreme and unreasonable fear of something", "Her phobia of heights made the glass lift difficult."],
-  ["heave", "heave", "verb", "to lift or pull something heavy with effort", "They had to heave the boat onto the sand."],
-  ["sour", "sour", "adjective", "having a sharp taste like a lemon, or no longer fresh", "The milk has turned sour."],
-  ["nourishment", "nourishment", "noun", "food that is needed for growth and health", "The sick child needed light nourishment and rest."],
-  ["evaporate", "evaporate", "verb", "to change from liquid into gas", "Water will evaporate faster in hot dry air."],
-  ["dynamic", "dynamic", "adjective", "full of energy and new ideas, or always changing", "The city has a dynamic market near the river."],
-  ["incipient", "incipient", "adjective", "just beginning to develop", "The doctor treated an incipient infection before it spread."],
-  ["pants", "pants", "noun", "trousers, or underwear in some varieties of English", "He packed a pair of warm pants for the trip."],
-  ["redeem", "redeem", "verb", "to exchange a coupon for goods, or to make up for a fault", "You can redeem the coupon at any branch."],
-  ["lay bare", "lay bare", "verb", "to reveal something that was hidden", "The report will lay bare the causes of the accident."],
-  ["cast sb. aside", "cast someone aside", "verb", "to reject or abandon someone", "A fair employer does not cast someone aside after one mistake."],
-  ["default", "default", "noun", "a failure to do something that is required, such as paying a debt", "The bank sent a letter after the default on the loan."],
-  ["stretch", "stretch", "verb", "to make something longer or wider by pulling, or to extend", "Stretch the rope between the two posts."],
-  ["monarchy", "monarchy", "noun", "a system of government with a king or queen", "The country changed from a monarchy to a republic."],
-  ["hound", "hound", "noun", "a dog used for hunting, or to chase or bother someone persistently", "The hunter followed the hound across the field."],
-  ["sow", "sow", "verb", "to plant seeds in the ground", "Farmers sow wheat in the autumn."],
-  ["classify", "classify", "verb", "to arrange things into groups by type or quality", "The librarian will classify the new books by subject."],
-  ["board", "board", "noun", "a flat piece of wood, or a group that manages an organization", "Write the notice on the board by the door."],
-  ["coordinate", "coordinate", "verb", "to organize people or activities so that they work well together", "She will coordinate the volunteers on the day of the fair."],
-  ["unconscious", "unconscious", "adjective", "not awake and not aware of what is happening", "The injured man was unconscious when the ambulance arrived."],
-  ["bookcase", "bookcase", "noun", "a piece of furniture with shelves for books", "The heavy bookcase stands against the wall."],
-  ["do away with", "do away with", "verb", "to get rid of something", "The school plans to do away with paper forms next year."],
-  ["devote", "devote", "verb", "to give time, energy, or attention to something", "She will devote the weekend to preparing the exhibition."],
-  ["benefit", "benefit", "noun", "an advantage or helpful effect", "One benefit of the new bus is a shorter journey."],
-  ["stereotype", "stereotype", "noun", "a fixed and oversimple idea about a type of person or thing", "The film avoids the stereotype of the silent hero."],
-  ["plateau", "plateau", "noun", "a large area of high flat land, or a period when something stops changing", "The path climbs to a plateau above the forest."],
-  ["contemplate", "contemplate", "verb", "to think about something carefully for a long time", "He sat by the window to contemplate the offer."],
-  ["crevice", "crevice", "noun", "a narrow crack in rock or a wall", "A small plant grew in a crevice of the cliff."],
-  ["pathos", "pathos", "noun", "a quality that makes people feel pity or sadness", "The final scene has a quiet pathos that stayed with the audience."],
-  ["cosmopolitan", "cosmopolitan", "adjective", "containing people and influences from many countries", "The port is a cosmopolitan city with many languages."],
-  ["antecedent", "antecedent", "noun", "something that happened or existed before, or a word that a pronoun refers to", "The historian searched for the antecedent of the custom."],
-  ["throng", "throng", "noun", "a large crowd of people", "A throng gathered outside the theatre before the doors opened."],
-  ["frugal", "frugal", "adjective", "careful not to spend much money or use much of something", "A frugal meal of rice and vegetables was enough for the journey."],
-  ["specimen", "specimen", "noun", "an example of something used for study or testing", "The doctor took a blood specimen for the test."],
-  ["isle", "isle", "noun", "an island, used especially in names or literature", "A small isle lies just beyond the harbour."],
-  ["prescribe", "prescribe", "verb", "to officially tell someone to take a medicine or follow a rule", "Only a doctor can prescribe this medicine."],
-  ["cannon", "cannon", "noun", "a large heavy gun, often on wheels", "The old cannon stands in the castle yard."],
-  ["recipient", "recipient", "noun", "a person who receives something", "The recipient must sign for the parcel."],
-  ["mansion", "mansion", "noun", "a large impressive house", "The empty mansion stood behind high iron gates."],
-  ["cement", "cement", "noun", "a grey powder that becomes hard when mixed with water, used in building", "The workers mixed cement for the new steps."],
-  ["frantic", "frantic", "adjective", "very worried, hurried, or excited", "She made a frantic search for the missing passport."],
-  ["civic", "civic", "adjective", "relating to a city or to the duties of citizens", "Voting is a civic duty."],
-  ["lucid", "lucid", "adjective", "clear and easy to understand", "The guide gave a lucid explanation of the route."],
-  ["maltreat", "maltreat", "verb", "to treat a person or animal cruelly", "The law punishes anyone who would maltreat an animal."],
-  ["fade", "fade", "verb", "to lose colour, strength, or clarity gradually", "The curtains fade if they stay in strong sunlight."],
-  ["scrutiny", "scrutiny", "noun", "careful and detailed examination", "The accounts came under close scrutiny after the complaint."],
-  ["stubborn", "stubborn", "adjective", "determined not to change one's mind", "The stubborn lock would not open with the old key."],
-  ["revelation", "revelation", "noun", "a surprising fact that is made known", "The letter was a revelation to the rest of the family."],
-  ["erect", "erect", "verb", "to build or put up a structure", "They will erect a tent beside the river."],
-  ["mission", "mission", "noun", "an important task that someone is sent to do", "The medical mission arrived with supplies after the flood."],
-  ["column", "column", "noun", "a tall vertical post, or a vertical section of print", "A stone column supports the roof of the hall."],
-  ["structural", "structural", "adjective", "relating to the way something is built or organized", "The engineer checked the building for structural damage."],
-  ["tide", "tide", "noun", "the regular rise and fall of the sea", "The tide covers these rocks in the afternoon."],
-  ["loyal", "loyal", "adjective", "faithful to a person, group, or belief", "The loyal staff stayed with the shop during the difficult year."],
-  ["persevere", "persevere", "verb", "to continue despite difficulty", "If you persevere, the new skill will become easier."],
-  ["bound", "bound", "adjective", "certain to do something, or going toward a place", "The late train is bound to cause delays at the next station."],
-  ["inspire", "inspire", "verb", "to fill someone with the desire or ability to do something", "A good teacher can inspire students to read more."],
-  ["committee", "committee", "noun", "a group of people chosen to do a particular job", "The committee will meet on Thursday to choose a design."],
-  ["factor", "factor", "noun", "one of the things that causes or influences a result", "Cost is an important factor in the final decision."],
-  ["making", "making", "noun", "the process of producing something, or the qualities needed for a role", "The film shows the making of a wooden boat."],
-  ["dome", "dome", "noun", "a rounded roof", "The golden dome can be seen from across the river."],
-  ["critical", "critical", "adjective", "very important, or expressing disapproval", "Clean water is critical for the temporary camp."],
-  ["throat", "throat", "noun", "the front of the neck, or the passage from the mouth to the stomach", "She had a sore throat and could not sing."],
-  ["pin", "pin", "noun", "a thin pointed piece of metal used to fasten things", "Use a pin to hold the notice on the board."],
-  ["psychiatry", "psychiatry", "noun", "the branch of medicine that treats mental illness", "He decided to study psychiatry after working in the hospital."],
-  ["inert", "inert", "adjective", "not moving, or not chemically active", "The inert gas does not react with the metal."],
-  ["sprawl", "sprawl", "verb", "to spread out in an untidy or irregular way", "New houses sprawl across the fields beyond the old town."],
-  ["lace", "lace", "noun", "delicate cloth with a pattern of holes, or a cord for fastening shoes", "The collar was trimmed with white lace."],
-  ["melancholy", "melancholy", "noun", "a deep and gentle sadness", "The empty house filled her with melancholy."],
-  ["ambition", "ambition", "noun", "a strong wish to achieve something", "Her ambition is to open a clinic in her hometown."],
-  ["navigable", "navigable", "adjective", "deep and wide enough for ships to travel on", "The river is navigable as far as the old mill."],
-  ["retail", "retail", "noun", "the sale of goods to the public in shops", "She works in retail and knows the busy season well."],
-  ["obstruct", "obstruct", "verb", "to block a path or make progress difficult", "Parked cars obstruct the entrance to the hospital."],
-  ["plot", "plot", "noun", "the story of a book or film, or a secret plan", "The plot of the novel is easy to follow."],
-  ["guideline", "guideline", "noun", "a rule or piece of advice about how to do something", "Follow the safety guideline before you start the machine."],
-  ["fist", "fist", "noun", "a hand with the fingers closed tightly", "He raised a fist to knock on the door."],
-  ["aviation", "aviation", "noun", "the activity of flying aircraft", "The museum has a section on the history of aviation."],
-  ["bounce", "bounce", "verb", "to hit a surface and move back again", "The ball will bounce higher on the hard floor."],
-  ["fascinate", "fascinate", "verb", "to attract and hold someone's interest strongly", "Old maps fascinate visitors to the archive."],
-  ["competition", "competition", "noun", "an event in which people try to win, or the activity of competing", "She entered a poetry competition at school."],
-  ["jumble", "jumble", "noun", "an untidy mixture of things", "The drawer was a jumble of keys, coins, and receipts."],
-  ["privilege", "privilege", "noun", "a special right or advantage", "Free entry is a privilege for members of the library."],
-  ["freak", "freak", "noun", "an unusual or unexpected event, person, or thing", "A freak storm damaged the tents overnight."],
-  ["ceremony", "ceremony", "noun", "a formal event with traditional actions", "The graduation ceremony will begin at ten."],
-  ["sovereign", "sovereign", "noun", "a king, queen, or other supreme ruler", "The sovereign opened the new parliament building."],
-  ["frustrate", "frustrate", "verb", "to make someone annoyed by preventing success", "Long delays frustrate passengers at the border."],
-  ["vacant", "vacant", "adjective", "empty, or not being used", "There is a vacant seat by the window."],
-  ["spur", "spur", "verb", "to encourage someone to do something", "The prize may spur more students to enter the contest."],
-  ["resort", "resort", "noun", "a place where people go for holidays, or something used when other methods fail", "The seaside resort is quiet in winter."],
-  ["pant", "pant", "verb", "to breathe quickly with short breaths", "The dog began to pant after running up the hill."],
-  ["dub", "dub", "verb", "to give someone or something a nickname, or to add a new soundtrack", "Reporters dub the old bridge the gateway to the north."],
-  ["shock", "shock", "noun", "a sudden upsetting surprise, or a dangerous flow of electricity", "The news of the closure came as a shock."],
-  ["summit", "summit", "noun", "the highest point of a mountain, or a meeting of leaders", "They reached the summit before the clouds closed in."],
-  ["inundate", "inundate", "verb", "to flood, or to give someone more things than they can deal with", "Heavy rain can inundate the low streets near the river."],
-  ["horrible", "horrible", "adjective", "very unpleasant or shocking", "There was a horrible smell from the blocked pipe."],
-  ["dissolve", "dissolve", "verb", "to mix a solid into a liquid until it disappears, or to end an organization", "Stir until the sugar begins to dissolve."],
-  ["ban", "ban", "verb", "to officially forbid something", "The town will ban cars from the old market street."],
-  ["challenge", "challenge", "noun", "something difficult that tests ability", "Learning the new system is a challenge for the staff."],
-  ["tilt", "tilt", "verb", "to move into a sloping position", "Tilt the bottle slowly so the liquid does not spill."],
-  ["eclipse", "eclipse", "noun", "an occasion when the moon blocks the sun, or the earth blocks the moon", "Crowds gathered on the hill to watch the eclipse."],
-  ["abuse", "abuse", "noun", "cruel or violent treatment, or the wrong use of something", "The charity works to prevent abuse of children."],
-  ["sufficient", "sufficient", "adjective", "enough for a particular purpose", "Make sure you have sufficient water for the hike."],
-  ["dip", "dip", "verb", "to put something into a liquid for a short time", "Dip the brush in clean water after each colour."],
-  ["float", "float", "verb", "to stay on the surface of a liquid", "Dry wood will float on the lake."],
-  ["absorb", "absorb", "verb", "to take in liquid, heat, or information", "A thick towel can absorb the spilled water."],
-  ["fragment", "fragment", "noun", "a small broken piece of something", "A fragment of glass lay beside the window."],
-  ["crawl", "crawl", "verb", "to move on hands and knees, or to move very slowly", "The baby began to crawl across the rug."],
-  ["layman", "layman", "noun", "a person who is not an expert in a subject", "The guide explained the machine in words a layman could follow."],
-  ["shrug", "shrug", "verb", "to raise the shoulders to show that you do not know or do not care", "He could only shrug when asked where the file had gone."],
-  ["offset", "offset", "verb", "to balance one thing against another so that the effect is reduced", "Lower heating costs offset the price of the new windows."],
-  ["reassure", "reassure", "verb", "to say or do something that stops someone from worrying", "The nurse tried to reassure the patient before the test."],
-  ["hedge", "hedge", "noun", "a row of bushes that forms a boundary", "A tall hedge hides the garden from the road."],
-  ["fetch", "fetch", "verb", "to go and bring something or someone back", "Please fetch a clean towel from the cupboard."],
-  ["quota", "quota", "noun", "a fixed share or amount that is allowed or required", "The factory has already reached its quota for the month."],
-  ["profile", "profile", "noun", "a short description of a person or thing, or a side view", "The magazine published a profile of the young scientist."],
-  ["dense", "dense", "adjective", "thick, crowded, or difficult to see through", "A dense fog covered the airport."],
-  ["album", "album", "noun", "a book for photographs or stamps, or a collection of songs", "She kept the tickets in a small album."],
-  ["original", "original", "adjective", "existing from the beginning, or new and not copied", "Please keep the original receipt."],
-  ["gush", "gush", "verb", "to flow out quickly and in large amounts", "Water began to gush from the broken pipe."],
-  ["obscure", "obscure", "adjective", "not well known, or difficult to see or understand", "The footnote refers to an obscure law from the last century."],
-  ["conceive", "conceive", "verb", "to form an idea, or to become pregnant", "It is hard to conceive a simpler solution."],
-  ["dimension", "dimension", "noun", "a measurement of length, width, or height, or an aspect of a situation", "Write each dimension of the box on the label."],
-  ["spiral", "spiral", "noun", "a curve that winds around a central point", "The staircase rises in a spiral to the tower."],
-  ["trait", "trait", "noun", "a particular quality in someone's character", "Patience is a useful trait in a teacher."],
-  ["procedure", "procedure", "noun", "an official or usual way of doing something", "Follow the procedure for reporting a lost card."],
-  ["impressive", "impressive", "adjective", "causing admiration because of size, quality, or skill", "The new library is an impressive building."],
-  ["block", "block", "verb", "to prevent movement or progress", "A fallen tree can block the only road to the village."],
-  ["penalty", "penalty", "noun", "a punishment for breaking a rule or law", "There is a penalty for returning the book late."],
-  ["represent", "represent", "verb", "to speak or act for someone, or to be a sign of something", "Two students will represent the school at the meeting."],
-  ["coupon", "coupon", "noun", "a ticket or form that gives a discount or can be exchanged", "Bring the coupon to receive the lower price."],
-  ["decent", "decent", "adjective", "acceptable, respectable, or kind", "Everyone deserves a decent place to live."],
-  ["offer", "offer", "verb", "to present something for someone to accept or refuse", "The shop will offer a discount to students."],
-  ["adequate", "adequate", "adjective", "enough or satisfactory for a purpose", "The room has adequate light for reading."]
+  [
+    "culminate",
+    "culminate",
+    "verb",
+    "to reach the highest or final point",
+    "Months of practice culminate in the final concert."
+  ],
+  [
+    "blast",
+    "blast",
+    "noun",
+    "a sudden strong rush of air, or an explosion",
+    "A blast of cold air entered when the door opened."
+  ],
+  [
+    "betray",
+    "betray",
+    "verb",
+    "to be disloyal, or to reveal a secret",
+    "He refused to betray the friend who had helped him."
+  ],
+  [
+    "sociology",
+    "sociology",
+    "noun",
+    "the study of society and how people live together",
+    "She studied sociology because she wanted to understand city life."
+  ],
+  [
+    "to one's face",
+    "to one's face",
+    "phrase",
+    "directly to someone, not behind their back",
+    "If you disagree with a colleague, say it to one's face rather than in a private message."
+  ],
+  [
+    "prospectus",
+    "prospectus",
+    "noun",
+    "a printed paper that describes a school or plan",
+    "The college prospectus lists every course and its fees."
+  ],
+  [
+    "protein",
+    "protein",
+    "noun",
+    "a substance in food that the body needs to grow",
+    "Beans are a useful source of protein."
+  ],
+  [
+    "annuity",
+    "annuity",
+    "noun",
+    "a fixed amount of money paid each year",
+    "The annuity helped cover her living costs after retirement."
+  ],
+  [
+    "stand by sth.",
+    "stand by something",
+    "verb",
+    "to continue to support a decision or promise",
+    "The committee will stand by something it has already approved."
+  ],
+  [
+    "evoke",
+    "evoke",
+    "verb",
+    "to bring a memory or feeling to mind",
+    "The old song can evoke memories of summer by the sea."
+  ],
+  [
+    "temptation",
+    "temptation",
+    "noun",
+    "a desire to do something that may be wrong",
+    "There is a temptation to skip the final check."
+  ],
+  [
+    "petty",
+    "petty",
+    "adjective",
+    "small and unimportant",
+    "Do not start a petty quarrel over a missing pen."
+  ],
+  [
+    "convict",
+    "convict",
+    "verb",
+    "to prove in court that someone is guilty",
+    "The jury did not convict the driver because the evidence was weak."
+  ],
+  [
+    "gross",
+    "gross",
+    "adjective",
+    "the total amount before anything is taken away",
+    "The gross weight includes the box and the goods."
+  ],
+  [
+    "title",
+    "title",
+    "noun",
+    "the name of a book, film, or piece of work",
+    "Write the title of the essay at the top of the page."
+  ],
+  [
+    "arise",
+    "arise",
+    "verb",
+    "to begin to exist or happen",
+    "Problems arise when the instructions are unclear."
+  ],
+  [
+    "harmony",
+    "harmony",
+    "noun",
+    "agreement, or music that sounds good together",
+    "The two choirs sang in harmony."
+  ],
+  [
+    "ferry",
+    "ferry",
+    "noun",
+    "a boat that carries people or cars across water",
+    "The ferry leaves the harbour every hour."
+  ],
+  [
+    "upbringing",
+    "upbringing",
+    "noun",
+    "the way a child is cared for and taught",
+    "Her upbringing taught her to share and to listen."
+  ],
+  [
+    "hand sth. down to sb.",
+    "hand something down",
+    "verb",
+    "to give something to a younger person",
+    "Parents often hand something down to a younger child."
+  ],
+  [
+    "cunning",
+    "cunning",
+    "adjective",
+    "clever at deceiving people",
+    "The cunning thief hid the key inside a loaf of bread."
+  ],
+  [
+    "check in",
+    "check in",
+    "verb",
+    "to report your arrival at a hotel or airport",
+    "Passengers must check in two hours before the flight."
+  ],
+  [
+    "dramatic",
+    "dramatic",
+    "adjective",
+    "sudden and striking",
+    "There was a dramatic fall in temperature after sunset."
+  ],
+  [
+    "triumph",
+    "triumph",
+    "noun",
+    "a great success or victory",
+    "The rescue was a triumph for the small mountain team."
+  ],
+  [
+    "mitigate",
+    "mitigate",
+    "verb",
+    "to make something less harmful",
+    "Trees can mitigate the heat in a city street."
+  ],
+  [
+    "reign",
+    "reign",
+    "noun",
+    "the time when a king or queen is in power",
+    "The museum covers the reign of the last queen."
+  ],
+  [
+    "flake",
+    "flake",
+    "noun",
+    "a small thin piece of something",
+    "A flake of paint fell from the ceiling."
+  ],
+  [
+    "Fahrenheit",
+    "Fahrenheit",
+    "noun",
+    "a scale for measuring temperature",
+    "The recipe says to heat the oven to 350 degrees Fahrenheit."
+  ],
+  [
+    "painstaking",
+    "painstaking",
+    "adjective",
+    "done with great care and effort",
+    "The repair required painstaking work on each small part."
+  ],
+  [
+    "on time",
+    "on time",
+    "phrase",
+    "at the planned time, not late",
+    "The train arrived on time despite the rain."
+  ],
+  [
+    "disrupt",
+    "disrupt",
+    "verb",
+    "to interrupt something and stop it continuing normally",
+    "A power cut can disrupt the whole factory."
+  ],
+  [
+    "bacterium",
+    "bacterium",
+    "noun",
+    "a very small living thing that can cause disease",
+    "This bacterium can grow quickly in warm food."
+  ],
+  [
+    "shrink",
+    "shrink",
+    "verb",
+    "to become smaller",
+    "Wool clothes shrink if you wash them in hot water."
+  ],
+  [
+    "lens",
+    "lens",
+    "noun",
+    "a curved piece of glass that focuses light",
+    "He cleaned the lens of the camera before the ceremony."
+  ],
+  [
+    "strait",
+    "strait",
+    "noun",
+    "a narrow passage of water between two areas of land",
+    "Ships must slow down in the narrow strait."
+  ],
+  [
+    "spokesman",
+    "spokesman",
+    "noun",
+    "a person who speaks for a group",
+    "The spokesman confirmed that the talks would continue."
+  ],
+  [
+    "stoop",
+    "stoop",
+    "verb",
+    "to bend the body forward and down",
+    "You have to stoop to enter the low doorway."
+  ],
+  [
+    "platform",
+    "platform",
+    "noun",
+    "a raised flat surface, or the area beside a train track",
+    "The train to the coast leaves from platform four."
+  ],
+  [
+    "addict",
+    "addict",
+    "noun",
+    "a person who cannot stop taking a drug",
+    "The clinic helps each addict find medical support."
+  ],
+  [
+    "mall",
+    "mall",
+    "noun",
+    "a large building with many shops",
+    "They met at the mall to buy school supplies."
+  ],
+  [
+    "bind",
+    "bind",
+    "verb",
+    "to tie or fasten things together",
+    "Use string to bind the papers into one bundle."
+  ],
+  [
+    "pigment",
+    "pigment",
+    "noun",
+    "a substance that gives colour",
+    "The artist mixed a blue pigment with oil."
+  ],
+  [
+    "prevalent",
+    "prevalent",
+    "adjective",
+    "common in a place or time",
+    "Colds are prevalent in the first weeks of school."
+  ],
+  [
+    "flask",
+    "flask",
+    "noun",
+    "a bottle with a narrow neck",
+    "The scientist poured the liquid into a glass flask."
+  ],
+  [
+    "predecessor",
+    "predecessor",
+    "noun",
+    "the person who had a job before someone else",
+    "The new director thanked her predecessor for the clear records."
+  ],
+  [
+    "suppress",
+    "suppress",
+    "verb",
+    "to stop something from being seen or felt",
+    "He tried to suppress a smile during the serious speech."
+  ],
+  [
+    "focus",
+    "focus",
+    "verb",
+    "to give full attention to one thing",
+    "Please focus on the main question first."
+  ],
+  [
+    "pour",
+    "pour",
+    "verb",
+    "to make a liquid flow from a container",
+    "Pour the soup into the bowls while it is hot."
+  ],
+  [
+    "come over sb.",
+    "come over someone",
+    "verb",
+    "to suddenly affect someone's feelings",
+    "A sudden fear can come over someone in a dark tunnel."
+  ],
+  [
+    "dispose",
+    "dispose",
+    "verb",
+    "to get rid of something",
+    "Please dispose of the batteries at the recycling point."
+  ],
+  [
+    "launch",
+    "launch",
+    "verb",
+    "to start something new",
+    "The company will launch the new service in April."
+  ],
+  [
+    "single out",
+    "single out",
+    "verb",
+    "to choose one person from a group for special attention",
+    "Do not single out one student for blame when the whole group was late."
+  ],
+  [
+    "story",
+    "story",
+    "noun",
+    "a description of events, real or invented",
+    "The children asked for a story before bed."
+  ],
+  [
+    "likelihood",
+    "likelihood",
+    "noun",
+    "how likely something is",
+    "There is little likelihood of snow this week."
+  ],
+  [
+    "itinerary",
+    "itinerary",
+    "noun",
+    "a plan of a journey",
+    "The itinerary includes two nights in the mountain town."
+  ],
+  [
+    "calendar",
+    "calendar",
+    "noun",
+    "a chart that shows days, weeks, and months",
+    "Mark the appointment on the calendar."
+  ],
+  [
+    "come up",
+    "come up",
+    "verb",
+    "to happen or be mentioned",
+    "A new problem can come up during the inspection."
+  ],
+  [
+    "exceed",
+    "exceed",
+    "verb",
+    "to be greater than a limit",
+    "Do not exceed the speed limit on this road."
+  ],
+  [
+    "substantiate",
+    "substantiate",
+    "verb",
+    "to give proof that something is true",
+    "The lawyer asked for documents to substantiate the claim."
+  ],
+  [
+    "sensitive",
+    "sensitive",
+    "adjective",
+    "easily affected, or able to notice small changes",
+    "This film is sensitive to light."
+  ],
+  [
+    "goad",
+    "goad",
+    "verb",
+    "to push or provoke someone to do something",
+    "Do not goad a tired animal, or it may kick."
+  ],
+  [
+    "hold on",
+    "hold on",
+    "verb",
+    "to wait, or to keep holding something",
+    "Please hold on while I find the address."
+  ],
+  [
+    "look one's best",
+    "look one's best",
+    "phrase",
+    "to look as attractive as possible",
+    "The note asks every guest to look one's best for the evening ceremony."
+  ],
+  [
+    "vanish",
+    "vanish",
+    "verb",
+    "to disappear suddenly",
+    "The footprints vanish where the path meets the rocks."
+  ],
+  [
+    "hygiene",
+    "hygiene",
+    "noun",
+    "habits that keep people and places clean",
+    "Kitchen hygiene includes washing hands before cooking."
+  ],
+  [
+    "renowned",
+    "renowned",
+    "adjective",
+    "famous and admired",
+    "The town is renowned for its glass makers."
+  ],
+  [
+    "bitumen",
+    "bitumen",
+    "noun",
+    "a black sticky substance used on roads",
+    "Workers spread hot bitumen across the new road."
+  ],
+  [
+    "get down to business",
+    "get down to business",
+    "phrase",
+    "to start the important work",
+    "After the introductions, the committee began to get down to business."
+  ],
+  [
+    "preach",
+    "preach",
+    "verb",
+    "to give a religious talk",
+    "The priest will preach at the morning service."
+  ],
+  [
+    "convention",
+    "convention",
+    "noun",
+    "a large formal meeting",
+    "The medical convention will meet in the city hall."
+  ],
+  [
+    "go round",
+    "go round",
+    "verb",
+    "to be enough for everyone",
+    "There may not be enough chairs to go round."
+  ],
+  [
+    "timely",
+    "timely",
+    "adjective",
+    "happening at a useful time",
+    "The timely warning allowed farmers to cover the crops."
+  ],
+  [
+    "hang on",
+    "hang on",
+    "verb",
+    "to wait, or to hold tightly",
+    "Hang on to the rail while the boat turns."
+  ],
+  [
+    "vulnerable",
+    "vulnerable",
+    "adjective",
+    "easily hurt or attacked",
+    "Young plants are vulnerable to frost."
+  ],
+  [
+    "policy",
+    "policy",
+    "noun",
+    "a plan or set of rules",
+    "The school policy requires visitors to sign in."
+  ],
+  [
+    "translucent",
+    "translucent",
+    "adjective",
+    "letting some light through, but not a clear view",
+    "The translucent curtain softens the afternoon sun."
+  ],
+  [
+    "roam",
+    "roam",
+    "verb",
+    "to walk or travel without a fixed plan",
+    "Sheep roam freely on the open hill."
+  ],
+  [
+    "sack",
+    "sack",
+    "noun",
+    "a large strong bag",
+    "He carried a sack of rice on his shoulder."
+  ],
+  [
+    "confine",
+    "confine",
+    "verb",
+    "to keep someone or something within limits",
+    "Please confine the discussion to the main topic."
+  ],
+  [
+    "circumstance",
+    "circumstance",
+    "noun",
+    "a fact or condition that affects a situation",
+    "Under this circumstance, the trip must be delayed."
+  ],
+  [
+    "go on about sth.",
+    "go on about something",
+    "verb",
+    "to talk about something for too long",
+    "He can go on about something unimportant for an hour."
+  ],
+  [
+    "balcony",
+    "balcony",
+    "noun",
+    "a platform on the outside of a building",
+    "They ate breakfast on the balcony above the street."
+  ],
+  [
+    "keep away",
+    "keep away",
+    "verb",
+    "to stay at a distance",
+    "Keep away from the edge of the cliff."
+  ],
+  [
+    "grease",
+    "grease",
+    "noun",
+    "a thick oily substance",
+    "Wipe the grease from the pan before you wash it."
+  ],
+  [
+    "assert",
+    "assert",
+    "verb",
+    "to say something firmly",
+    "The witness continued to assert that the light was red."
+  ],
+  [
+    "logic",
+    "logic",
+    "noun",
+    "clear and reasonable thinking",
+    "There is no logic in closing the only bridge during the day."
+  ],
+  [
+    "slap",
+    "slap",
+    "verb",
+    "to hit someone with the flat of the hand",
+    "Do not slap a child as a form of punishment."
+  ],
+  [
+    "lottery",
+    "lottery",
+    "noun",
+    "a game in which tickets are sold and prizes are given",
+    "She bought a lottery ticket at the corner shop."
+  ],
+  [
+    "ruffle",
+    "ruffle",
+    "verb",
+    "to disturb a smooth surface",
+    "The wind began to ruffle the pages of the notebook."
+  ],
+  [
+    "embark",
+    "embark",
+    "verb",
+    "to go onto a ship or plane",
+    "Passengers may embark when the gate opens."
+  ],
+  [
+    "embassy",
+    "embassy",
+    "noun",
+    "the office of one country in another country",
+    "You must apply for the visa at the embassy."
+  ],
+  [
+    "accumulate",
+    "accumulate",
+    "verb",
+    "to collect or grow gradually",
+    "Dust can accumulate behind the books."
+  ],
+  [
+    "carve",
+    "carve",
+    "verb",
+    "to cut wood or stone into a shape",
+    "The artist will carve a bird from the block of wood."
+  ],
+  [
+    "constant",
+    "constant",
+    "adjective",
+    "happening all the time, or not changing",
+    "The constant noise made it hard to sleep."
+  ],
+  [
+    "armour",
+    "armour",
+    "noun",
+    "metal covering that protects soldiers",
+    "The museum displays a suit of armour from the castle."
+  ],
+  [
+    "slice",
+    "slice",
+    "noun",
+    "a thin flat piece cut from something",
+    "She ate a slice of bread with cheese."
+  ],
+  [
+    "initiate",
+    "initiate",
+    "verb",
+    "to start something",
+    "The council will initiate a review of the bus routes."
+  ],
+  [
+    "soak",
+    "soak",
+    "verb",
+    "to make something very wet",
+    "Soak the beans overnight before cooking."
+  ],
+  [
+    "proficiency",
+    "proficiency",
+    "noun",
+    "a high level of skill",
+    "The job requires proficiency in two languages."
+  ],
+  [
+    "spectator",
+    "spectator",
+    "noun",
+    "a person who watches an event",
+    "Every spectator stood when the race began."
+  ],
+  [
+    "cork",
+    "cork",
+    "noun",
+    "a stopper used to close a bottle",
+    "He pulled the cork from the bottle."
+  ],
+  [
+    "phobia",
+    "phobia",
+    "noun",
+    "an extreme fear that is not reasonable",
+    "Her phobia of heights made the glass lift difficult."
+  ],
+  [
+    "heave",
+    "heave",
+    "verb",
+    "to lift or pull something heavy with effort",
+    "They had to heave the boat onto the sand."
+  ],
+  [
+    "sour",
+    "sour",
+    "adjective",
+    "having a sharp taste, like a lemon",
+    "The milk has turned sour."
+  ],
+  [
+    "nourishment",
+    "nourishment",
+    "noun",
+    "food needed for growth and health",
+    "The sick child needed light nourishment and rest."
+  ],
+  [
+    "evaporate",
+    "evaporate",
+    "verb",
+    "to change from liquid into gas",
+    "Water will evaporate faster in hot dry air."
+  ],
+  [
+    "dynamic",
+    "dynamic",
+    "adjective",
+    "full of energy and activity",
+    "The city has a dynamic market near the river."
+  ],
+  [
+    "incipient",
+    "incipient",
+    "adjective",
+    "just beginning to develop",
+    "The doctor treated an incipient infection before it spread."
+  ],
+  [
+    "pants",
+    "pants",
+    "noun",
+    "clothing worn on the legs",
+    "He packed a pair of warm pants for the trip."
+  ],
+  [
+    "redeem",
+    "redeem",
+    "verb",
+    "to exchange a coupon for goods",
+    "You can redeem the coupon at any branch."
+  ],
+  [
+    "lay bare",
+    "lay bare",
+    "verb",
+    "to show something that was hidden",
+    "The report will lay bare the causes of the accident."
+  ],
+  [
+    "cast sb. aside",
+    "cast someone aside",
+    "verb",
+    "to reject or abandon someone",
+    "A fair employer does not cast someone aside after one mistake."
+  ],
+  [
+    "default",
+    "default",
+    "noun",
+    "a failure to do what is required, such as paying a debt",
+    "The bank sent a letter after the default on the loan."
+  ],
+  [
+    "stretch",
+    "stretch",
+    "verb",
+    "to make something longer by pulling",
+    "Stretch the rope between the two posts."
+  ],
+  [
+    "monarchy",
+    "monarchy",
+    "noun",
+    "a system of government with a king or queen",
+    "The country changed from a monarchy to a republic."
+  ],
+  [
+    "hound",
+    "hound",
+    "noun",
+    "a dog used for hunting",
+    "The hunter followed the hound across the field."
+  ],
+  [
+    "sow",
+    "sow",
+    "verb",
+    "to plant seeds in the ground",
+    "Farmers sow wheat in the autumn."
+  ],
+  [
+    "classify",
+    "classify",
+    "verb",
+    "to arrange things into groups",
+    "The librarian will classify the new books by subject."
+  ],
+  [
+    "board",
+    "board",
+    "noun",
+    "a flat piece of wood, or a managing group",
+    "Write the notice on the board by the door."
+  ],
+  [
+    "coordinate",
+    "coordinate",
+    "verb",
+    "to organize people so they work well together",
+    "She will coordinate the volunteers on the day of the fair."
+  ],
+  [
+    "unconscious",
+    "unconscious",
+    "adjective",
+    "not awake and not aware",
+    "The injured man was unconscious when the ambulance arrived."
+  ],
+  [
+    "bookcase",
+    "bookcase",
+    "noun",
+    "a piece of furniture with shelves for books",
+    "The heavy bookcase stands against the wall."
+  ],
+  [
+    "do away with",
+    "do away with",
+    "verb",
+    "to end or remove something",
+    "The school plans to do away with paper forms next year."
+  ],
+  [
+    "devote",
+    "devote",
+    "verb",
+    "to give time and attention to something",
+    "She will devote the weekend to preparing the exhibition."
+  ],
+  [
+    "benefit",
+    "benefit",
+    "noun",
+    "an advantage or helpful effect",
+    "One benefit of the new bus is a shorter journey."
+  ],
+  [
+    "stereotype",
+    "stereotype",
+    "noun",
+    "a fixed and too simple idea about a type of person",
+    "The film avoids the stereotype of the silent hero."
+  ],
+  [
+    "plateau",
+    "plateau",
+    "noun",
+    "a large area of high flat land",
+    "The path climbs to a plateau above the forest."
+  ],
+  [
+    "contemplate",
+    "contemplate",
+    "verb",
+    "to think about something carefully for a long time",
+    "He sat by the window to contemplate the offer."
+  ],
+  [
+    "crevice",
+    "crevice",
+    "noun",
+    "a narrow crack in rock or a wall",
+    "A small plant grew in a crevice of the cliff."
+  ],
+  [
+    "pathos",
+    "pathos",
+    "noun",
+    "a quality that makes people feel pity or sadness",
+    "The final scene has a quiet pathos that stayed with the audience."
+  ],
+  [
+    "cosmopolitan",
+    "cosmopolitan",
+    "adjective",
+    "including people from many countries",
+    "The port is a cosmopolitan city with many languages."
+  ],
+  [
+    "antecedent",
+    "antecedent",
+    "noun",
+    "something that happened or existed before",
+    "The historian searched for the antecedent of the custom."
+  ],
+  [
+    "throng",
+    "throng",
+    "noun",
+    "a large crowd of people",
+    "A throng gathered outside the theatre before the doors opened."
+  ],
+  [
+    "frugal",
+    "frugal",
+    "adjective",
+    "careful not to spend much money",
+    "A frugal meal of rice and vegetables was enough for the journey."
+  ],
+  [
+    "specimen",
+    "specimen",
+    "noun",
+    "an example used for study or testing",
+    "The doctor took a blood specimen for the test."
+  ],
+  [
+    "isle",
+    "isle",
+    "noun",
+    "an island",
+    "A small isle lies just beyond the harbour."
+  ],
+  [
+    "prescribe",
+    "prescribe",
+    "verb",
+    "to tell someone to take a medicine",
+    "Only a doctor can prescribe this medicine."
+  ],
+  [
+    "cannon",
+    "cannon",
+    "noun",
+    "a large heavy gun",
+    "The old cannon stands in the castle yard."
+  ],
+  [
+    "recipient",
+    "recipient",
+    "noun",
+    "a person who receives something",
+    "The recipient must sign for the parcel."
+  ],
+  [
+    "mansion",
+    "mansion",
+    "noun",
+    "a large impressive house",
+    "The empty mansion stood behind high iron gates."
+  ],
+  [
+    "cement",
+    "cement",
+    "noun",
+    "a grey powder that becomes hard and is used in building",
+    "The workers mixed cement for the new steps."
+  ],
+  [
+    "frantic",
+    "frantic",
+    "adjective",
+    "very worried, hurried, or excited",
+    "She made a frantic search for the missing passport."
+  ],
+  [
+    "civic",
+    "civic",
+    "adjective",
+    "about a city or the duties of citizens",
+    "Voting is a civic duty."
+  ],
+  [
+    "lucid",
+    "lucid",
+    "adjective",
+    "clear and easy to understand",
+    "The guide gave a lucid explanation of the route."
+  ],
+  [
+    "maltreat",
+    "maltreat",
+    "verb",
+    "to treat a person or animal cruelly",
+    "The law punishes anyone who would maltreat an animal."
+  ],
+  [
+    "fade",
+    "fade",
+    "verb",
+    "to lose colour or strength slowly",
+    "The curtains fade if they stay in strong sunlight."
+  ],
+  [
+    "scrutiny",
+    "scrutiny",
+    "noun",
+    "careful and detailed checking",
+    "The accounts came under close scrutiny after the complaint."
+  ],
+  [
+    "stubborn",
+    "stubborn",
+    "adjective",
+    "determined not to change one's mind",
+    "The stubborn lock would not open with the old key."
+  ],
+  [
+    "revelation",
+    "revelation",
+    "noun",
+    "a surprising fact that becomes known",
+    "The letter was a revelation to the rest of the family."
+  ],
+  [
+    "erect",
+    "erect",
+    "verb",
+    "to build or put up something",
+    "They will erect a tent beside the river."
+  ],
+  [
+    "mission",
+    "mission",
+    "noun",
+    "an important task that someone is sent to do",
+    "The medical mission arrived with supplies after the flood."
+  ],
+  [
+    "column",
+    "column",
+    "noun",
+    "a tall upright post",
+    "A stone column supports the roof of the hall."
+  ],
+  [
+    "structural",
+    "structural",
+    "adjective",
+    "about the way something is built",
+    "The engineer checked the building for structural damage."
+  ],
+  [
+    "tide",
+    "tide",
+    "noun",
+    "the regular rise and fall of the sea",
+    "The tide covers these rocks in the afternoon."
+  ],
+  [
+    "loyal",
+    "loyal",
+    "adjective",
+    "faithful to a person, group, or belief",
+    "The loyal staff stayed with the shop during the difficult year."
+  ],
+  [
+    "persevere",
+    "persevere",
+    "verb",
+    "to keep trying even when it is difficult",
+    "If you persevere, the new skill will become easier."
+  ],
+  [
+    "bound",
+    "bound",
+    "adjective",
+    "certain to happen, or going toward a place",
+    "The late train is bound to cause delays at the next station."
+  ],
+  [
+    "inspire",
+    "inspire",
+    "verb",
+    "to give someone the wish to do something",
+    "A good teacher can inspire students to read more."
+  ],
+  [
+    "committee",
+    "committee",
+    "noun",
+    "a group of people chosen to do a job",
+    "The committee will meet on Thursday to choose a design."
+  ],
+  [
+    "factor",
+    "factor",
+    "noun",
+    "one of the things that affects a result",
+    "Cost is an important factor in the final decision."
+  ],
+  [
+    "making",
+    "making",
+    "noun",
+    "how something is made",
+    "The film shows the making of a wooden boat."
+  ],
+  [
+    "dome",
+    "dome",
+    "noun",
+    "a rounded roof",
+    "The golden dome can be seen from across the river."
+  ],
+  [
+    "critical",
+    "critical",
+    "adjective",
+    "very important, or showing disapproval",
+    "Clean water is critical for the temporary camp."
+  ],
+  [
+    "throat",
+    "throat",
+    "noun",
+    "the front of the neck",
+    "She had a sore throat and could not sing."
+  ],
+  [
+    "pin",
+    "pin",
+    "noun",
+    "a thin pointed piece of metal used to fasten things",
+    "Use a pin to hold the notice on the board."
+  ],
+  [
+    "psychiatry",
+    "psychiatry",
+    "noun",
+    "the branch of medicine that treats mental illness",
+    "He decided to study psychiatry after working in the hospital."
+  ],
+  [
+    "inert",
+    "inert",
+    "adjective",
+    "not moving, or not chemically active",
+    "The inert gas does not react with the metal."
+  ],
+  [
+    "sprawl",
+    "sprawl",
+    "verb",
+    "to spread out in an untidy way",
+    "New houses sprawl across the fields beyond the old town."
+  ],
+  [
+    "lace",
+    "lace",
+    "noun",
+    "delicate cloth with a pattern of holes",
+    "The collar was trimmed with white lace."
+  ],
+  [
+    "melancholy",
+    "melancholy",
+    "noun",
+    "a deep and gentle sadness",
+    "The empty house filled her with melancholy."
+  ],
+  [
+    "ambition",
+    "ambition",
+    "noun",
+    "a strong wish to achieve something",
+    "Her ambition is to open a clinic in her hometown."
+  ],
+  [
+    "navigable",
+    "navigable",
+    "adjective",
+    "deep and wide enough for ships",
+    "The river is navigable as far as the old mill."
+  ],
+  [
+    "retail",
+    "retail",
+    "noun",
+    "the sale of goods to the public in shops",
+    "She works in retail and knows the busy season well."
+  ],
+  [
+    "obstruct",
+    "obstruct",
+    "verb",
+    "to block a path or make progress difficult",
+    "Parked cars obstruct the entrance to the hospital."
+  ],
+  [
+    "plot",
+    "plot",
+    "noun",
+    "the story of a book or film",
+    "The plot of the novel is easy to follow."
+  ],
+  [
+    "guideline",
+    "guideline",
+    "noun",
+    "a rule or piece of advice about how to do something",
+    "Follow the safety guideline before you start the machine."
+  ],
+  [
+    "fist",
+    "fist",
+    "noun",
+    "a hand with the fingers closed tightly",
+    "He raised a fist to knock on the door."
+  ],
+  [
+    "aviation",
+    "aviation",
+    "noun",
+    "the activity of flying aircraft",
+    "The museum has a section on the history of aviation."
+  ],
+  [
+    "bounce",
+    "bounce",
+    "verb",
+    "to hit a surface and move back again",
+    "The ball will bounce higher on the hard floor."
+  ],
+  [
+    "fascinate",
+    "fascinate",
+    "verb",
+    "to hold someone's interest strongly",
+    "Old maps fascinate visitors to the archive."
+  ],
+  [
+    "competition",
+    "competition",
+    "noun",
+    "an event in which people try to win",
+    "She entered a poetry competition at school."
+  ],
+  [
+    "jumble",
+    "jumble",
+    "noun",
+    "an untidy mixture of things",
+    "The drawer was a jumble of keys, coins, and receipts."
+  ],
+  [
+    "privilege",
+    "privilege",
+    "noun",
+    "a special right or advantage",
+    "Free entry is a privilege for members of the library."
+  ],
+  [
+    "freak",
+    "freak",
+    "noun",
+    "unusual or unexpected",
+    "A freak storm damaged the tents overnight."
+  ],
+  [
+    "ceremony",
+    "ceremony",
+    "noun",
+    "a formal event with traditional actions",
+    "The graduation ceremony will begin at ten."
+  ],
+  [
+    "sovereign",
+    "sovereign",
+    "noun",
+    "a king, queen, or other highest ruler",
+    "The sovereign opened the new parliament building."
+  ],
+  [
+    "frustrate",
+    "frustrate",
+    "verb",
+    "to annoy someone by stopping success",
+    "Long delays frustrate passengers at the border."
+  ],
+  [
+    "vacant",
+    "vacant",
+    "adjective",
+    "empty, or not being used",
+    "There is a vacant seat by the window."
+  ],
+  [
+    "spur",
+    "spur",
+    "verb",
+    "to encourage someone to do something",
+    "The prize may spur more students to enter the contest."
+  ],
+  [
+    "resort",
+    "resort",
+    "noun",
+    "a place where people go for holidays",
+    "The seaside resort is quiet in winter."
+  ],
+  [
+    "pant",
+    "pant",
+    "verb",
+    "to breathe quickly with short breaths",
+    "The dog began to pant after running up the hill."
+  ],
+  [
+    "dub",
+    "dub",
+    "verb",
+    "to give someone or something a nickname",
+    "Reporters dub the old bridge the gateway to the north."
+  ],
+  [
+    "shock",
+    "shock",
+    "noun",
+    "a sudden upsetting surprise",
+    "The news of the closure came as a shock."
+  ],
+  [
+    "summit",
+    "summit",
+    "noun",
+    "the highest point of a mountain",
+    "They reached the summit before the clouds closed in."
+  ],
+  [
+    "inundate",
+    "inundate",
+    "verb",
+    "to flood",
+    "Heavy rain can inundate the low streets near the river."
+  ],
+  [
+    "horrible",
+    "horrible",
+    "adjective",
+    "very unpleasant or shocking",
+    "There was a horrible smell from the blocked pipe."
+  ],
+  [
+    "dissolve",
+    "dissolve",
+    "verb",
+    "to mix a solid into a liquid until it disappears",
+    "Stir until the sugar begins to dissolve."
+  ],
+  [
+    "ban",
+    "ban",
+    "verb",
+    "to forbid something",
+    "The town will ban cars from the old market street."
+  ],
+  [
+    "challenge",
+    "challenge",
+    "noun",
+    "something difficult that tests ability",
+    "Learning the new system is a challenge for the staff."
+  ],
+  [
+    "tilt",
+    "tilt",
+    "verb",
+    "to move into a sloping position",
+    "Tilt the bottle slowly so the liquid does not spill."
+  ],
+  [
+    "eclipse",
+    "eclipse",
+    "noun",
+    "when the moon blocks the sun, or the earth blocks the moon",
+    "Crowds gathered on the hill to watch the eclipse."
+  ],
+  [
+    "abuse",
+    "abuse",
+    "noun",
+    "cruel treatment, or the wrong use of something",
+    "The charity works to prevent abuse of children."
+  ],
+  [
+    "sufficient",
+    "sufficient",
+    "adjective",
+    "enough for what is needed",
+    "Make sure you have sufficient water for the hike."
+  ],
+  [
+    "dip",
+    "dip",
+    "verb",
+    "to put something into a liquid for a short time",
+    "Dip the brush in clean water after each colour."
+  ],
+  [
+    "float",
+    "float",
+    "verb",
+    "to stay on the surface of a liquid",
+    "Dry wood will float on the lake."
+  ],
+  [
+    "absorb",
+    "absorb",
+    "verb",
+    "to take in liquid, heat, or information",
+    "A thick towel can absorb the spilled water."
+  ],
+  [
+    "fragment",
+    "fragment",
+    "noun",
+    "a small broken piece",
+    "A fragment of glass lay beside the window."
+  ],
+  [
+    "crawl",
+    "crawl",
+    "verb",
+    "to move on hands and knees",
+    "The baby began to crawl across the rug."
+  ],
+  [
+    "layman",
+    "layman",
+    "noun",
+    "a person who is not an expert",
+    "The guide explained the machine in words a layman could follow."
+  ],
+  [
+    "shrug",
+    "shrug",
+    "verb",
+    "to raise the shoulders to show you do not know",
+    "He could only shrug when asked where the file had gone."
+  ],
+  [
+    "offset",
+    "offset",
+    "verb",
+    "to balance one thing so its effect is reduced",
+    "Lower heating costs offset the price of the new windows."
+  ],
+  [
+    "reassure",
+    "reassure",
+    "verb",
+    "to say or do something that stops worry",
+    "The nurse tried to reassure the patient before the test."
+  ],
+  [
+    "hedge",
+    "hedge",
+    "noun",
+    "a row of bushes that forms a boundary",
+    "A tall hedge hides the garden from the road."
+  ],
+  [
+    "fetch",
+    "fetch",
+    "verb",
+    "to go and bring something back",
+    "Please fetch a clean towel from the cupboard."
+  ],
+  [
+    "quota",
+    "quota",
+    "noun",
+    "a fixed share or amount that is allowed",
+    "The factory has already reached its quota for the month."
+  ],
+  [
+    "profile",
+    "profile",
+    "noun",
+    "a short description of a person or thing",
+    "The magazine published a profile of the young scientist."
+  ],
+  [
+    "dense",
+    "dense",
+    "adjective",
+    "thick, crowded, or hard to see through",
+    "A dense fog covered the airport."
+  ],
+  [
+    "album",
+    "album",
+    "noun",
+    "a book for photos, or a collection of songs",
+    "She kept the tickets in a small album."
+  ],
+  [
+    "original",
+    "original",
+    "adjective",
+    "existing from the start, or not copied",
+    "Please keep the original receipt."
+  ],
+  [
+    "gush",
+    "gush",
+    "verb",
+    "to flow out quickly and in large amounts",
+    "Water began to gush from the broken pipe."
+  ],
+  [
+    "obscure",
+    "obscure",
+    "adjective",
+    "not well known, or hard to see or understand",
+    "The footnote refers to an obscure law from the last century."
+  ],
+  [
+    "conceive",
+    "conceive",
+    "verb",
+    "to form an idea",
+    "It is hard to conceive a simpler solution."
+  ],
+  [
+    "dimension",
+    "dimension",
+    "noun",
+    "a measurement of length, width, or height",
+    "Write each dimension of the box on the label."
+  ],
+  [
+    "spiral",
+    "spiral",
+    "noun",
+    "a curve that winds around a centre",
+    "The staircase rises in a spiral to the tower."
+  ],
+  [
+    "trait",
+    "trait",
+    "noun",
+    "a quality in someone's character",
+    "Patience is a useful trait in a teacher."
+  ],
+  [
+    "procedure",
+    "procedure",
+    "noun",
+    "the usual way of doing something",
+    "Follow the procedure for reporting a lost card."
+  ],
+  [
+    "impressive",
+    "impressive",
+    "adjective",
+    "causing admiration",
+    "The new library is an impressive building."
+  ],
+  [
+    "block",
+    "block",
+    "verb",
+    "to stop movement or progress",
+    "A fallen tree can block the only road to the village."
+  ],
+  [
+    "penalty",
+    "penalty",
+    "noun",
+    "a punishment for breaking a rule",
+    "There is a penalty for returning the book late."
+  ],
+  [
+    "represent",
+    "represent",
+    "verb",
+    "to speak or act for someone",
+    "Two students will represent the school at the meeting."
+  ],
+  [
+    "coupon",
+    "coupon",
+    "noun",
+    "a ticket that gives a lower price",
+    "Bring the coupon to receive the lower price."
+  ],
+  [
+    "decent",
+    "decent",
+    "adjective",
+    "acceptable, respectable, or kind",
+    "Everyone deserves a decent place to live."
+  ],
+  [
+    "offer",
+    "offer",
+    "verb",
+    "to present something for someone to accept or refuse",
+    "The shop will offer a discount to students."
+  ],
+  [
+    "adequate",
+    "adequate",
+    "adjective",
+    "good enough for a purpose",
+    "The room has adequate light for reading."
+  ]
 ]

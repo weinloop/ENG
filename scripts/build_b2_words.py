@@ -68,7 +68,7 @@ def main() -> None:
         )
 
     payload = {
-        "version": "2026-12-31.1",
+        "version": "2026-12-31.2",
         "topicId": "b2-vocabulary",
         "words": words,
     }

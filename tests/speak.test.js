@@ -80,9 +80,9 @@ test("a Speak word popup stacks the pictogram, meaning, a blank line, and the ex
 test("a speaking word list item can open that word's English meaning and example", () => {
   const ransom = wordBySource(words, "ransom");
   const phrase = wordBySource(words, "be on good terms with sb.");
-  assert.equal(ransom.definition, "money paid to free a person or thing that is being held");
+  assert.equal(ransom.definition, "money paid to free someone who is being held");
   assert.match(ransom.example, /ransom/i);
-  assert.equal(phrase.definition, "to have a friendly and cooperative relationship with someone");
+  assert.equal(phrase.definition, "to be friendly with someone");
   assert.match(phrase.example, /good terms/i);
   assert.equal(wordBySource(words, "missing-word"), null);
 });
