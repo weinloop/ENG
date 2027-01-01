@@ -8,6 +8,8 @@ import {
   replayShortcutOptions,
   visibleDictationHints,
 } from "./dictation.js";
+import { becWordBySource, dialogueListLabel } from "./bec.js";
+import { speakPassageHtml } from "./speak.js";
 
 function escapeHtml(value) {
   return String(value)
@@ -197,7 +199,125 @@ function renderValidation(session) {
   `;
 }
 
-export function renderDictationPractice({ pack, session, calendarHtml }) {
+export function renderDictationThemes({ themes = [] } = {}) {
+  const cards = themes
+    .map(
+      (theme) => `
+        <a class="card theme-card" href="#/dictation/theme/${escapeHtml(theme.slug)}">
+          <strong>${escapeHtml(theme.name)}</strong>
+          <span class="theme-count">${theme.practiced}/${theme.total}</span>
+        </a>
+      `,
+    )
+    .join("");
+  return `
+    <div class="toolbar">
+      <h1 class="page-title">Dictation</h1>
+      <a class="button secondary" href="#/dictation/history">History</a>
+    </div>
+    <p class="lede">Choose a workplace theme. Practiced counts only finished dictation.</p>
+    <section class="theme-grid">${cards}</section>
+  `;
+}
+
+export function renderDictationThemeList({ theme = "", dialogues = [] } = {}) {
+  const rows = dialogues
+    .map((dialogue) => {
+      const label = dialogueListLabel(dialogue);
+      const classes = ["dialogue-row", dialogue.practiced ? "dialogue-done" : ""].filter(Boolean).join(" ");
+      return `<a class="${classes}" href="#/dictation/${escapeHtml(dialogue.id)}">${escapeHtml(label)}</a>`;
+    })
+    .join("");
+  return `
+    <p class="back-row"><a href="#/dictation">Back to themes</a></p>
+    <h1 class="page-title">${escapeHtml(theme)}</h1>
+    <section class="card dialogue-list">${rows}</section>
+  `;
+}
+
+export function renderDialoguePractice({ pack, tab = "dictation", dictationHtml = "", speakHtml = "" } = {}) {
+  const dictationOn = tab !== "speak";
+  return `
+    <p class="back-row"><a href="#/dictation/theme/${escapeHtml(
+      String(pack.theme || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, ""),
+    )}">Back to ${escapeHtml(pack.theme || "theme")}</a></p>
+    <h1 class="page-title">${escapeHtml(dialogueListLabel(pack))}</h1>
+    <div class="dialogue-tabs" role="tablist">
+      <a class="dialogue-tab${dictationOn ? " is-on" : ""}" role="tab" data-tab="dictation" aria-selected="${dictationOn}" href="#/dictation/${escapeHtml(pack.id)}">Dictation</a>
+      <a class="dialogue-tab${dictationOn ? "" : " is-on"}" role="tab" data-tab="speak" aria-selected="${!dictationOn}" href="#/dictation/${escapeHtml(pack.id)}/speak">Speak</a>
+    </div>
+    ${dictationOn ? dictationHtml : speakHtml}
+  `;
+}
+
+function speakerIcon() {
+  return `
+    <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="speaker-body" d="M3.5 9.2h3.4L12 5.4v13.2L6.9 14.8H3.5z"></path>
+      <path d="M15.4 9.1a4.1 4.1 0 0 1 0 5.8"></path>
+      <path d="M18.1 6.6a7.4 7.4 0 0 1 0 10.8"></path>
+    </svg>
+  `;
+}
+
+function loopIcon() {
+  return `
+    <svg class="loop-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17 2.8 20.4 6.2 17 9.6"></path>
+      <path d="M3.6 11.2V9.4A3.8 3.8 0 0 1 7.4 5.6h13"></path>
+      <path d="M7 21.2 3.6 17.8 7 14.4"></path>
+      <path d="M20.4 12.8v1.8a3.8 3.8 0 0 1-3.8 3.8h-13"></path>
+    </svg>
+  `;
+}
+
+export function renderDialogueSpeak({ pack, words = [], loopingWords = false, loopingDialogue = false, wordDialogHtml = "" } = {}) {
+  const dayWords = (pack.words || []).map((source) => becWordBySource(words, source)).filter(Boolean);
+  return `
+    <div class="toolbar">
+      <h2>Target words</h2>
+      <div class="speak-passage-controls">
+        <button type="button" class="icon-btn" data-action="play-dialogue-words" aria-label="Play words">${speakerIcon()}</button>
+        <button type="button" class="icon-btn speak-loop${loopingWords ? " is-on" : ""}" data-action="toggle-word-loop" aria-pressed="${loopingWords ? "true" : "false"}" aria-label="${loopingWords ? "Stop repeating words" : "Repeat words"}">${loopIcon()}</button>
+      </div>
+    </div>
+    <p class="lede speak-words">
+      ${dayWords
+        .map((word) => {
+          return `<span class="speak-word-item"><button type="button" class="speak-word" data-action="speak-word" data-source="${escapeHtml(word.source)}">${escapeHtml(word.source)}</button><button type="button" class="icon-btn speak-word-play" data-action="play-word" data-id="${escapeHtml(word.id)}" aria-label="Play ${escapeHtml(word.word)}">${speakerIcon()}</button></span>`;
+        })
+        .join(" · ")}
+    </p>
+    ${wordDialogHtml}
+    <section class="card vocab-start">
+      <div class="toolbar">
+        <h2>Dialogue</h2>
+        <div class="speak-passage-controls">
+          <button type="button" class="icon-btn" data-action="play-dialogue" aria-label="Play dialogue">${speakerIcon()}</button>
+          <button type="button" class="icon-btn speak-loop${loopingDialogue ? " is-on" : ""}" data-action="toggle-dialogue-loop" aria-pressed="${loopingDialogue ? "true" : "false"}" aria-label="${loopingDialogue ? "Stop repeating dialogue" : "Repeat dialogue"}">${loopIcon()}</button>
+        </div>
+      </div>
+      <div class="dialogue-script">
+        ${pack.lines
+          .map(
+            (line) => `
+              <p class="dialogue-line">
+                <button type="button" class="icon-btn" data-action="play-dialogue-line" data-index="${line.index}" aria-label="Play sentence ${line.index}">${speakerIcon()}</button>
+                <span class="dialogue-speaker">${line.speaker === "emma" ? "B" : "A"}</span>
+                <span class="speak-passage">${speakPassageHtml(line.text, dayWords)}</span>
+              </p>
+            `,
+          )
+          .join("")}
+      </div>
+    </section>
+  `;
+}
+
+export function renderDictationPractice({ pack, session, calendarHtml = "" }) {
   const line = pack.lines[session.index];
   const hints = visibleDictationHints(
     extractProperNounHints(line.text),
@@ -209,9 +329,8 @@ export function renderDictationPractice({ pack, session, calendarHtml }) {
   const shortcuts = replayShortcutOptions(isMac);
   const progress = ((session.index + 1) / pack.lines.length) * 100;
   return `
-    <h1 class="page-title">Dictation practice</h1>
     ${calendarHtml}
-    <p class="lede">${escapeHtml(pack.date)} · ${escapeHtml(pack.title)} · ${escapeHtml(speakerLabel(line.speaker))}</p>
+    <p class="lede">${escapeHtml(speakerLabel(line.speaker))}</p>
     <section class="card dictation-player">
       <div class="dictation-meta">
         <span id="dictation-time">${formatClock(session.currentTime)} / ${formatClock(session.duration)}</span>
@@ -282,7 +401,7 @@ export function renderDictationResult({ pack, attempt }) {
   const seconds = (attempt.duration || 0) % 60;
   return `
     <h1 class="page-title">Practice complete</h1>
-    <p class="lede">${escapeHtml(pack.date)} · ${attempt.correctCount} of ${attempt.totalCount} sentences correct.</p>
+    <p class="lede">${escapeHtml(dialogueListLabel(pack))} · ${attempt.correctCount} of ${attempt.totalCount} sentences correct.</p>
     <section class="card dictation-result-stat">
       <strong>${minutes}m ${seconds}s</strong>
       <span class="muted">Duration</span>
@@ -315,7 +434,7 @@ export function renderDictationResult({ pack, attempt }) {
       </div>
     </section>
     <div class="actions quiz-actions">
-      <a class="button" href="#/dictation/${escapeHtml(pack.date)}">Back</a>
+      <a class="button" href="#/dictation/${escapeHtml(pack.id || pack.date)}">Back</a>
       <button type="button" class="secondary" data-action="dictation-retry">Practice again</button>
     </div>
   `;
@@ -323,7 +442,7 @@ export function renderDictationResult({ pack, attempt }) {
 
 export function currentDictationAudio(pack, index) {
   const line = pack.lines[index];
-  return dictationAudioUrl(pack.date, line.index);
+  return dictationAudioUrl(pack.id || pack.date, line.index);
 }
 
 export function renderDictationHistory({
@@ -338,8 +457,8 @@ export function renderDictationHistory({
     ? items
         .map(
           (item) => `
-            <a class="dictation-history-row" href="#/dictation/${escapeHtml(item.date)}">
-              <span>${escapeHtml(item.date || "Unknown")}</span>
+            <a class="dictation-history-row" href="#/dictation/${escapeHtml(item.dialogueId || item.date)}">
+              <span>${escapeHtml(item.dialogueId ? dialogueListLabel({ id: item.dialogueId, title: item.title }) : item.date || "Unknown")}</span>
               <span>${formatClock(item.duration)}</span>
               <span>${escapeHtml(formatCompletedAt(item.completedAt))}</span>
               <span>${escapeHtml(item.terminal || "Unknown")}</span>
@@ -350,7 +469,7 @@ export function renderDictationHistory({
     : `<p class="muted">No dictation practice is saved${date ? ` for ${escapeHtml(date)}` : ""} yet.</p>`;
   return `
     <h1 class="page-title">Dictation history</h1>
-    <p class="lede">Practiced dictation, with the lesson date, duration, finish time, and terminal.</p>
+    <p class="lede">Practiced dictation, newest first, with the dialogue, duration, finish time, and terminal.</p>
     <form class="card dictation-history-filter" id="dictation-history-filter">
       <div class="history-date-field">
         <span>Practice date</span>
@@ -378,7 +497,7 @@ export function renderDictationHistory({
     </form>
     <section class="card dictation-history">
       <div class="dictation-history-head" aria-hidden="true">
-        <span>Date</span>
+        <span>Dialogue</span>
         <span>Duration</span>
         <span>Completed</span>
         <span>Terminal</span>

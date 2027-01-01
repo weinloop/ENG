@@ -169,6 +169,10 @@ export function mergePracticeCache(local = {}, incoming = {}) {
     dates: uniqueSorted([...(localStores["speak-learned"]?.dates || []), ...(incomingStores["speak-learned"]?.dates || [])]),
   };
   stores["dictation-completed"] = {
+    ids: uniqueSorted([
+      ...(localStores["dictation-completed"]?.ids || []),
+      ...(incomingStores["dictation-completed"]?.ids || []),
+    ]),
     dates: uniqueSorted([
       ...(localStores["dictation-completed"]?.dates || []),
       ...(incomingStores["dictation-completed"]?.dates || []),

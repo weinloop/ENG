@@ -57,13 +57,25 @@ import {
 } from "./dictation.js";
 import {
   currentDictationAudio,
-  renderDictationCalendar,
+  renderDialoguePractice,
+  renderDialogueSpeak,
   renderDictationHistory,
   renderEnglishDatePicker,
-  renderDictationMissing,
   renderDictationPractice,
   renderDictationResult,
+  renderDictationThemeList,
+  renderDictationThemes,
 } from "./dictation-page.js";
+import {
+  becWordBySource,
+  completedDialogueIds,
+  isDialoguePracticed,
+  markDialoguePracticed,
+  packForDialogue,
+  themeBySlug,
+  themeProgress,
+  themesFromPacks,
+} from "./bec.js";
 
 const LEVELS = ["B2"];
 const PRACTICE_LEVEL = "B2";
@@ -76,10 +88,15 @@ const state = {
   schedule: { groups: [] },
   speaking: { packs: [] },
   dictation: { packs: [] },
+  bec: { words: [], dialogues: [] },
   dictationSession: null,
   dictationCalendarMonth: "",
   dictationCalendarOpen: false,
   dictationCompletedDates: [],
+  dictationCompletedIds: [],
+  speakLoopWords: false,
+  speakLoopDialogue: false,
+  speakLoopDialogueId: "",
   dictationHistoryDate: "",
   dictationHistoryCalendarOpen: false,
   dictationHistoryCalendarMonth: "",
@@ -199,16 +216,79 @@ function speakFallback(text, loop = false) {
 function stopSpeakPlayback() {
   state.speakLoop = false;
   state.speakLoopDate = "";
+  state.speakLoopWords = false;
+  state.speakLoopDialogue = false;
+  state.speakLoopDialogueId = "";
   state.player.loop = false;
+  state.player.onended = null;
   state.player.pause();
   window.speechSynthesis?.cancel();
 }
 
+function stopSpeakSequence() {
+  stopSpeakPlayback();
+}
+
+async function playWordSequence(pack, loop) {
+  const words = (pack.words || []).map((source) => becWordBySource(state.bec.words, source)).filter(Boolean);
+  if (!words.length) return;
+  state.speakLoopWords = Boolean(loop);
+  state.speakLoopDialogue = false;
+  state.speakLoopDialogueId = pack.id;
+  let index = 0;
+  const playNext = async () => {
+    if (state.speakLoopDialogueId !== pack.id) return;
+    if (index >= words.length) {
+      if (!state.speakLoopWords) {
+        stopSpeakSequence();
+        return;
+      }
+      index = 0;
+    }
+    const word = words[index];
+    index += 1;
+    state.player.onended = () => {
+      playNext();
+    };
+    await playClip(audioUrl("word", word.id), word.word, { loop: false, keepSequence: true });
+  };
+  await playNext();
+}
+
+async function playDialogueSequence(pack, loop) {
+  if (!pack?.lines?.length) return;
+  state.speakLoopDialogue = Boolean(loop);
+  state.speakLoopWords = false;
+  state.speakLoopDialogueId = pack.id;
+  let index = 0;
+  const playNext = async () => {
+    if (state.speakLoopDialogueId !== pack.id) return;
+    if (index >= pack.lines.length) {
+      if (!state.speakLoopDialogue) {
+        stopSpeakSequence();
+        return;
+      }
+      index = 0;
+    }
+    const line = pack.lines[index];
+    index += 1;
+    state.player.onended = () => {
+      playNext();
+    };
+    await playClip(currentDictationAudio(pack, line.index - 1), line.text, { loop: false, keepSequence: true });
+  };
+  await playNext();
+}
+
 async function playClip(url, fallbackText, options = {}) {
   const loop = Boolean(options.loop);
-  if (!loop) {
+  if (!loop && !options.keepSequence) {
     state.speakLoop = false;
     state.speakLoopDate = "";
+    state.speakLoopWords = false;
+    state.speakLoopDialogue = false;
+    state.speakLoopDialogueId = "";
+    state.player.onended = null;
   }
   state.player.pause();
   state.player.loop = loop;
@@ -408,7 +488,7 @@ async function renderVocabularyHome() {
       <p><a href="#/vocabulary/meaning">Choose the meaning of a word</a></p>
       <p><a href="#/vocabulary/recall">Recall the word from its English meaning</a></p>
       <p><a href="#/vocabulary/phrases">Practice phrases</a></p>
-      <p><a href="#/speak">Practice today's spoken English</a></p>
+      <p><a href="#/dictation">Practice workplace dictation</a></p>
       <p><a href="#/review">Open today's review plan</a></p>
       <p><a href="#/story/north-harbour">Read The Road Back to North Harbour</a></p>
       <p><a href="#/story">Read the B2 stories</a></p>
@@ -1472,7 +1552,7 @@ async function renderDictationHistoryPage(requestedDate = "") {
     state.dictationHistoryCalendarMonth = (date || todayKey()).slice(0, 7);
   }
   main.innerHTML = renderDictationHistory({
-    items: filterDictationHistory(saved.items, { date }),
+    items: filterDictationHistory(saved.items, { date }).filter((item) => item.dialogueId),
     date,
     calendarOpen: state.dictationHistoryCalendarOpen,
     month: state.dictationHistoryCalendarMonth,
@@ -1521,28 +1601,60 @@ async function importPracticeCache(file) {
 }
 
 async function readDictationCompletedDates() {
-  state.dictationCompletedDates = completedDictationDates(await readStore("dictation-completed", { dates: [] }));
-  return state.dictationCompletedDates;
+  const saved = await readStore("dictation-completed", { ids: [], dates: [] });
+  state.dictationCompletedDates = completedDictationDates(saved);
+  state.dictationCompletedIds = completedDialogueIds(saved);
+  return state.dictationCompletedIds;
 }
 
-function dictationCalendarHtml(dateKey) {
-  const dates = dictationDateList();
-  const months = [...new Set(dates.map(monthKey))].sort();
-  const month = state.dictationCalendarMonth || monthKey(dateKey) || months.at(-1) || "";
-  return renderDictationCalendar({
-    dates,
-    dateKey,
-    month,
-    open: state.dictationCalendarOpen,
-    today: todayKey(),
-    months,
-    completedDates: state.dictationCompletedDates,
-  });
+function currentBecPack(dialogueId = state.dictationSession?.date) {
+  return packForDialogue(state.bec.dialogues, dialogueId);
 }
 
 function currentDictationLine() {
-  const pack = packForDictationDate(state.dictation.packs, state.dictationSession?.date);
+  const pack = currentBecPack();
   return pack?.lines[state.dictationSession.index] || null;
+}
+
+function becWordDialogHtml() {
+  if (!state.speakWordSource) return "";
+  const word = becWordBySource(state.bec.words, state.speakWordSource);
+  if (!word) return "";
+  return speakWordDialogHtml(word);
+}
+
+async function renderDictationHome() {
+  await readDictationCompletedDates();
+  const themes = themesFromPacks(state.bec.dialogues).map((theme) => {
+    const progress = themeProgress(state.bec.dialogues, state.dictationCompletedIds, theme.name);
+    return { ...theme, practiced: progress.practiced, total: progress.total };
+  });
+  main.innerHTML = renderDictationThemes({ themes });
+}
+
+async function renderDictationTheme(slug) {
+  await readDictationCompletedDates();
+  const theme = themeBySlug(state.bec.dialogues, slug);
+  if (!theme) {
+    location.hash = "#/dictation";
+    return;
+  }
+  main.innerHTML = renderDictationThemeList({
+    theme: theme.name,
+    dialogues: theme.dialogues.map((dialogue) => ({
+      ...dialogue,
+      practiced: isDialoguePracticed(state.dictationCompletedIds, dialogue.id),
+    })),
+  });
+}
+
+function currentDialogueRoute() {
+  const parts = route();
+  return {
+    id: parts[1] || "",
+    tab: parts[2] === "speak" ? "speak" : "dictation",
+    result: parts[2] === "result",
+  };
 }
 
 function markDictationHints() {
@@ -1640,8 +1752,11 @@ async function finishDictation(pack) {
   const terminal = currentTerminal();
   const deviceId = currentDeviceId();
   const attempt = {
-    id: `${pack.date}-${completedAt}-${deviceId}`,
-    date: pack.date,
+    id: `${pack.id}-${completedAt}-${deviceId}`,
+    dialogueId: pack.id,
+    title: pack.title,
+    theme: pack.theme,
+    date: todayKey(),
     duration,
     completedAt,
     terminal,
@@ -1669,33 +1784,49 @@ async function finishDictation(pack) {
   const saved = (await readStore("dictationAttempts", { items: [] })) || { items: [] };
   saved.items = [attempt, ...(saved.items || [])].slice(0, 500);
   await writeStore("dictationAttempts", saved);
-  const completed = await readStore("dictation-completed", { dates: [] });
-  state.dictationCompletedDates = markDictationCompleted(completed, pack.date);
-  await writeStore("dictation-completed", { dates: state.dictationCompletedDates });
-  location.hash = `#/dictation/${pack.date}/result`;
+  const completed = await readStore("dictation-completed", { ids: [], dates: [] });
+  state.dictationCompletedIds = markDialoguePracticed(completed, pack.id);
+  state.dictationCompletedDates = completedDictationDates(completed);
+  await writeStore("dictation-completed", {
+    ids: state.dictationCompletedIds,
+    dates: state.dictationCompletedDates,
+  });
+  location.hash = `#/dictation/${pack.id}/result`;
 }
 
-async function renderDictation(requestedDate, showResult = false) {
-  const dateKey = selectedDictationDate(requestedDate);
-  const pack = packForDictationDate(state.dictation.packs, dateKey);
-  if (!state.dictationSession || state.dictationSession.date !== dateKey) {
-    stopDictationPlayback();
-    state.dictationSession = newDictationSession(dateKey);
-  }
-  if (!state.dictationCalendarMonth) state.dictationCalendarMonth = monthKey(dateKey);
-  await readDictationCompletedDates();
-  const calendarHtml = dictationCalendarHtml(dateKey);
+async function renderDictation(requestedId, showResult = false, tab = "dictation") {
+  const pack = packForDialogue(state.bec.dialogues, requestedId);
   if (!pack) {
-    main.innerHTML = renderDictationMissing(dateKey, calendarHtml);
+    location.hash = "#/dictation";
     return;
   }
+  if (!state.dictationSession || state.dictationSession.date !== pack.id) {
+    stopDictationPlayback();
+    state.dictationSession = newDictationSession(pack.id);
+  }
+  await readDictationCompletedDates();
   if (showResult && state.dictationSession.attempt) {
     stopDictationPlayback();
     main.innerHTML = renderDictationResult({ pack, attempt: state.dictationSession.attempt });
     return;
   }
   if (showResult) {
-    location.hash = `#/dictation/${dateKey}`;
+    location.hash = `#/dictation/${pack.id}`;
+    return;
+  }
+  if (tab === "speak") {
+    stopDictationPlayback();
+    main.innerHTML = renderDialoguePractice({
+      pack,
+      tab: "speak",
+      speakHtml: renderDialogueSpeak({
+        pack,
+        words: state.bec.words,
+        loopingWords: state.speakLoopWords && state.speakLoopDialogueId === pack.id,
+        loopingDialogue: state.speakLoopDialogue && state.speakLoopDialogueId === pack.id,
+        wordDialogHtml: becWordDialogHtml(),
+      }),
+    });
     return;
   }
   const session = state.dictationSession;
@@ -1707,7 +1838,11 @@ async function renderDictation(requestedDate, showResult = false) {
   });
   session.fromNavigation = false;
   session.skipAutoPlay = false;
-  main.innerHTML = renderDictationPractice({ pack, session, calendarHtml });
+  main.innerHTML = renderDialoguePractice({
+    pack,
+    tab: "dictation",
+    dictationHtml: renderDictationPractice({ pack, session }),
+  });
   bindDictationPlayer(pack, autoPlay);
   if (!session.correct && !session.skipped) {
     const input = document.querySelector("#dictation-input");
@@ -1721,7 +1856,7 @@ async function renderDictation(requestedDate, showResult = false) {
 
 async function handleDictationEnter() {
   const session = state.dictationSession;
-  const pack = packForDictationDate(state.dictation.packs, session?.date);
+  const pack = currentBecPack(session?.date);
   if (!session || !pack) return;
   const line = pack.lines[session.index];
   if (session.correct || session.skipped) {
@@ -1777,19 +1912,17 @@ async function render() {
   const parts = route();
   try {
     if (!state.publishedWords.length) {
-      const [words, vocabulary, schedule, speaking, dictation, northHarbour] = await Promise.all([
+      const [words, vocabulary, schedule, bec, northHarbour] = await Promise.all([
         loadJson("./content/words.json"),
         loadJson("./content/vocabulary.json"),
         loadJson("./content/schedule.json"),
-        loadJson("./content/speaking.json"),
-        loadJson("./content/dictation.json"),
+        loadJson("./content/bec.json"),
         loadJson("./content/north-harbour.json"),
       ]);
       state.publishedWords = words.words || [];
       state.publishedQuestions = vocabulary.questions || [];
       state.schedule = schedule;
-      state.speaking = speaking;
-      state.dictation = dictation;
+      state.bec = { words: bec.words || [], dialogues: bec.dialogues || [] };
       state.readerWords = northHarbour.words || [];
       await hydrateLexicon();
     }
@@ -1807,15 +1940,23 @@ async function render() {
       return;
     }
     if (parts[0] === "speak") {
-      await renderSpeak(parts[1]);
+      location.hash = "#/dictation";
       return;
     }
     if (parts[0] === "dictation" && parts[1] === "history") {
       await renderDictationHistoryPage(parts[2] || "");
       return;
     }
+    if (parts[0] === "dictation" && parts[1] === "theme") {
+      await renderDictationTheme(parts[2] || "");
+      return;
+    }
+    if (parts[0] === "dictation" && parts[1]) {
+      await renderDictation(parts[1], parts[2] === "result", parts[2] === "speak" ? "speak" : "dictation");
+      return;
+    }
     if (parts[0] === "dictation") {
-      await renderDictation(parts[1], parts[2] === "result");
+      await renderDictationHome();
       return;
     }
     stopDictationPlayback();
@@ -1984,7 +2125,7 @@ document.addEventListener("keydown", async (event) => {
   }
   if (state.speakWordSource) {
     state.speakWordSource = "";
-    if (route()[0] === "speak") await renderSpeak(route()[1]);
+    if (route()[0] === "dictation" && route()[2] === "speak") await renderDictation(route()[1], false, "speak");
     return;
   }
   if (!state.speakCalendarOpen) return;
@@ -2114,6 +2255,10 @@ document.addEventListener("click", async (event) => {
     state.speakWordSource = "";
     if (route()[0] === "story" && route()[1] === "north-harbour") {
       closeReaderWordDialog();
+      return;
+    }
+    if (route()[0] === "dictation" && route()[2] === "speak") {
+      await renderDictation(route()[1], false, "speak");
       return;
     }
     await renderSpeak(route()[1]);
@@ -2359,7 +2504,7 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "dictation-next-line") {
     const session = state.dictationSession;
-    const pack = packForDictationDate(state.dictation.packs, session?.date);
+    const pack = currentBecPack(session?.date);
     if (!session || !pack || session.index >= pack.lines.length - 1) return;
     stopDictationPlayback();
     session.skipAutoPlay = false;
@@ -2416,11 +2561,11 @@ document.addEventListener("click", async (event) => {
     return;
   }
   if (action === "dictation-retry") {
-    const dateKey = selectedDictationDate(route()[1]);
+    const dialogueId = currentDialogueRoute().id;
     stopDictationPlayback();
-    state.dictationSession = newDictationSession(dateKey, true);
-    if (location.hash === `#/dictation/${dateKey}`) await renderDictation(dateKey);
-    else location.hash = `#/dictation/${dateKey}`;
+    state.dictationSession = newDictationSession(dialogueId, true);
+    if (location.hash === `#/dictation/${dialogueId}`) await renderDictation(dialogueId);
+    else location.hash = `#/dictation/${dialogueId}`;
     return;
   }
   if (action === "toggle-speak-calendar") {
@@ -2471,7 +2616,8 @@ document.addEventListener("click", async (event) => {
       showReaderWordDialog();
       return;
     }
-    await renderSpeak(route()[1]);
+    const current = currentDialogueRoute();
+    await renderDictation(current.id, false, "speak");
     return;
   }
   if (action === "close-speak-word") {
@@ -2480,17 +2626,17 @@ document.addEventListener("click", async (event) => {
       closeReaderWordDialog();
       return;
     }
-    await renderSpeak(route()[1]);
+    const current = currentDialogueRoute();
+    await renderDictation(current.id, false, "speak");
     return;
   }
   if (action === "play-word") {
     const word =
       state.words.find((item) => item.id === control.dataset.id) ||
-      state.readerWords.find((item) => item.id === control.dataset.id);
+      state.readerWords.find((item) => item.id === control.dataset.id) ||
+      state.bec.words.find((item) => item.id === control.dataset.id);
     if (word) {
-      const looping = state.speakLoop;
       playClip(audioUrl("word", word.id), word.word);
-      if (looping && route()[0] === "speak") await renderSpeak(route()[1]);
     }
     return;
   }
@@ -2501,31 +2647,46 @@ document.addEventListener("click", async (event) => {
     if (word) playClip(audioUrl("example", word.id), word.example);
     return;
   }
-  if (action === "play-speak") {
-    const pack = speakingPackForDate(selectedSpeakDate(route()[1]));
-    if (!pack) return;
-    const text = pack.passage;
-    const voice = state.settings.voice === "emma" ? "emma" : "andrew";
-    const file = `${pack.date}-passage`;
-    const looping = state.speakLoop;
-    playClip(`./audio/${voice}/speaking/${file}.mp3`, text);
-    if (looping) await renderSpeak(route()[1]);
+  if (action === "play-dialogue-line") {
+    const pack = currentBecPack(currentDialogueRoute().id);
+    const line = pack?.lines.find((item) => item.index === Number(control.dataset.index));
+    if (!pack || !line) return;
+    stopSpeakSequence();
+    playClip(currentDictationAudio(pack, line.index - 1), line.text);
     return;
   }
-  if (action === "toggle-speak-loop") {
-    const pack = speakingPackForDate(selectedSpeakDate(route()[1]));
+  if (action === "play-dialogue") {
+    const pack = currentBecPack(currentDialogueRoute().id);
     if (!pack) return;
-    if (state.speakLoop) {
-      stopSpeakPlayback();
+    await playDialogueSequence(pack, false);
+    return;
+  }
+  if (action === "toggle-dialogue-loop") {
+    const pack = currentBecPack(currentDialogueRoute().id);
+    if (!pack) return;
+    if (state.speakLoopDialogue && state.speakLoopDialogueId === pack.id) {
+      stopSpeakSequence();
     } else {
-      const text = pack.passage;
-      const voice = state.settings.voice === "emma" ? "emma" : "andrew";
-      const file = `${pack.date}-passage`;
-      state.speakLoop = true;
-      state.speakLoopDate = pack.date;
-      playClip(`./audio/${voice}/speaking/${file}.mp3`, text, { loop: true });
+      await playDialogueSequence(pack, true);
     }
-    await renderSpeak(route()[1]);
+    await renderDictation(pack.id, false, "speak");
+    return;
+  }
+  if (action === "play-dialogue-words") {
+    const pack = currentBecPack(currentDialogueRoute().id);
+    if (!pack) return;
+    await playWordSequence(pack, false);
+    return;
+  }
+  if (action === "toggle-word-loop") {
+    const pack = currentBecPack(currentDialogueRoute().id);
+    if (!pack) return;
+    if (state.speakLoopWords && state.speakLoopDialogueId === pack.id) {
+      stopSpeakSequence();
+    } else {
+      await playWordSequence(pack, true);
+    }
+    await renderDictation(pack.id, false, "speak");
     return;
   }
   if (action === "play-meaning") {

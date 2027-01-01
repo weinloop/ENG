@@ -166,10 +166,12 @@ test("a Speak passage bolds that day's learning words and opens them", () => {
   assert.equal(html.includes("<script>"), false);
 });
 
-test("the speak calendar links to dictation for the selected date", () => {
+test("the old speak route now opens the dictation themes", () => {
   const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
-  assert.match(app, /href="#\/dictation\/\$\{escapeHtml\(dateKey \|\| ""\)\}"/);
-  assert.match(app, />Dictation</);
+  const index = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+  assert.match(app, /parts\[0\] === "speak"/);
+  assert.match(app, /location.hash = "#\/dictation"/);
+  assert.doesNotMatch(index, /href="#\/speak">Speak</);
 });
 
 test("calendar day numbers stay centered in each date cell", () => {

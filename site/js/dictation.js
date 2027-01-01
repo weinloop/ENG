@@ -853,8 +853,8 @@ export function resolveDictationDate(requested, dates, today) {
   return list[0] || "";
 }
 
-export function dictationAudioUrl(dateKey, index) {
-  return `./audio/dictation/${dateKey}/${index}.mp3`;
+export function dictationAudioUrl(dialogueId, index) {
+  return `./audio/bec/dictation/${dialogueId}/${index}.mp3`;
 }
 
 export function formatClock(seconds) {
@@ -924,13 +924,17 @@ export function normalizeDictationAttempts(items) {
   return (Array.isArray(items) ? items : [])
     .filter((item) => item && typeof item === "object")
     .map((item, index) => {
-      const date = item.date || "";
+      const dialogueId = item.dialogueId ? String(item.dialogueId).padStart(3, "0") : "";
+      const title = item.title || "";
       const completedAt = item.completedAt || "";
+      const date = item.date || (completedAt ? completedAt.slice(0, 10) : "");
       const terminal = item.terminal || "Unknown";
       const deviceId = item.deviceId || "";
       return {
         ...item,
-        id: item.id || [date, completedAt, item.duration || 0, deviceId || terminal, index].join("|"),
+        id: item.id || [dialogueId || date, completedAt, item.duration || 0, deviceId || terminal, index].join("|"),
+        dialogueId,
+        title,
         date,
         duration: Math.max(0, Number(item.duration) || 0),
         completedAt,
@@ -941,7 +945,7 @@ export function normalizeDictationAttempts(items) {
     .sort((left, right) => {
       const byTime = String(right.completedAt || "").localeCompare(String(left.completedAt || ""));
       if (byTime) return byTime;
-      return String(right.date || "").localeCompare(String(left.date || ""));
+      return String(right.dialogueId || right.date || "").localeCompare(String(left.dialogueId || left.date || ""));
     });
 }
 
