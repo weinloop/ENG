@@ -58,9 +58,11 @@ async def main() -> None:
     for voice_key, voice_name in VOICES.items():
         for word in payload["words"]:
             dest = SITE / "audio" / voice_key / "words" / f"{word['id']}.mp3"
-            if reuse_existing_word(voice_key, word["id"], dest):
-                continue
-            jobs.append(save_clip(word["word"], voice_name, dest, lock))
+            if not reuse_existing_word(voice_key, word["id"], dest):
+                jobs.append(save_clip(word["word"], voice_name, dest, lock))
+            example_dest = SITE / "audio" / "bec" / "examples" / voice_key / f"{word['id']}.mp3"
+            if not (example_dest.exists() and example_dest.stat().st_size > 0):
+                jobs.append(save_clip(word["example"], voice_name, example_dest, lock))
 
     for dialogue in payload["dialogues"]:
         for line in dialogue["lines"]:

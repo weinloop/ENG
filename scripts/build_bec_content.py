@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIALOGUES = ROOT / "job" / "bec-dialogues.txt"
 WORDS_FULL = ROOT / "job" / "bec-words-full.txt"
 DEFINITIONS = ROOT / "job" / "bec-english-definitions.json"
+DETAILS = ROOT / "job" / "bec-word-details.json"
 OUTPUT = ROOT / "site" / "content" / "bec.json"
 
 TITLES = {
@@ -214,6 +215,9 @@ def main() -> None:
     definitions = {}
     if DEFINITIONS.exists():
         definitions = json.loads(DEFINITIONS.read_text(encoding="utf-8"))
+    details = {}
+    if DETAILS.exists():
+        details = json.loads(DETAILS.read_text(encoding="utf-8"))
     word_to_dialogue = {}
     for dialogue in dialogues:
         for word in dialogue["words"]:
@@ -224,15 +228,19 @@ def main() -> None:
         extra = definitions.get(word) or {}
         example = extra.get("example") or find_example(word, dialogues, word_to_dialogue.get(word.lower()))
         definition = extra.get("definition") or fallback_definition(word, item["meaning"])
-        words.append(
-            {
-                "id": slug_word(word),
-                "word": word,
-                "source": word,
-                "definition": definition,
-                "example": example,
-            }
-        )
+        detail = details.get(word) or {}
+        entry = {
+            "id": slug_word(word),
+            "word": word,
+            "source": word,
+            "definition": definition,
+            "example": example,
+        }
+        if detail.get("definitionDetail"):
+            entry["definitionDetail"] = detail["definitionDetail"]
+            entry["synonyms"] = detail.get("synonyms") or []
+            entry["antonyms"] = detail.get("antonyms") or ["none"]
+        words.append(entry)
     payload = {
         "version": "2027-01-01.1",
         "words": words,

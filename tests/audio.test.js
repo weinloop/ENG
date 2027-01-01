@@ -29,6 +29,14 @@ test("Andrew and Emma neural clips exist for every BEC word", () => {
   }
 });
 
+test("Andrew and Emma neural clips exist for every BEC example", () => {
+  for (const voice of voices) {
+    for (const word of bec.words) {
+      assertClip(new URL(`../site/audio/bec/examples/${voice}/${word.id}.mp3`, import.meta.url));
+    }
+  }
+});
+
 test("neural clips exist for every BEC dictation line", () => {
   for (const dialogue of bec.dialogues) {
     for (const line of dialogue.lines) {

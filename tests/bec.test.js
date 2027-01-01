@@ -13,10 +13,12 @@ import {
 } from "../site/js/bec.js";
 import {
   renderDialoguePractice,
+  renderDialogueSpeak,
   renderDictationHistory,
   renderDictationThemeList,
   renderDictationThemes,
 } from "../site/js/dictation-page.js";
+import { readerWordDetail } from "../site/js/speak.js";
 import { mergePracticeCache, parsePracticeCache, serializePracticeCache } from "../site/js/cache.js";
 import { filterDictationHistory, normalizeDictationAttempts } from "../site/js/dictation.js";
 
@@ -50,6 +52,69 @@ test("every BEC word has an English definition and a dialogue example", () => {
     assert.doesNotMatch(word.definition, /[\u4e00-\u9fff]/, word.source);
     assert.ok(word.example, word.source);
   }
+});
+
+test("every BEC word has an Oxford-style detail, synonyms, and antonyms", () => {
+  const details = [];
+  for (const word of bec.words) {
+    const detail = String(word.definitionDetail || "").trim();
+    const count = detail.split(/\s+/).filter(Boolean).length;
+    assert.ok(detail, word.source);
+    assert.notEqual(detail, word.definition, word.source);
+    assert.doesNotMatch(detail, /[\u4e00-\u9fff]/, word.source);
+    assert.ok(count >= 8 && count <= 30, `${word.source}: ${count} words`);
+    details.push(detail);
+
+    assert.equal(Array.isArray(word.synonyms), true, word.source);
+    assert.ok(word.synonyms.length >= 1 && word.synonyms.length <= 3, word.source);
+    for (const item of word.synonyms) {
+      assert.equal(typeof item, "string");
+      assert.ok(item.trim(), word.source);
+      assert.doesNotMatch(item, /[\u4e00-\u9fff]/, word.source);
+      assert.notEqual(item.toLowerCase(), word.word.toLowerCase(), word.source);
+    }
+
+    assert.equal(Array.isArray(word.antonyms), true, word.source);
+    assert.ok(word.antonyms.length >= 1 && word.antonyms.length <= 3, word.source);
+    for (const item of word.antonyms) {
+      assert.equal(typeof item, "string");
+      assert.ok(item.trim(), word.source);
+      assert.doesNotMatch(item, /[\u4e00-\u9fff]/, word.source);
+    }
+    if (word.antonyms.includes("none")) {
+      assert.deepEqual(word.antonyms, ["none"], word.source);
+    }
+  }
+  assert.equal(new Set(details).size, details.length);
+});
+
+test("a BEC Speak word popup shows the Oxford detail, synonyms, antonyms, example, and pronunciation", () => {
+  const word = bec.words.find((item) => item.source === "make redundant") || bec.words[0];
+  const html = renderDialogueSpeak({
+    pack: packForDialogue(bec.dialogues, "002"),
+    words: bec.words,
+    wordDialogHtml: readerWordDetail(
+      "",
+      word.definitionDetail,
+      word.synonyms,
+      word.antonyms,
+      word.example,
+      `<button type="button" class="icon-btn" data-action="play-example" data-id="${word.id}" aria-label="Play example">play</button>`,
+    ),
+  });
+  const detail = html.indexOf(word.definitionDetail);
+  const synonyms = html.indexOf("Synonyms");
+  const antonyms = html.indexOf("Antonyms");
+  const example = html.indexOf(word.example);
+  const pronunciation = html.indexOf("play-example");
+  assert.ok(detail >= 0 && synonyms > detail && antonyms > synonyms && example > antonyms && pronunciation > example);
+  assert.match(html, /Synonyms/);
+  assert.match(html, /Antonyms/);
+  const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
+  const playExample = app.slice(app.indexOf('if (action === "play-example")'), app.indexOf('if (action === "play-dialogue-line")'));
+  assert.match(playExample, /state\.bec\.words\.find/);
+  assert.match(app, /audio\/bec\/examples/);
+  assert.match(app, /word\.definitionDetail/);
 });
 
 test("practiced progress counts only finished dictation dialogues", () => {

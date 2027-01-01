@@ -196,9 +196,10 @@ async function loadJson(path) {
   }
 }
 
-function audioUrl(kind, id) {
+function audioUrl(kind, id, pack = "") {
   const voice = state.settings.voice === "emma" ? "emma" : "andrew";
   if (kind === "word") return `./audio/${voice}/words/${id}.mp3`;
+  if (pack === "bec") return `./audio/bec/examples/${voice}/${id}.mp3`;
   return `./audio/${voice}/examples/${id}.mp3`;
 }
 
@@ -1101,6 +1102,8 @@ function readerWordBySource(source) {
 
 function speakWordDialogHtml(word) {
   if (!word) return "";
+  const becWord = becWordBySource(state.bec?.words, word.source || word.word);
+  const picture = becWord && becWord.id === word.id ? "" : pictogramSvg(word.source || word.word);
   return `
     <div class="dialog-backdrop" id="speak-word-dialog">
       <div class="dialog card" role="dialog" aria-modal="true" aria-labelledby="speak-word-title">
@@ -1111,7 +1114,7 @@ function speakWordDialogHtml(word) {
         ${
           word.definitionDetail
             ? readerWordDetail(
-                pictogramSvg(word.source || word.word),
+                picture,
                 escapeHtml(word.definitionDetail),
                 (word.synonyms || []).map((item) => escapeHtml(item)),
                 (word.antonyms || []).map((item) => escapeHtml(item)),
@@ -1119,7 +1122,7 @@ function speakWordDialogHtml(word) {
                 `<button type="button" class="icon-btn" data-action="play-example" data-id="${escapeHtml(word.id)}" aria-label="Play example">${speakerIcon()}</button>`,
               )
             : speakWordDetail(
-                pictogramSvg(word.source || word.word),
+                picture,
                 escapeHtml(word.definition),
                 escapeHtml(word.example),
               )
@@ -2641,10 +2644,14 @@ document.addEventListener("click", async (event) => {
     return;
   }
   if (action === "play-example") {
-    const word =
-      state.words.find((item) => item.id === control.dataset.id) ||
-      state.readerWords.find((item) => item.id === control.dataset.id);
-    if (word) playClip(audioUrl("example", word.id), word.example);
+    const becWord = state.bec.words.find((item) => item.id === control.dataset.id);
+    const onBecSpeak = route()[0] === "dictation" && route()[2] === "speak";
+    const word = onBecSpeak
+      ? becWord
+      : state.words.find((item) => item.id === control.dataset.id) ||
+        state.readerWords.find((item) => item.id === control.dataset.id) ||
+        becWord;
+    if (word) playClip(audioUrl("example", word.id, word === becWord ? "bec" : ""), word.example);
     return;
   }
   if (action === "play-dialogue-line") {
