@@ -717,6 +717,70 @@ export function validateDictation(userInput, targetText) {
   return { correct, words };
 }
 
+function userWordSpans(text) {
+  const source = String(text || "");
+  const spans = [];
+  const pattern = /\S+/g;
+  let match = pattern.exec(source);
+  while (match) {
+    spans.push({ text: match[0], start: match.index });
+    match = pattern.exec(source);
+  }
+  return spans;
+}
+
+export function firstDictationErrorCaret(userInput, targetText) {
+  const checked = validateDictation(userInput, targetText);
+  if (checked.correct) return null;
+
+  const targetWords = String(targetText || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const spans = userWordSpans(userInput);
+  let targetIndex = 0;
+  let userIndex = 0;
+
+  while (targetIndex < targetWords.length) {
+    const targetWord = targetWords[targetIndex];
+    const span = spans[userIndex];
+    if (!span) return String(userInput || "").length;
+
+    const cleanTarget = cleanText(targetWord);
+    const cleanUser = cleanText(span.text);
+    if (cleanTarget === cleanUser) {
+      targetIndex += 1;
+      userIndex += 1;
+      continue;
+    }
+
+    const nextTarget = targetWords[targetIndex + 1];
+    const twoWordBlock = nextTarget ? `${targetWord} ${nextTarget}` : "";
+    if (nextTarget && wordsMatch(twoWordBlock, span.text)) {
+      targetIndex += 2;
+      userIndex += 1;
+      continue;
+    }
+
+    if (!wordsMatch(targetWord, span.text)) {
+      const nextSpan = spans[userIndex + 1];
+      const expansionMatch =
+        nextSpan !== undefined && toCanonical(cleanText(`${span.text} ${nextSpan.text}`)) === toCanonical(cleanTarget);
+      if (expansionMatch) {
+        targetIndex += 1;
+        userIndex += 2;
+        continue;
+      }
+      return span.start;
+    }
+
+    targetIndex += 1;
+    userIndex += 1;
+  }
+
+  return spans[userIndex] ? spans[userIndex].start : String(userInput || "").length;
+}
+
 function normalizeHint(value) {
   return String(value || "")
     .replace(/[^a-zA-Z]/g, "")

@@ -43,6 +43,7 @@ import {
   formatClock,
   isMacPlatform,
   isReplayShortcut,
+  firstDictationErrorCaret,
   packForDictationDate,
   resolveDictationDate,
   completedDictationDates,
@@ -1578,7 +1579,12 @@ async function renderDictation(requestedDate, showResult = false) {
   main.innerHTML = renderDictationPractice({ pack, session, calendarHtml });
   bindDictationPlayer(pack, autoPlay);
   if (!session.correct && !session.skipped) {
-    document.querySelector("#dictation-input")?.focus();
+    const input = document.querySelector("#dictation-input");
+    input?.focus();
+    if (session.showValidation && input) {
+      const caret = firstDictationErrorCaret(session.input, pack.lines[session.index].text);
+      if (caret !== null) input.setSelectionRange(caret, caret);
+    }
   }
 }
 

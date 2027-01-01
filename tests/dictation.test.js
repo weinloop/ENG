@@ -13,6 +13,7 @@ import {
   parseEnglishNumber,
   resolveDictationDate,
   dictationAutoPlayOnRender,
+  firstDictationErrorCaret,
   startDictationLoop,
   toCanonical,
   validateDictation,
@@ -43,6 +44,14 @@ test("an English number matches the same digit", () => {
   assert.equal(parseEnglishNumber("twelve"), 12);
   const result = validateDictation("The meeting starts at 12.", "The meeting starts at twelve.");
   assert.equal(result.correct, true);
+});
+
+test("Enter after a wrong answer places the caret on the first wrong word", () => {
+  const input = "The train leave at six.";
+  assert.equal(firstDictationErrorCaret(input, "The train leaves at six."), input.indexOf("leave"));
+  assert.equal(firstDictationErrorCaret("The train", "The train leaves at six."), "The train".length);
+  assert.equal(firstDictationErrorCaret("The train leaves at six now.", "The train leaves at six."), "The train leaves at six ".length);
+  assert.equal(firstDictationErrorCaret("The train leaves at six.", "The train leaves at six."), null);
 });
 
 test("a wrong word marks the first wrong letter", () => {
