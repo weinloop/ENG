@@ -14,6 +14,7 @@ ENTRY_FILES = [
     ROOT / "scripts" / "b2_entries_2.json",
     ROOT / "scripts" / "b2_entries_3.json",
     ROOT / "scripts" / "b2_entries_4.json",
+    ROOT / "scripts" / "b2_entries_5.json",
 ]
 OUT = ROOT / "site" / "content" / "words.json"
 
@@ -68,7 +69,7 @@ def main() -> None:
         )
 
     payload = {
-        "version": "2026-12-31.2",
+        "version": "2027-01-01.2",
         "topicId": "b2-vocabulary",
         "words": words,
     }

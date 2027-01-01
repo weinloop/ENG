@@ -1,6 +1,72 @@
 {
-  "version": "2027-01-01.1",
+  "version": "2027-01-01.2",
   "packs": [
+    {
+      "date": "2027-01-01",
+      "title": "Daily dialogue",
+      "words": [
+        "rival",
+        "frost",
+        "insulate",
+        "ravage",
+        "transit",
+        "cucumber",
+        "blot",
+        "innumerable",
+        "naval",
+        "historic"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "A rival firm may ravage our launch if we wait.",
+          "gloss": "A competing company may badly damage our release if we wait."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Please insulate the cables before the frost arrives.",
+          "gloss": "Please cover the cables so the cold ice cannot harm them."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The transit delay left innumerable tickets in the queue.",
+          "gloss": "The bus and train delay left too many tickets to count."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Blot that leak on the rack before it spreads.",
+          "gloss": "Dry that leak on the rack with paper before it spreads."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Keep the cucumber off the server desk.",
+          "gloss": "Keep the green vegetable away from the computer desk."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "The naval office sent a historic file for review.",
+          "gloss": "The navy office sent an important old file for us to check."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will check the file and send a short note.",
+          "gloss": "I will review the file and send a short note."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will stay by the phone.",
+          "gloss": "Good. I will stay near the phone."
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "title": "Daily dialogue",

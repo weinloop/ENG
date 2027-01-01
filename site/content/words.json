@@ -1,7 +1,188 @@
 {
-  "version": "2027-01-01.1",
+  "version": "2027-01-01.2",
   "topicId": "b2-vocabulary",
   "words": [
+    {
+      "id": "rival",
+      "word": "rival",
+      "source": "rival",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a person or company that competes with you",
+      "example": "Our rival launched a similar product last week.",
+      "exampleMeaning": "In this sentence, rival means: a person or company that competes with you.",
+      "definitionDetail": "a person, team, or company that competes with you for the same customers, prize, or success",
+      "synonyms": [
+        "competitor",
+        "opponent"
+      ],
+      "antonyms": [
+        "ally",
+        "partner"
+      ]
+    },
+    {
+      "id": "frost",
+      "word": "frost",
+      "source": "frost",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a thin white coat of ice on cold ground",
+      "example": "The morning frost covered the office windows.",
+      "exampleMeaning": "In this sentence, frost means: a thin white coat of ice on cold ground.",
+      "definitionDetail": "a thin white layer of ice that forms on the ground, plants, or windows when the air is very cold",
+      "synonyms": [
+        "ice",
+        "freeze"
+      ],
+      "antonyms": [
+        "none"
+      ]
+    },
+    {
+      "id": "insulate",
+      "word": "insulate",
+      "source": "insulate",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to cover pipes or walls to keep heat in",
+      "example": "We need to insulate the server room before winter.",
+      "exampleMeaning": "In this sentence, insulate means: to cover pipes or walls to keep heat in.",
+      "definitionDetail": "to cover something with a special material so that heat, cold, electricity, or sound cannot pass through easily",
+      "synonyms": [
+        "protect",
+        "shield"
+      ],
+      "antonyms": [
+        "expose"
+      ]
+    },
+    {
+      "id": "ravage",
+      "word": "ravage",
+      "source": "ravage",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to ruin a place with great force",
+      "example": "A flood could ravage the backup site overnight.",
+      "exampleMeaning": "In this sentence, ravage means: to ruin a place with great force.",
+      "definitionDetail": "to damage a place very badly and leave it ruined, often by flood, fire, war, or disease",
+      "synonyms": [
+        "destroy",
+        "devastate"
+      ],
+      "antonyms": [
+        "restore",
+        "repair"
+      ]
+    },
+    {
+      "id": "transit",
+      "word": "transit",
+      "source": "transit",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "city buses and trains, or travel between places",
+      "example": "The staff used public transit to reach the office.",
+      "exampleMeaning": "In this sentence, transit means: city buses and trains, or travel between places.",
+      "definitionDetail": "the movement of people or goods from one place to another, or a city's system of buses and trains",
+      "synonyms": [
+        "transport",
+        "passage"
+      ],
+      "antonyms": [
+        "none"
+      ]
+    },
+    {
+      "id": "cucumber",
+      "word": "cucumber",
+      "source": "cucumber",
+      "level": "B2",
+      "partOfSpeech": "noun",
+      "definition": "a long green vegetable with watery flesh",
+      "example": "She sliced a cucumber for the team lunch.",
+      "exampleMeaning": "In this sentence, cucumber means: a long green vegetable with watery flesh.",
+      "definitionDetail": "a long green vegetable with firm watery flesh, often sliced and eaten raw in salads",
+      "synonyms": [
+        "garden vegetable"
+      ],
+      "antonyms": [
+        "none"
+      ]
+    },
+    {
+      "id": "blot",
+      "word": "blot",
+      "source": "blot",
+      "level": "B2",
+      "partOfSpeech": "verb",
+      "definition": "to dry wet ink by pressing paper on it",
+      "example": "Please blot the wet ink before you file the note.",
+      "exampleMeaning": "In this sentence, blot means: to dry wet ink by pressing paper on it.",
+      "definitionDetail": "to dry wet ink or liquid by pressing soft paper or cloth onto the surface",
+      "synonyms": [
+        "dry",
+        "soak up"
+      ],
+      "antonyms": [
+        "none"
+      ]
+    },
+    {
+      "id": "innumerable",
+      "word": "innumerable",
+      "source": "innumerable",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "too many to be counted",
+      "example": "We got innumerable tickets after the outage.",
+      "exampleMeaning": "In this sentence, innumerable means: too many to be counted.",
+      "definitionDetail": "too many to be counted, or so many that it is impossible to give an exact number",
+      "synonyms": [
+        "countless",
+        "numerous"
+      ],
+      "antonyms": [
+        "few"
+      ]
+    },
+    {
+      "id": "naval",
+      "word": "naval",
+      "source": "naval",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "belonging to a country's navy",
+      "example": "The naval office asked us to test the radio.",
+      "exampleMeaning": "In this sentence, naval means: belonging to a country's navy.",
+      "definitionDetail": "connected with a country's navy, its warships, and the sailors who serve on them",
+      "synonyms": [
+        "navy",
+        "marine"
+      ],
+      "antonyms": [
+        "none"
+      ]
+    },
+    {
+      "id": "historic",
+      "word": "historic",
+      "source": "historic",
+      "level": "B2",
+      "partOfSpeech": "adjective",
+      "definition": "important in the history of a place",
+      "example": "This launch is a historic day for the team.",
+      "exampleMeaning": "In this sentence, historic means: important in the history of a place.",
+      "definitionDetail": "important in history, or famous because of events that happened there in the past",
+      "synonyms": [
+        "famous",
+        "momentous"
+      ],
+      "antonyms": [
+        "unimportant"
+      ]
+    },
     {
       "id": "hitchhike",
       "word": "hitchhike",

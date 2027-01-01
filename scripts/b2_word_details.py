@@ -1,6 +1,56 @@
 """Oxford-style details, synonyms, and antonyms for the B2 Speak word list."""
 
 DETAILS = {
+    "rival": {
+        "definitionDetail": "a person, team, or company that competes with you for the same customers, prize, or success",
+        "synonyms": ["competitor", "opponent"],
+        "antonyms": ["ally", "partner"],
+    },
+    "frost": {
+        "definitionDetail": "a thin white layer of ice that forms on the ground, plants, or windows when the air is very cold",
+        "synonyms": ["ice", "freeze"],
+        "antonyms": ["none"],
+    },
+    "insulate": {
+        "definitionDetail": "to cover something with a special material so that heat, cold, electricity, or sound cannot pass through easily",
+        "synonyms": ["protect", "shield"],
+        "antonyms": ["expose"],
+    },
+    "ravage": {
+        "definitionDetail": "to damage a place very badly and leave it ruined, often by flood, fire, war, or disease",
+        "synonyms": ["destroy", "devastate"],
+        "antonyms": ["restore", "repair"],
+    },
+    "transit": {
+        "definitionDetail": "the movement of people or goods from one place to another, or a city's system of buses and trains",
+        "synonyms": ["transport", "passage"],
+        "antonyms": ["none"],
+    },
+    "cucumber": {
+        "definitionDetail": "a long green vegetable with firm watery flesh, often sliced and eaten raw in salads",
+        "synonyms": ["garden vegetable"],
+        "antonyms": ["none"],
+    },
+    "blot": {
+        "definitionDetail": "to dry wet ink or liquid by pressing soft paper or cloth onto the surface",
+        "synonyms": ["dry", "soak up"],
+        "antonyms": ["none"],
+    },
+    "innumerable": {
+        "definitionDetail": "too many to be counted, or so many that it is impossible to give an exact number",
+        "synonyms": ["countless", "numerous"],
+        "antonyms": ["few"],
+    },
+    "naval": {
+        "definitionDetail": "connected with a country's navy, its warships, and the sailors who serve on them",
+        "synonyms": ["navy", "marine"],
+        "antonyms": ["none"],
+    },
+    "historic": {
+        "definitionDetail": "important in history, or famous because of events that happened there in the past",
+        "synonyms": ["famous", "momentous"],
+        "antonyms": ["unimportant"],
+    },
     "bewilder": {
         "definitionDetail": "to confuse someone so completely that they cannot think clearly or understand what is happening",
         "synonyms": ["confuse", "puzzle", "baffle"],

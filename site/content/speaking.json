@@ -1,6 +1,30 @@
 {
-  "version": "2026-12-31.3",
+  "version": "2027-01-01.1",
   "packs": [
+    {
+      "date": "2027-01-01",
+      "words": [
+        "rival",
+        "frost",
+        "insulate",
+        "ravage",
+        "transit",
+        "cucumber",
+        "blot",
+        "innumerable",
+        "naval",
+        "historic"
+      ],
+      "sentences": [
+        "A rival firm may ravage the launch this week.",
+        "Please insulate the cables before the frost arrives.",
+        "The transit delay left innumerable tickets in the queue.",
+        "Blot the leak, and keep the cucumber off the rack.",
+        "The naval office sent a historic file for review."
+      ],
+      "passage": "A rival firm may ravage our launch if frost hits the transit line. Please insulate the cables and blot any leak on the rack. The naval office sent innumerable historic files. I left a cucumber on the desk and will check the logs.",
+      "passageWords": 43
+    },
     {
       "date": "2026-12-31",
       "words": [

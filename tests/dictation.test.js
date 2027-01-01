@@ -79,7 +79,8 @@ test("every dated word group has a two-person dialogue that uses that day's word
 test("the dictation page opens the requested date, then today, then the newest date", () => {
   const dates = dictationDates(dictation.packs);
   assert.equal(resolveDictationDate("2026-12-29", dates, "2026-12-30"), "2026-12-29");
-  assert.equal(resolveDictationDate("", dates, "2027-01-01"), "2026-12-31");
+  assert.equal(resolveDictationDate("", dates, "2027-01-01"), "2027-01-01");
+  assert.equal(resolveDictationDate("", dates, "2027-01-02"), "2027-01-01");
 });
 
 test("proper-noun hints ignore ordinary words and can be clicked away", () => {

@@ -10,6 +10,16 @@ SCHEDULE = ROOT / "site" / "content" / "schedule.json"
 OUT = ROOT / "site" / "content" / "speaking.json"
 
 PACKS = {
+    "2027-01-01": {
+        "sentences": [
+            "A rival firm may ravage the launch this week.",
+            "Please insulate the cables before the frost arrives.",
+            "The transit delay left innumerable tickets in the queue.",
+            "Blot the leak, and keep the cucumber off the rack.",
+            "The naval office sent a historic file for review.",
+        ],
+        "passage": "A rival firm may ravage our launch if frost hits the transit line. Please insulate the cables and blot any leak on the rack. The naval office sent innumerable historic files. I left a cucumber on the desk and will check the logs.",
+    },
     "2026-12-31": {
         "sentences": [
             "They had to hitchhike after the last bus left.",
@@ -589,7 +599,7 @@ def build_payload() -> dict:
                 "passageWords": count,
             }
         )
-    return {"version": "2026-12-31.3", "packs": packs}
+    return {"version": "2027-01-01.1", "packs": packs}
 
 
 if __name__ == "__main__":

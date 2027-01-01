@@ -12,6 +12,16 @@ OUT = ROOT / "site" / "content" / "dictation.json"
 
 # Each line is (speaker, text, gloss). Speakers alternate Andrew and Emma.
 PACKS = {
+    "2027-01-01": [
+        ("andrew", "A rival firm may ravage our launch if we wait.", "A competing company may badly damage our release if we wait."),
+        ("emma", "Please insulate the cables before the frost arrives.", "Please cover the cables so the cold ice cannot harm them."),
+        ("andrew", "The transit delay left innumerable tickets in the queue.", "The bus and train delay left too many tickets to count."),
+        ("emma", "Blot that leak on the rack before it spreads.", "Dry that leak on the rack with paper before it spreads."),
+        ("andrew", "Keep the cucumber off the server desk.", "Keep the green vegetable away from the computer desk."),
+        ("emma", "The naval office sent a historic file for review.", "The navy office sent an important old file for us to check."),
+        ("andrew", "I will check the file and send a short note.", "I will review the file and send a short note."),
+        ("emma", "Good. I will stay by the phone.", "Good. I will stay near the phone."),
+    ],
     "2026-12-31": [
         ("andrew", "The failed deploy can bewilder a new engineer.", "A failed release can completely confuse someone new."),
         ("emma", "Do not let a pathetic excuse depress the team.", "A weak excuse can make the team feel very sad."),
@@ -590,7 +600,7 @@ def build_payload() -> dict:
                 ],
             }
         )
-    return {"version": "2027-01-01.1", "packs": packs}
+    return {"version": "2027-01-01.2", "packs": packs}
 
 
 def main() -> None:

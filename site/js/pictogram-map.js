@@ -1,4 +1,13 @@
 export const PICTOGRAM_MAP = {
+  rival: ["person", "target"],
+  frost: ["thermometer", "drop"],
+  insulate: ["box", "cloth"],
+  ravage: ["crack", "warn"],
+  cucumber: ["plant", "food"],
+  blot: ["document", "drop"],
+  innumerable: ["grid", "star"],
+  naval: ["boat", "flag"],
+  historic: ["book", "clock"],
   hitchhike: ["car", "person"],
   bewilder: ["person", "question"],
   pathetic: ["person", "sad"],

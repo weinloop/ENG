@@ -11,7 +11,7 @@ WORDS_PATH = ROOT / "site/content/words.json"
 NORTH_HARBOUR_PATH = ROOT / "site/content/north-harbour.json"
 
 # B2 senses that differ from the North Harbour travel meanings.
-SENSE_OVERRIDES = {"crash", "look-round", "rescue", "paddle", "artery"}
+SENSE_OVERRIDES = {"crash", "look-round", "rescue", "paddle", "artery", "transit"}
 
 
 def word_count(text):
@@ -70,7 +70,7 @@ def main():
                 seen[detail] = word["source"]
         raise SystemExit("Duplicate details:\n" + "\n".join(dupes))
 
-    payload["version"] = "2027-01-01.1"
+    payload["version"] = "2027-01-01.2"
     WORDS_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
     print(f"Updated {len(payload['words'])} words")
 

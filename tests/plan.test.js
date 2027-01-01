@@ -61,22 +61,39 @@ test("31 December plan follows the six review groups", () => {
   assert.equal(plan.reviewCount, 50);
 });
 
+test("1 January plan uses the new ten words and yesterday's group", () => {
+  const plan = buildDailyPlan(schedule.groups, "2027-01-01");
+  assert.deepEqual(plan.slots[0].words, [
+    "rival",
+    "frost",
+    "insulate",
+    "ravage",
+    "transit",
+    "cucumber",
+    "blot",
+    "innumerable",
+    "naval",
+    "historic",
+  ]);
+  assert.equal(plan.slots[1].date, "2026-12-31");
+});
+
 test("a newly added day becomes the next day's new words and yesterday review", () => {
   const groups = mergeSchedule(schedule.groups, [
     {
-      date: "2027-01-01",
+      date: "2027-01-02",
       words: ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet"],
     },
   ]);
-  const today = buildDailyPlan(groups, "2027-01-01");
-  const tomorrow = buildDailyPlan(groups, "2027-01-02");
-  assert.equal(today.slots[0].date, "2027-01-01");
+  const today = buildDailyPlan(groups, "2027-01-02");
+  const tomorrow = buildDailyPlan(groups, "2027-01-03");
+  assert.equal(today.slots[0].date, "2027-01-02");
   assert.deepEqual(today.slots[0].words.slice(0, 2), ["alpha", "bravo"]);
-  assert.equal(today.slots[1].date, "2026-12-31");
+  assert.equal(today.slots[1].date, "2027-01-01");
   assert.equal(tomorrow.slots[0].missing, true);
-  assert.equal(tomorrow.slots[1].date, "2027-01-01");
-  assert.equal(tomorrow.slots[2].date, "2026-12-30");
-  assert.equal(tomorrow.slots[5].date, "2026-12-12");
+  assert.equal(tomorrow.slots[1].date, "2027-01-02");
+  assert.equal(tomorrow.slots[2].date, "2026-12-31");
+  assert.equal(tomorrow.slots[5].date, "2026-12-11");
 });
 
 test("older groups rotate forward by one group each day", () => {

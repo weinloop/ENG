@@ -1,3 +1,13 @@
+- rival
+- frost
+- insulate
+- ravage
+- transit
+- cucumber
+- blot
+- innumerable
+- naval
+- historic
 - hitchhike
 - bewilder
 - pathetic
