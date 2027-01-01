@@ -47,6 +47,7 @@ import {
   resolveDictationDate,
   completedDictationDates,
   markDictationCompleted,
+  dictationAutoPlayOnRender,
   nextDictationLoop,
   startDictationLoop,
   validateDictation,
@@ -1369,8 +1370,9 @@ function newDictationSession(dateKey, fromRetry = false) {
     loopRemaining: startDictationLoop(state.settings.dictationLoop),
     shortcut: state.settings.dictationShortcut || defaultDictationShortcut(),
     startTime: Date.now(),
-    skipAutoPlay: false,
+    skipAutoPlay: true,
     fromRetry,
+    fromNavigation: true,
     results: [],
     finished: false,
     attempt: null,
@@ -1565,10 +1567,16 @@ async function renderDictation(requestedDate, showResult = false) {
     return;
   }
   const session = state.dictationSession;
-  const autoPlay = !session.skipAutoPlay;
+  const autoPlay = dictationAutoPlayOnRender({
+    fromNavigation: Boolean(session.fromNavigation),
+    skipAutoPlay: session.skipAutoPlay,
+    correct: session.correct,
+    skipped: session.skipped,
+  });
+  session.fromNavigation = false;
   session.skipAutoPlay = false;
   main.innerHTML = renderDictationPractice({ pack, session, calendarHtml });
-  bindDictationPlayer(pack, autoPlay && !session.correct && !session.skipped);
+  bindDictationPlayer(pack, autoPlay);
   if (!session.correct && !session.skipped) {
     document.querySelector("#dictation-input")?.focus();
   }
@@ -1620,6 +1628,12 @@ async function handleDictationEnter() {
 
 async function render() {
   closeReaderWordDialog();
+  stopSpeakPlayback();
+  stopDictationPlayback();
+  if (state.dictationSession) {
+    state.dictationSession.fromNavigation = true;
+    state.dictationSession.skipAutoPlay = true;
+  }
   applyTheme();
   applyFontScale();
   offlineBanner.hidden = !state.usedCache;

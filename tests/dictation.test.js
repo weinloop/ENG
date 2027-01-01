@@ -12,6 +12,7 @@ import {
   packForDictationDate,
   parseEnglishNumber,
   resolveDictationDate,
+  dictationAutoPlayOnRender,
   startDictationLoop,
   toCanonical,
   validateDictation,
@@ -94,6 +95,13 @@ test("proper-noun hints ignore ordinary words and can be clicked away", () => {
     visible.map((item) => item.name),
     ["London"],
   );
+});
+
+test("entering the dictation page does not autoplay, but Previous and Next still can", () => {
+  assert.equal(dictationAutoPlayOnRender({ fromNavigation: true, skipAutoPlay: false }), false);
+  assert.equal(dictationAutoPlayOnRender({ fromNavigation: false, skipAutoPlay: false }), true);
+  assert.equal(dictationAutoPlayOnRender({ fromNavigation: false, skipAutoPlay: true }), false);
+  assert.equal(dictationAutoPlayOnRender({ fromNavigation: false, skipAutoPlay: false, correct: true }), false);
 });
 
 test("starting a sentence keeps the selected loop times", () => {

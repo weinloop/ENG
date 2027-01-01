@@ -816,6 +816,11 @@ export function replayShortcutOptions(isMac) {
       ];
 }
 
+export function dictationAutoPlayOnRender({ fromNavigation = false, skipAutoPlay = false, correct = false, skipped = false } = {}) {
+  if (fromNavigation || skipAutoPlay || correct || skipped) return false;
+  return true;
+}
+
 export function startDictationLoop(loopCount) {
   const count = Number(loopCount);
   if (!Number.isFinite(count)) return 1;
