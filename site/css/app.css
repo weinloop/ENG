@@ -669,6 +669,144 @@ textarea {
   padding: 10px 16px;
 }
 
+.dictation-player,
+.dictation-hints,
+.dictation-result-stat {
+  margin: 16px 0;
+}
+
+.dictation-meta,
+.dictation-controls,
+.dictation-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.dictation-meta {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dictation-meta label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dictation-controls {
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.dictation-play {
+  min-width: 88px;
+}
+
+.dictation-progress {
+  height: 8px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.dictation-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.dictation-input,
+.dictation-answer {
+  width: 100%;
+  min-height: 2.6em;
+  padding: 12px 4px;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  resize: none;
+}
+
+.dictation-diff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+.dictation-wrong {
+  color: var(--accent);
+}
+
+.dictation-hidden {
+  opacity: 0.45;
+}
+
+.dictation-error {
+  border-bottom: 2px solid var(--warn);
+}
+
+.dictation-gloss {
+  margin-top: 16px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 1.1rem;
+}
+
+.dictation-result-stat {
+  text-align: center;
+}
+
+.dictation-result-stat strong {
+  display: block;
+  font-size: 1.8rem;
+}
+
+.dictation-review-item + .dictation-review-item {
+  border-top: 1px solid var(--line);
+}
+
+.dictation-review-toggle {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+
+.dictation-review-toggle .ok {
+  color: var(--ok);
+}
+
+.dictation-review-toggle .bad,
+.dictation-user {
+  color: var(--warn);
+}
+
+.dictation-user {
+  text-decoration: line-through;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
 .quiz-actions,
 .quiz-result-actions,
 .dialog-actions {
@@ -917,9 +1055,21 @@ textarea {
 
 .speak-word-detail .definition,
 .speak-word-detail .speak-example,
-.speak-word-detail .word-relations {
+.speak-word-detail .word-relations,
+.speak-word-detail .speak-example-row {
   margin: 0;
   max-width: 36ch;
+}
+
+.speak-example-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.speak-example-row .speak-example {
+  margin: 0;
 }
 
 .speak-word-detail .word-relations {

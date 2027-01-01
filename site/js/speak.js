@@ -147,10 +147,13 @@ export function speakWordDetail(svg, definition, example) {
   `;
 }
 
-export function readerWordDetail(svg, definitionDetail, synonyms, antonyms, example) {
+export function readerWordDetail(svg, definitionDetail, synonyms, antonyms, example, pronunciation = "") {
   const picture = svg ? `<div class="word-pictogram-wrap">${svg}</div>` : "";
   const synonymText = (synonyms || []).join(", ");
   const antonymText = (antonyms || []).join(", ");
+  const exampleBlock = pronunciation
+    ? `<div class="speak-example-row"><p class="speak-example">${example}</p>${pronunciation}</div>`
+    : `<p class="speak-example">${example}</p>`;
   return `
     <div class="speak-word-detail">
       ${picture}
@@ -158,7 +161,7 @@ export function readerWordDetail(svg, definitionDetail, synonyms, antonyms, exam
       <p class="word-relations"><span class="relation-label">Synonyms</span> ${synonymText}</p>
       <p class="word-relations"><span class="relation-label">Antonyms</span> ${antonymText}</p>
       <p class="speak-gap" aria-hidden="true"></p>
-      <p class="speak-example">${example}</p>
+      ${exampleBlock}
     </div>
   `;
 }

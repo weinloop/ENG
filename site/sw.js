@@ -1,5 +1,5 @@
-const APP_VERSION = "2026-12-31.10";
-const AUDIO_LIMIT = 240;
+const APP_VERSION = "2027-01-01.7";
+const AUDIO_LIMIT = 900;
 const SHELL_CACHE = `english-practice-shell-${APP_VERSION}`;
 const CONTENT_CACHE = `english-practice-content-${APP_VERSION}`;
 const AUDIO_CACHE = `english-practice-audio-${APP_VERSION}`;
@@ -22,12 +22,15 @@ const SHELL = [
   "./js/marks.js",
   "./js/meaning.js",
   "./js/speak.js",
+  "./js/dictation.js",
+  "./js/dictation-page.js",
   "./js/pictogram.js",
   "./js/pictogram-map.js",
   "./content/words.json",
   "./content/vocabulary.json",
   "./content/schedule.json",
   "./content/speaking.json",
+  "./content/dictation.json",
   "./content/story.html",
   "./content/runway.html",
   "./content/eval-set.html",
@@ -77,6 +80,72 @@ async function trimAudioCache() {
   await Promise.all(keys.slice(0, keys.length - AUDIO_LIMIT).map((request) => cache.delete(request)));
 }
 
+function parseByteRange(rangeHeader, size) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader || "");
+  if (!match || size <= 0) return null;
+  const hasStart = match[1] !== "";
+  const hasEnd = match[2] !== "";
+  if (!hasStart && !hasEnd) return null;
+  let start;
+  let end;
+  if (!hasStart) {
+    const suffix = Number(match[2]);
+    if (!Number.isFinite(suffix) || suffix <= 0) return { unsatisfiable: true };
+    start = Math.max(size - suffix, 0);
+    end = size - 1;
+  } else {
+    start = Number(match[1]);
+    end = hasEnd ? Number(match[2]) : size - 1;
+    if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
+    if (end >= size) end = size - 1;
+  }
+  if (start >= size || start > end) return { unsatisfiable: true };
+  return { start, end };
+}
+
+async function cachedAudio(request) {
+  const cache = await caches.open(AUDIO_CACHE);
+  const key = new Request(request.url);
+  const cached = await cache.match(key);
+  if (cached) return cached;
+  const response = await fetch(key);
+  if (response.ok) {
+    await cache.put(key, response.clone());
+    await trimAudioCache();
+  }
+  return response;
+}
+
+async function audioResponse(request) {
+  const response = await cachedAudio(request);
+  const rangeHeader = request.headers.get("range");
+  if (!rangeHeader || !response.ok) return response;
+  const buffer = await response.clone().arrayBuffer();
+  const size = buffer.byteLength;
+  const range = parseByteRange(rangeHeader, size);
+  if (!range) return response;
+  if (range.unsatisfiable) {
+    return new Response(null, {
+      status: 416,
+      headers: {
+        "Content-Range": `bytes */${size}`,
+        "Accept-Ranges": "bytes",
+      },
+    });
+  }
+  const slice = buffer.slice(range.start, range.end + 1);
+  const headers = new Headers(response.headers);
+  headers.set("Content-Type", response.headers.get("Content-Type") || "audio/mpeg");
+  headers.set("Content-Range", `bytes ${range.start}-${range.end}/${size}`);
+  headers.set("Accept-Ranges", "bytes");
+  headers.set("Content-Length", String(slice.byteLength));
+  return new Response(slice, {
+    status: 206,
+    statusText: "Partial Content",
+    headers,
+  });
+}
+
 async function cacheFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
@@ -116,7 +185,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (url.pathname.includes("/audio/")) {
-    event.respondWith(cacheFirst(request, AUDIO_CACHE));
+    event.respondWith(audioResponse(request));
     return;
   }
 

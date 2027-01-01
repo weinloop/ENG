@@ -1,0 +1,3676 @@
+{
+  "version": "2027-01-01.1",
+  "packs": [
+    {
+      "date": "2026-12-31",
+      "title": "Daily dialogue",
+      "words": [
+        "hitchhike",
+        "bewilder",
+        "pathetic",
+        "depress",
+        "inject",
+        "barren",
+        "modest",
+        "glide",
+        "miserable",
+        "malice"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The failed deploy can bewilder a new engineer.",
+          "gloss": "A failed release can completely confuse someone new."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Do not let a pathetic excuse depress the team.",
+          "gloss": "A weak excuse can make the team feel very sad."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Please inject the logs into the ticket before noon.",
+          "gloss": "Put the log details into the ticket before noon."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The dashboard looked barren, then the graph began to glide back.",
+          "gloss": "The screen looked empty, then the line moved smoothly back."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The night shift felt miserable, but there was no malice.",
+          "gloss": "The night team felt unhappy, but nobody meant harm."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Keep the reply modest and stick to the facts.",
+          "gloss": "Keep the answer small and only use the facts."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Two of us had to hitchhike after the last train.",
+          "gloss": "Two people had to get free rides after the last train."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will write the note now, and you can check it.",
+          "gloss": "I will write the note, and you can review it."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Daily dialogue",
+      "words": [
+        "ransom",
+        "monetary",
+        "audit",
+        "elevate",
+        "wrap",
+        "liable",
+        "in time",
+        "chaos",
+        "set out",
+        "authority"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "We set out early to avoid the morning chaos.",
+          "gloss": "We left early so the morning rush would not stop us."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Only the duty manager had the authority to elevate the incident.",
+          "gloss": "Only that manager could raise the incident to a higher level."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The audit found a real monetary loss after the delay.",
+          "gloss": "The official check found a real money loss."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "We were still liable for the late delivery.",
+          "gloss": "We were still responsible for the late delivery."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Please wrap the notes and send them in time.",
+          "gloss": "Please finish the notes and send them before the deadline."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Do not agree to pay any ransom for the locked files.",
+          "gloss": "Do not pay money to get the locked files back."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will call legal, and you can wait by the desk.",
+          "gloss": "I will call the legal team, and you can wait here."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "That plan is clear, so let us start now.",
+          "gloss": "The plan is clear, so we can begin now."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Daily dialogue",
+      "words": [
+        "denomination",
+        "cardinal",
+        "recruit",
+        "aspire",
+        "ideal",
+        "be on good terms with sb.",
+        "bargain",
+        "bulk",
+        "come upon",
+        "bring about"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The bulk of the bill came in small denominations.",
+          "gloss": "Most of the bill arrived as small money units."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Then I had to bargain with the supplier.",
+          "gloss": "Then I had to discuss the price with the supplier."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Honesty is a cardinal rule on this team.",
+          "gloss": "Honesty is a main rule for this team."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "A quiet room is ideal for the hiring talk.",
+          "gloss": "A quiet room is the best place for the hiring talk."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "We need to recruit two people who aspire to lead.",
+          "gloss": "We need to hire two people who hope to become leaders."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "We should be on good terms with the supplier first.",
+          "gloss": "We should stay friendly with the supplier first."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "If you come upon a gap, tell me what will bring about a fix.",
+          "gloss": "If you find a gap, tell me what will cause a fix."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will write that down and send it today.",
+          "gloss": "I will note that and send it today."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Daily dialogue",
+      "words": [
+        "staff",
+        "refugee",
+        "warehouse",
+        "perfume",
+        "economic",
+        "doctrine",
+        "substitute",
+        "outright",
+        "withdraw",
+        "quiver"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The staff left the warehouse after the economic news came in.",
+          "gloss": "The workers left the storage building after the money news arrived."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "A refugee family asked the office for help.",
+          "gloss": "A family that fled their country asked the office for help."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "We could not withdraw that offer after we made it.",
+          "gloss": "We could not take that offer back."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The old doctrine said a substitute vendor was enough.",
+          "gloss": "The old rule said a replacement supplier was enough."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "I refused that idea outright.",
+          "gloss": "I refused that idea completely."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "She did not want perfume near the server room.",
+          "gloss": "She did not want scent near the computers."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Her voice began to quiver, so I asked her to sit down.",
+          "gloss": "Her voice began to shake, so I asked her to sit."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "That was kind, and the room is quiet now.",
+          "gloss": "That was kind, and the room is quiet now."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Daily dialogue",
+      "words": [
+        "revive",
+        "web",
+        "Christian",
+        "microbe",
+        "chaste",
+        "complement",
+        "discord",
+        "devour",
+        "series",
+        "pervade"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "We tried to revive the old web page this morning.",
+          "gloss": "We tried to bring the old web page back this morning."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "A Christian volunteer found a microbe warning in the lab feed.",
+          "gloss": "A volunteer found a tiny-organism warning in the lab messages."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Keep the public note chaste and short.",
+          "gloss": "Keep the public note clean and short."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The new tool should complement the old one.",
+          "gloss": "The new tool should complete the old one."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "If discord begins to devour the meeting, stop.",
+          "gloss": "If disagreement starts to use up the meeting, stop."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Do not let that mood pervade the office.",
+          "gloss": "Do not let that mood spread through the office."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "We still have a series of fixes today.",
+          "gloss": "We still have a set of fixes today."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will take the first one after lunch.",
+          "gloss": "I will do the first one after lunch."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Daily dialogue",
+      "words": [
+        "astronomy",
+        "forecast",
+        "proxy",
+        "appliance",
+        "opaque",
+        "disdain",
+        "misdeed",
+        "set on sb.",
+        "synchronize",
+        "opportunity"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The forecast is poor, so the astronomy demo may wait.",
+          "gloss": "The weather report is bad, so the star demo may wait."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "This login is only a proxy for the real account.",
+          "gloss": "This login only stands in for the real account."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The appliance guide is opaque, and I will not hide my disdain.",
+          "gloss": "The machine guide is hard to understand, and I will not hide my dislike."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "One misdeed is not a reason to set on someone.",
+          "gloss": "One bad act is not a reason to attack someone."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Please synchronize the clocks before the call.",
+          "gloss": "Please make the clocks show the same time before the call."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "If we wait, we may lose the opportunity to ship today.",
+          "gloss": "If we wait, we may lose the chance to release today."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will send the new time to the team.",
+          "gloss": "I will send the new time to the team."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will stay by the phone.",
+          "gloss": "Good. I will stay near the phone."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Daily dialogue",
+      "words": [
+        "mandatory",
+        "pesticide",
+        "dreary",
+        "brood",
+        "corpse",
+        "faculty",
+        "shelter",
+        "get somewhere",
+        "deliver",
+        "shell"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The safety talk is mandatory, even on a dreary morning.",
+          "gloss": "The safety talk is required, even on a dull morning."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Keep the pesticide store away from the server shelter.",
+          "gloss": "Keep the insect-poison store away from the computer room."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Do not brood over yesterday's outage.",
+          "gloss": "Do not keep thinking sadly about yesterday's failure."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The faculty wants us to get somewhere before Friday.",
+          "gloss": "The teaching staff wants us to make progress before Friday."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Please deliver the first shell of the report.",
+          "gloss": "Please send the first outer draft of the report."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "The old ticket mentioned a corpse, but we only need the facts.",
+          "gloss": "The old ticket mentioned a dead body, but we only need the facts."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will collect those facts before lunch.",
+          "gloss": "I will gather those facts before lunch."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Thank you. I will book the room.",
+          "gloss": "Thank you. I will reserve the room."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Daily dialogue",
+      "words": [
+        "tinge",
+        "bet",
+        "excursion",
+        "precious",
+        "zeal",
+        "specialize",
+        "corps",
+        "set sth. back",
+        "ridge",
+        "assault"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "There is a tinge of risk, so I would not bet a precious hour on a guess.",
+          "gloss": "There is a small amount of risk, so I would not risk a valuable hour."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Bring zeal, and specialize after the basics are clear.",
+          "gloss": "Bring strong interest, and focus on one area after the basics are clear."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "A late vendor can set the release back by a day.",
+          "gloss": "A late supplier can delay the release by a day."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The support corps waited on the ridge until the assault stopped.",
+          "gloss": "The support group waited on the high ground until the attack stopped."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The client visit felt like a short excursion.",
+          "gloss": "The client visit felt like a short trip."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Then we can return to the office and write the note.",
+          "gloss": "Then we can go back to the office and write the note."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will drive, and you can call the client.",
+          "gloss": "I will drive, and you can call the client."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "That works. Let us leave in ten minutes.",
+          "gloss": "That works. Let us leave in ten minutes."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Daily dialogue",
+      "words": [
+        "fling",
+        "bolt",
+        "degenerate",
+        "mackintosh",
+        "differentiate",
+        "stroke",
+        "collide",
+        "naive",
+        "swallow",
+        "turmoil"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Do not fling the laptop onto the desk.",
+          "gloss": "Do not throw the laptop onto the desk."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Please bolt the server-room door before you leave.",
+          "gloss": "Please lock the server-room door before you leave."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "If the service starts to degenerate, call me.",
+          "gloss": "If the service starts to get worse, call me."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Take your mackintosh, because the rain is heavy.",
+          "gloss": "Take your raincoat, because the rain is heavy."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "We must differentiate a naive hope from a real fault.",
+          "gloss": "We must tell a simple hope apart from a real fault."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Two changes may collide if we ship them together.",
+          "gloss": "Two changes may hit each other if we release them together."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Swallow the rush, and do not add to the turmoil.",
+          "gloss": "Accept the hurry, and do not add to the confusion."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "After that stroke of bad luck, a short pause will help.",
+          "gloss": "After that sudden bad luck, a short pause will help."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Daily dialogue",
+      "words": [
+        "hysterical",
+        "consumption",
+        "come to nothing",
+        "say to oneself",
+        "corrupt",
+        "tract",
+        "persist",
+        "famine",
+        "shift",
+        "cane"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Do not get hysterical over the first number.",
+          "gloss": "Do not become wildly upset over the first number."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "High cloud consumption will come to nothing if the meter is wrong.",
+          "gloss": "High cloud use will fail if the meter is wrong."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "I had to say to myself that we should persist.",
+          "gloss": "I had to tell myself that we should continue."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "A corrupt vendor sold a wide tract of licences.",
+          "gloss": "A dishonest supplier sold a large area of licences."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The famine of test data is serious.",
+          "gloss": "The severe lack of test data is serious."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "The night shift left a cane by the door.",
+          "gloss": "The night team left a walking stick by the door."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Please start the next shift on time.",
+          "gloss": "Please start the next work period on time."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will, and I will check the meter first.",
+          "gloss": "I will, and I will check the meter first."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Daily dialogue",
+      "words": [
+        "junior",
+        "agency",
+        "toddler",
+        "explode",
+        "conjunction",
+        "ecology",
+        "crash",
+        "look round",
+        "ponderous",
+        "bookkeeper"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The junior engineer called the agency after the crash.",
+          "gloss": "The less experienced engineer called the company after the crash."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Please look round the room before the new intern touches the rack.",
+          "gloss": "Please look around the room before the new intern touches the rack."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "A toddler should not be near those cables.",
+          "gloss": "A very young child should not be near those cables."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Do not let one conjunction make the note ponderous.",
+          "gloss": "Do not let one joining word make the note heavy."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The ecology of the system is ready for the check.",
+          "gloss": "The living balance of the system is ready for the check."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "The bookkeeper can check the cost after lunch.",
+          "gloss": "The person who keeps the money records can check the cost."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "If a battery may explode, stop the test.",
+          "gloss": "If a battery may burst, stop the test."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will send a short report when the test ends.",
+          "gloss": "I will send a short report when the test ends."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Daily dialogue",
+      "words": [
+        "council",
+        "slim",
+        "divert",
+        "variable",
+        "request",
+        "assign",
+        "constituent",
+        "realm",
+        "illuminate",
+        "peril"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The council asked us to keep the budget slim.",
+          "gloss": "The group in charge asked us to keep the budget small."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Please divert any request with an unclear variable.",
+          "gloss": "Please send away any request with an unclear changing value."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Assign one person to each constituent part of the work.",
+          "gloss": "Give one person to each part that makes up the work."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "This bug belongs to the realm of public safety.",
+          "gloss": "This bug belongs to the area of public safety."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Can you illuminate the risk without adding peril?",
+          "gloss": "Can you make the risk clear without adding danger?"
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "A short note will help the team finish the first check.",
+          "gloss": "A short note will help the team finish the first check."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will write it before the meeting.",
+          "gloss": "I will write it before the meeting."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will book the room.",
+          "gloss": "Good. I will reserve the room."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Daily dialogue",
+      "words": [
+        "puncture",
+        "spin",
+        "elderly",
+        "potent",
+        "junction",
+        "jungle",
+        "provided",
+        "imminent",
+        "doubtful",
+        "stand by sb."
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The tyre may puncture if we spin the deploy too fast.",
+          "gloss": "The tyre may get a hole if we rush the release."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Please help the elderly contractor at the junction of the two teams.",
+          "gloss": "Please help the older contractor where the two teams meet."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "This patch is potent, so keep it off the jungle of old scripts.",
+          "gloss": "This fix is strong, so keep it away from the messy old scripts."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "We can leave, provided the storm is not imminent.",
+          "gloss": "We can leave, if the storm is not about to happen."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "If you feel doubtful, I will stand by you before we decide.",
+          "gloss": "If you feel unsure, I will support you before we decide."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Thank you. I want one more check.",
+          "gloss": "Thank you. I want one more check."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will stay until that check is done.",
+          "gloss": "I will stay until that check is done."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Then we can both go home.",
+          "gloss": "Then we can both go home."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Daily dialogue",
+      "words": [
+        "console",
+        "rise to the occasion",
+        "skip",
+        "grid",
+        "bandage",
+        "associate",
+        "antagonism",
+        "perspire",
+        "make up for",
+        "make up with sb."
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Let me console her before the review.",
+          "gloss": "Let me comfort her before the review."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "This is the hour to rise to the occasion.",
+          "gloss": "This is the time to do well in a hard moment."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Do not skip the grid check, even if you perspire.",
+          "gloss": "Do not miss the grid check, even if you sweat."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Put a bandage on the broken build.",
+          "gloss": "Put a temporary fix on the broken build."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Do not let antagonism grow between the two teams.",
+          "gloss": "Do not let hostility grow between the two teams."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Ask an associate to make up for the delay.",
+          "gloss": "Ask a colleague to compensate for the delay."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Then call him and make up with him today.",
+          "gloss": "Then call him and become friends again today."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will call after the review.",
+          "gloss": "I will call after the review."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Daily dialogue",
+      "words": [
+        "segregate",
+        "dingy",
+        "distill",
+        "quaint",
+        "bless",
+        "conscious",
+        "offend",
+        "lax",
+        "haven",
+        "give sth. off"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Do not segregate the new staff in that dingy room.",
+          "gloss": "Do not keep the new staff apart in that dark dirty room."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Please distill the long note into one page.",
+          "gloss": "Please reduce the long note to one page."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The quaint cafe can be a haven if you stay conscious of the meeting.",
+          "gloss": "The charming cafe can be a safe place if you stay aware of the meeting."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "A lax check may offend the client.",
+          "gloss": "A careless check may upset the client."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Bless the team for staying late.",
+          "gloss": "Thank the team for staying late."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "If the heater begins to give off smoke, open the window.",
+          "gloss": "If the heater begins to produce smoke, open the window."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will watch it during the call.",
+          "gloss": "I will watch it during the call."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will bring the notes.",
+          "gloss": "Good. I will bring the notes."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Daily dialogue",
+      "words": [
+        "elated",
+        "cafe",
+        "take stock of",
+        "routine",
+        "pace",
+        "curve",
+        "contempt",
+        "shanty",
+        "take sth. off",
+        "wretched"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "She was elated when the office cafe opened.",
+          "gloss": "She was very happy when the office cafe opened."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Let us take stock of the morning routine before we change the pace.",
+          "gloss": "Let us review the morning routine before we change the speed."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The release plan has a sharp curve, so slow down.",
+          "gloss": "The release plan has a sharp bend, so slow down."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Do not look at a small shanty office with contempt.",
+          "gloss": "Do not look at a small poor office with scorn."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Please take your coat off before you sit.",
+          "gloss": "Please remove your coat before you sit."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "The queue already looks wretched, and we still have three calls.",
+          "gloss": "The line already looks miserable, and we still have three calls."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will take the first call.",
+          "gloss": "I will take the first call."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will take the next two.",
+          "gloss": "I will take the next two."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "title": "Daily dialogue",
+      "words": [
+        "peculiar",
+        "rip",
+        "feedback",
+        "make (sth.) out",
+        "smooth",
+        "denial",
+        "wary",
+        "exasperate",
+        "beverage",
+        "as for"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "That error is peculiar, so please check the kitchen server.",
+          "gloss": "That error is strange, so please check the kitchen server."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Do not rip the page if you want useful feedback.",
+          "gloss": "Do not tear the page if you want useful comments."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "I can make the faint log out, though the path is smooth.",
+          "gloss": "I can see the faint log, though the path is easy."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "A flat denial will exasperate the team.",
+          "gloss": "A complete refusal will make the team very annoyed."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Stay wary of any free beverage from a stranger.",
+          "gloss": "Stay careful about any free drink from a stranger."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "As for the rest, ask me before you delete it.",
+          "gloss": "About the rest, ask me before you delete it."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will ask before I touch those files.",
+          "gloss": "I will ask before I touch those files."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Thank you. That keeps the work safe.",
+          "gloss": "Thank you. That keeps the work safe."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Daily dialogue",
+      "words": [
+        "semblance",
+        "notify",
+        "magistrate",
+        "transform",
+        "mesh",
+        "hatch",
+        "determination",
+        "swamp",
+        "bribe",
+        "blunt"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The office has a semblance of order again.",
+          "gloss": "The office looks a little orderly again."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Please notify the magistrate before the audit.",
+          "gloss": "Please tell the local judge before the official check."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "This change can transform the old mesh.",
+          "gloss": "This change can completely change the old net."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "We can hatch a clear plan today.",
+          "gloss": "We can create a clear plan today."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Show determination, even if tickets may swamp the queue.",
+          "gloss": "Show firm purpose, even if tickets may flood the queue."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Do not offer a bribe for a faster stamp.",
+          "gloss": "Do not offer money for a faster stamp."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "A blunt answer is kinder than a long delay.",
+          "gloss": "A direct answer is kinder than a long delay."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will send that answer this afternoon.",
+          "gloss": "I will send that answer this afternoon."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Daily dialogue",
+      "words": [
+        "on no account",
+        "farewell",
+        "jagged",
+        "entangle",
+        "technician",
+        "discriminate",
+        "convenience",
+        "plantation",
+        "swerve",
+        "tamper"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "On no account send a farewell before the handover is done.",
+          "gloss": "Never send a goodbye before the handover is done."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "The jagged cable can entangle the rack.",
+          "gloss": "The rough cable can twist around the rack."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Ask the technician not to discriminate between the two tickets.",
+          "gloss": "Ask the technician not to treat the two tickets unfairly."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "For convenience, meet at the plantation office gate.",
+          "gloss": "To make it easy, meet at the farm office gate."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "If a bike may swerve there, slow down.",
+          "gloss": "If a bike may turn suddenly there, slow down."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Do not tamper with the lock.",
+          "gloss": "Do not interfere with the lock."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "A short call is enough after that.",
+          "gloss": "A short call is enough after that."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will call when I reach the gate.",
+          "gloss": "I will call when I reach the gate."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Daily dialogue",
+      "words": [
+        "sanitary",
+        "phonetic",
+        "organ",
+        "purity",
+        "relief",
+        "petal",
+        "gratitude",
+        "limp",
+        "extinguish",
+        "proceed"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Please keep the desk sanitary before the phonetic test.",
+          "gloss": "Please keep the desk clean before the sound test."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "The organ of the system was a relief after a noisy morning.",
+          "gloss": "The main part of the system was a relief after a noisy morning."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Check the purity of the data before you import it.",
+          "gloss": "Check that the data is clean before you import it."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "A white petal fell on the keyboard.",
+          "gloss": "A white flower leaf fell on the keyboard."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "She wrote a note of gratitude for the help.",
+          "gloss": "She wrote a thank-you note for the help."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "If you limp, sit down and rest.",
+          "gloss": "If you walk unevenly, sit down and rest."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Then extinguish the lamp and proceed to the next room.",
+          "gloss": "Then put out the lamp and go on to the next room."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will follow you in a minute.",
+          "gloss": "I will follow you in a minute."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Daily dialogue",
+      "words": [
+        "democracy",
+        "delectable",
+        "readily",
+        "rural",
+        "extreme",
+        "herd",
+        "extract",
+        "trauma",
+        "set in",
+        "latent"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "In a democracy of the team, people should readily speak.",
+          "gloss": "When the team decides together, people should speak easily."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "The rural office lunch was delectable, even in extreme heat.",
+          "gloss": "The country office lunch was delicious, even in very great heat."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Please keep the herd of tickets in one queue.",
+          "gloss": "Please keep the large group of tickets in one line."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The dentist had to extract the damaged record.",
+          "gloss": "The dentist had to pull out the damaged record."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Do not treat trauma as a small detail.",
+          "gloss": "Do not treat a severe shock as a small detail."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "If worry begins to set in, name the latent risk.",
+          "gloss": "If worry begins to start, name the hidden risk."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will write that risk on the board.",
+          "gloss": "I will write that risk on the board."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. The team can see it there.",
+          "gloss": "Good. The team can see it there."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Daily dialogue",
+      "words": [
+        "indigenous",
+        "parliament",
+        "prestige",
+        "trail",
+        "thermometer",
+        "amateur",
+        "get nowhere",
+        "saturate",
+        "nowhere",
+        "attack"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The indigenous data trail is closed today.",
+          "gloss": "The original local data path is closed today."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Ask parliament for the new map of access.",
+          "gloss": "Ask the law-making body for the new access map."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Do not chase prestige with an amateur repair.",
+          "gloss": "Do not chase status with an untrained repair."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "If the talk will get nowhere, stop and write the facts.",
+          "gloss": "If the talk will make no progress, stop and write the facts."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Please check the thermometer in the server room.",
+          "gloss": "Please check the temperature tool in the server room."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Heat can saturate the racks if we wait.",
+          "gloss": "Heat can fill the racks completely if we wait."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "There is nowhere safe to stand during the attack drill.",
+          "gloss": "There is no safe place to stand during the attack drill."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Then we should wait outside until it ends.",
+          "gloss": "Then we should wait outside until it ends."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Daily dialogue",
+      "words": [
+        "impair",
+        "beneficial",
+        "odyssey",
+        "at its best",
+        "vain",
+        "cut across",
+        "cocaine",
+        "rescue",
+        "fluid",
+        "wreck"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "A long delay can impair the beneficial work.",
+          "gloss": "A long delay can harm the useful work."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "This odyssey is at its best when the plan stays simple.",
+          "gloss": "This long journey is best when the plan stays simple."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "It is vain to hope the first draft is perfect.",
+          "gloss": "It is useless to hope the first draft is perfect."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The new rule will cut across every team.",
+          "gloss": "The new rule will affect every team."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Security found cocaine in a wreck of old files.",
+          "gloss": "Security found an illegal drug in a ruined set of old files."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "They called for a rescue and kept the plan fluid.",
+          "gloss": "They asked for help and kept the plan able to change."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will lock those files until legal arrives.",
+          "gloss": "I will lock those files until the legal team arrives."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will stay with the duty desk.",
+          "gloss": "Good. I will stay with the duty desk."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Daily dialogue",
+      "words": [
+        "hold one's ground",
+        "physiological",
+        "proclaim",
+        "make the most of",
+        "norm",
+        "thigh",
+        "applicant",
+        "devastate",
+        "archaic",
+        "inventory"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Hold your ground if the request is not fair.",
+          "gloss": "Keep your position if the request is not fair."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "The physiological check is short, so please proclaim the result.",
+          "gloss": "The body check is short, so please announce the result."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Make the most of the quiet hour.",
+          "gloss": "Use the quiet hour as well as you can."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "It is the norm to list every applicant in the inventory.",
+          "gloss": "It is the usual rule to list every applicant in the stock list."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Do not use an archaic form if it will devastate the meaning.",
+          "gloss": "Do not use an old form if it will destroy the meaning."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Rest your thigh, then close the file.",
+          "gloss": "Rest your upper leg, then close the file."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will close it after the last name.",
+          "gloss": "I will close it after the last name."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Thank you. I will send the list.",
+          "gloss": "Thank you. I will send the list."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Daily dialogue",
+      "words": [
+        "tacit",
+        "concentrate",
+        "fall back on",
+        "porous",
+        "neutralize",
+        "initial",
+        "shovel",
+        "conspicuous",
+        "come on",
+        "expedient"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The agreement was tacit, so please concentrate.",
+          "gloss": "The agreement was unspoken, so please focus."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "If the main tool fails, fall back on the checklist.",
+          "gloss": "If the main tool fails, use the checklist instead."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "This bag is porous, so do not use it to neutralize the spill.",
+          "gloss": "This bag lets liquid through, so do not use it to stop the spill."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Write your initial on the first page.",
+          "gloss": "Write the first letter of your name on the first page."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Come on, bring the shovel.",
+          "gloss": "Hurry, bring the digging tool."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "The wet patch is conspicuous near the door.",
+          "gloss": "The wet area is easy to see near the door."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "An expedient fix will not last.",
+          "gloss": "A quick convenient fix will not last."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Then we should do the full repair today.",
+          "gloss": "Then we should do the full repair today."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Daily dialogue",
+      "words": [
+        "find fault with",
+        "swarm",
+        "indignant",
+        "get over",
+        "splendid",
+        "trend",
+        "towel",
+        "unconditional",
+        "architect",
+        "entrepreneur"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Do not find fault with the first draft.",
+          "gloss": "Do not look for mistakes in the first draft."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "A swarm of calls can make anyone indignant.",
+          "gloss": "A large group of calls can make anyone angry."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Give her a day to get over the news.",
+          "gloss": "Give her a day to recover from the news."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The splendid view is worth the climb.",
+          "gloss": "The very fine view is worth the climb."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The trend is to bring a towel and start on time.",
+          "gloss": "The current habit is to bring a towel and start on time."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "The architect and the entrepreneur both asked for unconditional access.",
+          "gloss": "The building designer and the business starter both asked for unlimited access."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "We cannot give that access today.",
+          "gloss": "We cannot give that access today."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will tell them and offer a later time.",
+          "gloss": "I will tell them and offer a later time."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Daily dialogue",
+      "words": [
+        "dawn",
+        "abound",
+        "hawk",
+        "outweigh",
+        "odor",
+        "bang",
+        "thesis",
+        "sheet",
+        "contradict",
+        "barometer"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "We left at dawn, when alerts abound.",
+          "gloss": "We left at first light, when alerts are plentiful."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "A hawk circled the budget, and the facts still outweigh the hope.",
+          "gloss": "A careful watcher checked the budget, and the facts are still more important than the hope."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "That odor means open a window.",
+          "gloss": "That smell means open a window."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "A sudden bang made everyone look up.",
+          "gloss": "A sudden loud noise made everyone look up."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Her thesis is on the top sheet.",
+          "gloss": "Her long essay is on the top page."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Do not contradict the barometer of complaints if the numbers are falling.",
+          "gloss": "Do not disagree with the complaint measure if the numbers are falling."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will print the sheet before the meeting.",
+          "gloss": "I will print the page before the meeting."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will open the window now.",
+          "gloss": "Good. I will open the window now."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Daily dialogue",
+      "words": [
+        "harsh",
+        "humble",
+        "evacuate",
+        "versed",
+        "uncalled-for",
+        "orientate oneself",
+        "paddle",
+        "kin",
+        "antibiotic",
+        "alter"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The note was harsh, but the reply can stay humble.",
+          "gloss": "The note was severe, but the reply can stay modest."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Please evacuate if you are not versed in the drill.",
+          "gloss": "Please leave if you are not skilled in the drill."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "That joke was uncalled-for.",
+          "gloss": "That joke was not needed and was rude."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Take a minute to orientate yourself.",
+          "gloss": "Take a minute to find your position."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Bring a paddle, call your kin, and do not alter the antibiotic note.",
+          "gloss": "Bring a paddle, call your family, and do not change the medicine note."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "We will meet by the gate after the drill.",
+          "gloss": "We will meet by the gate after the drill."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will wait there with the list.",
+          "gloss": "I will wait there with the list."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will bring the medicine note.",
+          "gloss": "Good. I will bring the medicine note."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Daily dialogue",
+      "words": [
+        "hard and fast",
+        "fellowship",
+        "radiate",
+        "unify",
+        "complex",
+        "climax",
+        "threshold",
+        "molecule",
+        "trifle",
+        "sacred"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "There is no hard and fast rule for every incident.",
+          "gloss": "There is no fixed rule for every incident."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "The evening meal created a sense of fellowship.",
+          "gloss": "The evening meal created a feeling of friendly sharing."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Please unify the notes so the main idea can radiate.",
+          "gloss": "Please join the notes so the main idea can spread out."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The problem is complex, and the climax comes late.",
+          "gloss": "The problem has many parts, and the highest point comes late."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Do not treat a sacred threshold in production as a trifle.",
+          "gloss": "Do not treat a holy limit in production as a small thing."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "A data molecule is small, but a good habit is not.",
+          "gloss": "A tiny data piece is small, but a good habit is not."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will keep that habit in the checklist.",
+          "gloss": "I will keep that habit in the checklist."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will share the checklist today.",
+          "gloss": "Good. I will share the checklist today."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Daily dialogue",
+      "words": [
+        "bring back",
+        "transmission",
+        "on the air",
+        "bend",
+        "gesture",
+        "take sb. out",
+        "resource",
+        "motto",
+        "crooked",
+        "canvas",
+        "mar",
+        "casualty",
+        "undue",
+        "affirm",
+        "prospect"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Please bring back the folder after the transmission.",
+          "gloss": "Please return the folder after the sending."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "The talk is on the air, so do not bend the facts.",
+          "gloss": "The talk is being broadcast, so do not change the facts."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Take her out after the review with a small gesture.",
+          "gloss": "Invite her out after the review with a small movement."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Time is a useful resource, and the motto should stay short.",
+          "gloss": "Time is a useful supply, and the short saying should stay short."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Do not mar the canvas with a crooked process.",
+          "gloss": "Do not spoil the cloth with a dishonest process."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Affirm the prospect, name any casualty, and avoid undue pressure.",
+          "gloss": "Confirm the future chance, name any injured person, and avoid too much pressure."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will name the facts and keep the note short.",
+          "gloss": "I will name the facts and keep the note short."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will send it after the talk.",
+          "gloss": "Good. I will send it after the talk."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Daily dialogue",
+      "words": [
+        "magnanimous",
+        "grim",
+        "leak",
+        "coverage",
+        "quarry",
+        "crisp",
+        "orderly",
+        "obstinate",
+        "raid",
+        "bother"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "A magnanimous reply is better than a grim one.",
+          "gloss": "A generous reply is better than a severe one."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Please report the leak and keep the coverage orderly.",
+          "gloss": "Please report the leak and keep the reporting neat."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The quarry of old tickets is closed after last night's raid.",
+          "gloss": "The store of old tickets is closed after last night's sudden search."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Do not be obstinate if the plan needs a change.",
+          "gloss": "Do not refuse to change if the plan needs a change."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "This delay is not a reason to bother the night staff.",
+          "gloss": "This delay is not a reason to trouble the night staff."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Bring a crisp note to the morning meeting.",
+          "gloss": "Bring a clear fresh note to the morning meeting."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will write it before I leave.",
+          "gloss": "I will write it before I leave."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Thank you. I will read it first.",
+          "gloss": "Thank you. I will read it first."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Daily dialogue",
+      "words": [
+        "hum",
+        "flutter",
+        "artery",
+        "dial",
+        "doom",
+        "maritime",
+        "cape",
+        "persecute",
+        "ongoing",
+        "bulb"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The server began to hum, and the light started to flutter.",
+          "gloss": "The server began to make a low sound, and the light started to move quickly."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Please turn the dial and check the artery of the network.",
+          "gloss": "Please turn the control and check the main path of the network."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Do not talk as if doom is already here.",
+          "gloss": "Do not talk as if a terrible end is already here."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The team works from a maritime cape office.",
+          "gloss": "The team works from an office on a sea point of land."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "This ongoing delay should not persecute anyone.",
+          "gloss": "This continuing delay should not treat anyone cruelly."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Please replace the bulb, then wait.",
+          "gloss": "Please replace the light bulb, then wait."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will bring a new bulb now.",
+          "gloss": "I will bring a new light bulb now."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will stay by the desk.",
+          "gloss": "Good. I will stay by the desk."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Daily dialogue",
+      "words": [
+        "delinquency",
+        "prompt",
+        "squeeze",
+        "undertake",
+        "erratic",
+        "possession",
+        "contend",
+        "metaphor",
+        "parachute",
+        "horizon"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The youth delinquency notice needs a prompt reply from legal.",
+          "gloss": "The young-crime notice needs a quick reply from legal."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Do not squeeze the schedule.",
+          "gloss": "Do not force the schedule into less time."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "We can undertake the check tomorrow.",
+          "gloss": "We can take on the check tomorrow."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "An erratic list of possessions will not help the audit.",
+          "gloss": "An irregular list of owned things will not help the official check."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "I contend that the metaphor is unclear, so use a plain word.",
+          "gloss": "I argue that the comparison is unclear, so use a plain word."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Pack the parachute plan only if the horizon stays clear.",
+          "gloss": "Prepare the emergency plan only if the distant line stays clear."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Then call me before you leave.",
+          "gloss": "Then call me before you leave."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will call after the check.",
+          "gloss": "I will call after the check."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Daily dialogue",
+      "words": [
+        "parasite",
+        "inhabit",
+        "overdue",
+        "pessimism",
+        "opinion",
+        "omit",
+        "pilot",
+        "in one",
+        "faith",
+        "port"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "A parasite process can inhabit the old server, so check it today.",
+          "gloss": "A harmful process can live in the old server, so check it today."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "The payment is overdue, so please check it today.",
+          "gloss": "The payment is late, so please check it today."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Drop the pessimism and ask for the date.",
+          "gloss": "Stop expecting the worst and ask for the date."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Please omit any opinion you cannot support.",
+          "gloss": "Please leave out any opinion you cannot support."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The pilot of the release asked us to give the answer in one sentence.",
+          "gloss": "The trial leader of the release asked for one sentence."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Keep faith with the plan, and meet me at the port office before six.",
+          "gloss": "Stay loyal to the plan, and meet me at the harbour office before six."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will be there at five thirty.",
+          "gloss": "I will be there at five thirty."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will bring the payment note.",
+          "gloss": "Good. I will bring the payment note."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Daily dialogue",
+      "words": [
+        "culminate",
+        "blast",
+        "betray",
+        "sociology",
+        "to one's face",
+        "prospectus",
+        "protein",
+        "annuity",
+        "stand by sth.",
+        "evoke"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The talks will culminate on Friday.",
+          "gloss": "The talks will reach their highest point on Friday."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Do not blast the news before we check it.",
+          "gloss": "Do not send the news loudly before we check it."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "A colleague should not betray a confidence.",
+          "gloss": "A colleague should not break a private trust."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Say the sociology problem to my face.",
+          "gloss": "Say the social-study problem directly to me."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Read the prospectus, and ask about the protein plan and the annuity.",
+          "gloss": "Read the information booklet, and ask about the food plan and the yearly payment."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Stand by the promise, because an old chart can evoke the missing detail.",
+          "gloss": "Support the promise, because an old chart can bring back the missing detail."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will read the booklet tonight.",
+          "gloss": "I will read the booklet tonight."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will bring the chart.",
+          "gloss": "Good. I will bring the chart."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "title": "Daily dialogue",
+      "words": [
+        "temptation",
+        "petty",
+        "convict",
+        "gross",
+        "title",
+        "arise",
+        "harmony",
+        "ferry",
+        "upbringing",
+        "hand sth. down to sb."
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Do not give in to the temptation to hide a petty error.",
+          "gloss": "Do not yield to the wish to hide a small error."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "The review may convict only on a clear record.",
+          "gloss": "The review may find guilt only with a clear record."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The gross cost is wrong, so correct the title.",
+          "gloss": "The total cost is wrong, so correct the title."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "If a question arises, keep the harmony.",
+          "gloss": "If a question appears, keep the peaceful agreement."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Take the ferry after the meeting.",
+          "gloss": "Take the boat after the meeting."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Her upbringing taught her to share, so hand a laptop down to a junior.",
+          "gloss": "Her childhood teaching made her share, so pass a laptop to a junior."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will prepare that laptop today.",
+          "gloss": "I will prepare that laptop today."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Thank you. I will tell the junior.",
+          "gloss": "Thank you. I will tell the junior."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "title": "Daily dialogue",
+      "words": [
+        "cunning",
+        "check in",
+        "dramatic",
+        "triumph",
+        "mitigate",
+        "reign",
+        "flake",
+        "Fahrenheit",
+        "painstaking",
+        "on time"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "A cunning shortcut is not worth the risk.",
+          "gloss": "A clever dishonest shortcut is not worth the risk."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Please check in when you arrive.",
+          "gloss": "Please report that you have arrived."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The dramatic change was a triumph.",
+          "gloss": "The sudden great change was a victory."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "We can mitigate the delay if we start on time.",
+          "gloss": "We can make the delay less serious if we start on time."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The museum page covers the reign of the last system.",
+          "gloss": "The museum page covers the period of the last system."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "The room is sixty-eight degrees Fahrenheit.",
+          "gloss": "The room is sixty-eight degrees on the Fahrenheit scale."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "A painstaking check is still right if a flake of old code remains.",
+          "gloss": "A careful check is still right if a small piece of old code remains."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will start that check now.",
+          "gloss": "I will start that check now."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "title": "Daily dialogue",
+      "words": [
+        "disrupt",
+        "bacterium",
+        "shrink",
+        "lens",
+        "strait",
+        "spokesman",
+        "stoop",
+        "platform",
+        "addict",
+        "mall"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Please do not disrupt the test.",
+          "gloss": "Please do not interrupt the test."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "A bacterium of bad data can grow, so clean it.",
+          "gloss": "A tiny piece of bad data can grow, so clean it."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The window can shrink, so clean the lens.",
+          "gloss": "The window can become smaller, so clean the glass."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The spokesman asked us to stoop and check the cable.",
+          "gloss": "The person who speaks for the group asked us to bend and check the cable."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Data slows in the narrow strait.",
+          "gloss": "Data slows in the narrow passage."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Meet me on the platform, not the mall.",
+          "gloss": "Meet me on the raised area, not the shopping centre."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "If you act like an addict for updates, put the phone down.",
+          "gloss": "If you cannot stop checking updates, put the phone down."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will put it down during the test.",
+          "gloss": "I will put it down during the test."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "title": "Daily dialogue",
+      "words": [
+        "bind",
+        "pigment",
+        "prevalent",
+        "flask",
+        "predecessor",
+        "suppress",
+        "focus",
+        "pour",
+        "come over sb.",
+        "dispose"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Please bind the papers before you leave.",
+          "gloss": "Please tie the papers together before you leave."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Blue pigment is prevalent on the old flask in the lab photo.",
+          "gloss": "Blue colouring is common on the old bottle in the lab photo."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Ask your predecessor where the files are.",
+          "gloss": "Ask the person who had the job before you where the files are."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Do not suppress a useful idea; focus on the main question.",
+          "gloss": "Do not hold back a useful idea; focus on the main question."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Pour the coffee slowly before the meeting.",
+          "gloss": "Pour the coffee slowly before the meeting."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "If fear comes over her, stop and listen.",
+          "gloss": "If fear suddenly affects her, stop and listen."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Then dispose of the waste and wash the desk.",
+          "gloss": "Then throw away the waste and wash the desk."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will do that after the meeting.",
+          "gloss": "I will do that after the meeting."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "title": "Daily dialogue",
+      "words": [
+        "launch",
+        "single out",
+        "story",
+        "likelihood",
+        "itinerary",
+        "calendar",
+        "come up",
+        "exceed",
+        "substantiate",
+        "sensitive"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "We will launch the new story on Monday.",
+          "gloss": "We will start the new story on Monday."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Do not single out one person for a team delay.",
+          "gloss": "Do not choose one person for blame for a team delay."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The likelihood of a late start is high, so check the itinerary.",
+          "gloss": "The chance of a late start is high, so check the travel plan."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Put the date on the calendar if a question comes up.",
+          "gloss": "Put the date on the calendar if a question appears."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Do not exceed the limit.",
+          "gloss": "Do not go over the limit."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Please substantiate the sensitive claim before you send it.",
+          "gloss": "Please support the delicate claim with proof before you send it."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will add the proof tonight.",
+          "gloss": "I will add the proof tonight."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will review it in the morning.",
+          "gloss": "Good. I will review it in the morning."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Daily dialogue",
+      "words": [
+        "goad",
+        "hold on",
+        "look one's best",
+        "vanish",
+        "hygiene",
+        "renowned",
+        "bitumen",
+        "get down to business",
+        "preach",
+        "convention"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Do not goad him. Just hold on for one minute.",
+          "gloss": "Do not push him to act. Just wait for one minute."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "The room should look its best before the guests arrive.",
+          "gloss": "The room should look as good as possible before the guests arrive."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "If the file vanishes, check the hygiene log.",
+          "gloss": "If the file disappears, check the cleanliness log."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "A renowned guide will meet us at the door.",
+          "gloss": "A famous guide will meet us at the door."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The bitumen work outside is still wet, so walk slowly.",
+          "gloss": "The black road material outside is still wet, so walk slowly."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Then get down to business.",
+          "gloss": "Then start the serious work."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Do not preach at the technical convention.",
+          "gloss": "Do not lecture people at the technical meeting."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will keep the talk short.",
+          "gloss": "I will keep the talk short."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "title": "Daily dialogue",
+      "words": [
+        "go round",
+        "timely",
+        "hang on",
+        "vulnerable",
+        "policy",
+        "translucent",
+        "roam",
+        "sack",
+        "confine",
+        "circumstance",
+        "go on about sth.",
+        "balcony",
+        "keep away",
+        "grease",
+        "assert"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The news will go round quickly, so send a timely note.",
+          "gloss": "The news will spread quickly, so send a note at the right time."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Hang on; the policy is still vulnerable.",
+          "gloss": "Wait; the policy can still be harmed."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The glass is translucent, so do not roam past the sack.",
+          "gloss": "The glass lets some light through, so do not wander past the bag."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Please confine the talk to this circumstance.",
+          "gloss": "Please keep the talk inside this situation."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Do not go on about something closed.",
+          "gloss": "Do not keep talking about something that is finished."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Keep away from the balcony, wipe the grease, and assert the facts.",
+          "gloss": "Stay away from the balcony, wipe the oil, and state the facts firmly."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will wipe the desk and send the note.",
+          "gloss": "I will wipe the desk and send the note."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will wait by the door.",
+          "gloss": "Good. I will wait by the door."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "title": "Daily dialogue",
+      "words": [
+        "logic",
+        "slap",
+        "lottery",
+        "ruffle",
+        "embark",
+        "embassy",
+        "accumulate",
+        "carve",
+        "constant",
+        "armour"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Use logic, and do not slap the desk.",
+          "gloss": "Use clear reasoning, and do not hit the desk."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "A lottery of guesses is not a plan.",
+          "gloss": "A game of chance made of guesses is not a plan."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Please do not ruffle the papers.",
+          "gloss": "Please do not mess up the papers."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "We will embark after the embassy call.",
+          "gloss": "We will start the trip after the embassy call."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Costs accumulate, so carve out time.",
+          "gloss": "Costs build up, so make time."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Keep a constant eye on the armour demo.",
+          "gloss": "Keep a steady watch on the protective-gear demo."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Then lock the case and send a short note.",
+          "gloss": "Then lock the case and send a short note."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will send it before five.",
+          "gloss": "I will send it before five."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "title": "Daily dialogue",
+      "words": [
+        "slice",
+        "initiate",
+        "soak",
+        "proficiency",
+        "spectator",
+        "cork",
+        "phobia",
+        "heave",
+        "sour",
+        "nourishment"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Please slice the work, then initiate the call.",
+          "gloss": "Please cut the work into parts, then start the call."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Do not soak the papers.",
+          "gloss": "Do not make the papers very wet."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Her proficiency is clear in this report.",
+          "gloss": "Her high skill is clear in this report."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Ask each spectator to wait.",
+          "gloss": "Ask each person watching to wait."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Put the cork back on the idea until the facts are ready.",
+          "gloss": "Hold the idea back until the facts are ready."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "A phobia of speaking is real, so do not heave the box alone.",
+          "gloss": "A strong fear of speaking is real, so do not lift the box alone."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "If the mood turns sour, keep some nourishment for the long meeting.",
+          "gloss": "If the mood turns unpleasant, keep some food for the long meeting."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will bring water and a small snack.",
+          "gloss": "I will bring water and a small snack."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Daily dialogue",
+      "words": [
+        "evaporate",
+        "dynamic",
+        "incipient",
+        "pants",
+        "redeem",
+        "lay bare",
+        "cast sb. aside",
+        "default",
+        "stretch",
+        "monarchy"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Goodwill will evaporate if you leave a promise unanswered.",
+          "gloss": "Good feeling will disappear if you leave a promise unanswered."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Keep the plan dynamic, even at an incipient stage.",
+          "gloss": "Keep the plan able to change, even at an early stage."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Hang the spare pants by the desk.",
+          "gloss": "Hang the spare trousers by the desk."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "We can redeem the coupon today.",
+          "gloss": "We can use the coupon today."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The report will lay bare the default.",
+          "gloss": "The report will show the failure clearly."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Do not cast him aside for one error.",
+          "gloss": "Do not reject him for one error."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Do not stretch the monarchy of one decision maker.",
+          "gloss": "Do not extend the rule of one decision maker."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will share the decision with the team.",
+          "gloss": "I will share the decision with the team."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "title": "Daily dialogue",
+      "words": [
+        "hound",
+        "sow",
+        "classify",
+        "board",
+        "coordinate",
+        "unconscious",
+        "bookcase",
+        "do away with",
+        "devote",
+        "benefit"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Do not hound the new staff with questions.",
+          "gloss": "Do not chase the new staff with questions."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "We should sow the seeds of the new process this week.",
+          "gloss": "We should start the new process this week."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Please classify the files and board the early train.",
+          "gloss": "Please sort the files and get on the early train."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Coordinate the check before the heat makes anyone unconscious.",
+          "gloss": "Organize the check before the heat makes anyone lose awareness."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The bookcase is full of old manuals.",
+          "gloss": "The shelf is full of old manuals."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Do away with the old rule, and devote an hour to the benefit review.",
+          "gloss": "Remove the old rule, and give an hour to the benefit review."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will clear one shelf today.",
+          "gloss": "I will clear one shelf today."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will book the train.",
+          "gloss": "Good. I will book the train."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "title": "Daily dialogue",
+      "words": [
+        "stereotype",
+        "plateau",
+        "contemplate",
+        "crevice",
+        "pathos",
+        "cosmopolitan",
+        "antecedent",
+        "throng",
+        "frugal",
+        "specimen"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Do not use a stereotype in the hiring note.",
+          "gloss": "Do not use a fixed unfair idea in the hiring note."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Progress hit a plateau, so contemplate the next step.",
+          "gloss": "Progress stopped rising, so think carefully about the next step."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Mind the crevice in the plan.",
+          "gloss": "Watch the narrow gap in the plan."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The pathos of the outage is real.",
+          "gloss": "The sad feeling of the outage is real."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "A cosmopolitan throng can wait.",
+          "gloss": "A crowd from many countries can wait."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Keep a frugal plan, and label the specimen.",
+          "gloss": "Keep a careful low-cost plan, and label the sample."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "The antecedent is in the first line.",
+          "gloss": "The earlier cause is in the first line."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will read that line again.",
+          "gloss": "I will read that line again."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Daily dialogue",
+      "words": [
+        "isle",
+        "prescribe",
+        "cannon",
+        "recipient",
+        "mansion",
+        "cement",
+        "frantic",
+        "civic",
+        "lucid",
+        "maltreat"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The ferry to the isle office leaves at nine.",
+          "gloss": "The boat to the island office leaves at nine."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Only a doctor can prescribe this medicine.",
+          "gloss": "Only a doctor can officially order this medicine."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The old cannon model stands by the mansion.",
+          "gloss": "The old large gun model stands by the large house."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Tell the recipient the door is locked.",
+          "gloss": "Tell the person who receives it that the door is locked."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The cement is still wet.",
+          "gloss": "The building paste is still wet."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Do not get frantic before the ferry leaves.",
+          "gloss": "Do not become wildly anxious before the boat leaves."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "The civic note should stay lucid.",
+          "gloss": "The public note should stay clear."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "We will not maltreat the old files.",
+          "gloss": "We will not treat the old files cruelly."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Daily dialogue",
+      "words": [
+        "fade",
+        "scrutiny",
+        "stubborn",
+        "revelation",
+        "erect",
+        "mission",
+        "column",
+        "structural",
+        "tide",
+        "loyal"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The colour will fade in the sun.",
+          "gloss": "The colour will become weaker in the sun."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "This file needs scrutiny before we send it.",
+          "gloss": "This file needs careful examination before we send it."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Do not be stubborn after a clear revelation.",
+          "gloss": "Do not refuse to change after a clear discovery."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Please erect the stand before the mission demo.",
+          "gloss": "Please put up the stand before the mission demo."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The column is structural, so do not lean on it.",
+          "gloss": "The pillar holds the building, so do not lean on it."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Wait for the tide of tickets to drop, and stay loyal to the plan.",
+          "gloss": "Wait for the wave of tickets to fall, and stay faithful to the plan."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "I will wait until the queue is short.",
+          "gloss": "I will wait until the line is short."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Good. I will keep the plan open.",
+          "gloss": "Good. I will keep the plan open."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "title": "Daily dialogue",
+      "words": [
+        "persevere",
+        "bound",
+        "inspire",
+        "committee",
+        "factor",
+        "making",
+        "dome",
+        "critical",
+        "throat",
+        "pin"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Please persevere, even if the task feels bound to fail.",
+          "gloss": "Please keep trying, even if the task seems sure to fail."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "A good example can inspire the committee.",
+          "gloss": "A good example can encourage the committee."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "Cost is a key factor, and the film shows the making of the new tool.",
+          "gloss": "Cost is an important cause, and the film shows how the new tool was made."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "The dome of the status page is critical, so check the lock.",
+          "gloss": "The round top of the status page is very important, so check the lock."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "If your throat hurts, pin the note to the board and rest.",
+          "gloss": "If your throat hurts, fasten the note to the board and rest."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "I will pin it now.",
+          "gloss": "I will fasten it now."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Thank you. I will rest for ten minutes.",
+          "gloss": "Thank you. I will rest for ten minutes."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "That is fine. I will cover the desk.",
+          "gloss": "That is fine. I will watch the desk."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "title": "Daily dialogue",
+      "words": [
+        "psychiatry",
+        "inert",
+        "sprawl",
+        "lace",
+        "melancholy",
+        "ambition",
+        "navigable",
+        "retail",
+        "obstruct",
+        "plot"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The psychiatry page opens at ten.",
+          "gloss": "The mental-health page opens at ten."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Do not leave the tools inert.",
+          "gloss": "Do not leave the tools unused and still."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The boxes sprawl across the floor, so clear a path.",
+          "gloss": "The boxes spread across the floor, so clear a path."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Tie the lace before you go.",
+          "gloss": "Tie the shoe string before you go."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Do not let melancholy hide your ambition.",
+          "gloss": "Do not let deep sadness hide your strong goal."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "The data river is navigable.",
+          "gloss": "The data path can be travelled."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Retail traffic must not obstruct the gate.",
+          "gloss": "Shop traffic must not block the gate."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "The plot is easy to follow.",
+          "gloss": "The story plan is easy to follow."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "title": "Daily dialogue",
+      "words": [
+        "guideline",
+        "fist",
+        "aviation",
+        "bounce",
+        "fascinate",
+        "competition",
+        "jumble",
+        "privilege",
+        "freak",
+        "ceremony"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Follow the guideline, and do not raise a fist.",
+          "gloss": "Follow the rule, and do not raise a closed hand."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "The aviation desk closes at five.",
+          "gloss": "The flight desk closes at five."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The alert will bounce if the queue is full.",
+          "gloss": "The alert will come back if the line is full."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Good work can fascinate a new hire.",
+          "gloss": "Good work can strongly interest a new hire."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Do not leave the files in a jumble.",
+          "gloss": "Do not leave the files in a messy mix."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "The competition is a privilege.",
+          "gloss": "The contest is a special advantage."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "A freak delay should not spoil the ceremony.",
+          "gloss": "A strange delay should not spoil the formal event."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will start the ceremony on time.",
+          "gloss": "I will start the formal event on time."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Daily dialogue",
+      "words": [
+        "sovereign",
+        "frustrate",
+        "vacant",
+        "spur",
+        "resort",
+        "pant",
+        "dub",
+        "shock",
+        "summit",
+        "inundate"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The sovereign owner asked for a short report.",
+          "gloss": "The independent owner asked for a short report."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Do not frustrate the team with a vacant promise.",
+          "gloss": "Do not upset the team with an empty promise."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "A clear goal can spur the work.",
+          "gloss": "A clear goal can push the work forward."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "This cafe is a last resort.",
+          "gloss": "This cafe is a last choice."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "If you pant on the climb, stop.",
+          "gloss": "If you breathe hard on the climb, stop."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Do not dub the delay a shock.",
+          "gloss": "Do not call the delay a shock."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "If mail inundates the path to the summit, take the shared inbox.",
+          "gloss": "If mail floods the path to the top, use the shared inbox."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "I will watch that inbox today.",
+          "gloss": "I will watch that inbox today."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Daily dialogue",
+      "words": [
+        "horrible",
+        "dissolve",
+        "ban",
+        "challenge",
+        "tilt",
+        "eclipse",
+        "abuse",
+        "sufficient",
+        "dip",
+        "float",
+        "absorb",
+        "fragment",
+        "crawl",
+        "layman",
+        "shrug"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "The smell is horrible. Open the window.",
+          "gloss": "The smell is very bad. Open the window."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "The old config will dissolve. Ban that shortcut.",
+          "gloss": "The old settings will break apart. Forbid that shortcut."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "This challenge is fair. Do not tilt the tray.",
+          "gloss": "This test is fair. Do not tip the tray."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "A sufficient dip will do.",
+          "gloss": "A large enough drop will be enough."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "Do not let a meeting eclipse the main task.",
+          "gloss": "Do not let a meeting hide the main task."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Do not abuse the cable.",
+          "gloss": "Do not use the cable badly."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Let the draft float and absorb comments.",
+          "gloss": "Let the draft stay open and take in comments."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "A layman can shrug, but do not crawl after a fragment.",
+          "gloss": "A non-expert can lift the shoulders, but do not move slowly after a small piece."
+        }
+      ]
+    },
+    {
+      "date": "2026-10-29",
+      "title": "Daily dialogue",
+      "words": [
+        "offset",
+        "reassure",
+        "hedge",
+        "fetch",
+        "quota",
+        "profile",
+        "dense",
+        "album",
+        "original",
+        "gush",
+        "obscure",
+        "conceive",
+        "dimension",
+        "spiral",
+        "trait",
+        "procedure",
+        "impressive",
+        "block",
+        "penalty",
+        "represent",
+        "coupon",
+        "decent",
+        "offer",
+        "adequate"
+      ],
+      "lines": [
+        {
+          "index": 1,
+          "speaker": "andrew",
+          "text": "Offset the fee, and reassure her.",
+          "gloss": "Balance the fee, and make her feel less worried."
+        },
+        {
+          "index": 2,
+          "speaker": "emma",
+          "text": "Do not hedge. Fetch the quota.",
+          "gloss": "Do not avoid a clear answer. Get the allowed amount."
+        },
+        {
+          "index": 3,
+          "speaker": "andrew",
+          "text": "The profile is dense. Check the album.",
+          "gloss": "The profile is thick with detail. Check the photo book."
+        },
+        {
+          "index": 4,
+          "speaker": "emma",
+          "text": "Keep the original. Ink can gush.",
+          "gloss": "Keep the first copy. Ink can flow out fast."
+        },
+        {
+          "index": 5,
+          "speaker": "andrew",
+          "text": "The note is obscure. Conceive a clearer line.",
+          "gloss": "The note is hard to understand. Think of a clearer line."
+        },
+        {
+          "index": 6,
+          "speaker": "emma",
+          "text": "Name the dimension, the spiral, and the trait.",
+          "gloss": "Name the size, the winding curve, and the quality."
+        },
+        {
+          "index": 7,
+          "speaker": "andrew",
+          "text": "Follow the procedure. This result is impressive.",
+          "gloss": "Follow the steps. This result is very good."
+        },
+        {
+          "index": 8,
+          "speaker": "emma",
+          "text": "Do not block it. Pay the penalty if we miss the date.",
+          "gloss": "Do not stop it. Pay the fine if we miss the date."
+        },
+        {
+          "index": 9,
+          "speaker": "andrew",
+          "text": "Represent us, and bring the coupon.",
+          "gloss": "Speak for us, and bring the discount ticket."
+        },
+        {
+          "index": 10,
+          "speaker": "emma",
+          "text": "A decent offer is adequate for today.",
+          "gloss": "A fair offer is enough for today."
+        }
+      ]
+    }
+  ]
+}

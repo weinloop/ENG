@@ -36,6 +36,28 @@ import {
 import { findStoryMatches } from "./marks.js";
 import { adjustFontScale, normalizeFontScale } from "./font.js";
 import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
+import {
+  cleanText,
+  dictationDates,
+  extractProperNounHints,
+  formatClock,
+  isMacPlatform,
+  isReplayShortcut,
+  packForDictationDate,
+  resolveDictationDate,
+  completedDictationDates,
+  markDictationCompleted,
+  nextDictationLoop,
+  startDictationLoop,
+  validateDictation,
+} from "./dictation.js";
+import {
+  currentDictationAudio,
+  renderDictationCalendar,
+  renderDictationMissing,
+  renderDictationPractice,
+  renderDictationResult,
+} from "./dictation-page.js";
 
 const LEVELS = ["B2"];
 const PRACTICE_LEVEL = "B2";
@@ -47,6 +69,11 @@ const state = {
   publishedQuestions: [],
   schedule: { groups: [] },
   speaking: { packs: [] },
+  dictation: { packs: [] },
+  dictationSession: null,
+  dictationCalendarMonth: "",
+  dictationCalendarOpen: false,
+  dictationCompletedDates: [],
   readerWords: [],
   localWords: [],
   localGroups: [],
@@ -69,6 +96,8 @@ const state = {
   markedIds: [],
   usedCache: false,
   player: new Audio(),
+  dictationPlayer: new Audio(),
+  dictationLoopTimer: 0,
   selectedOption: "",
   quizChecked: false,
   quizMode: "practice",
@@ -961,6 +990,7 @@ function speakWordDialogHtml(word) {
                 (word.synonyms || []).map((item) => escapeHtml(item)),
                 (word.antonyms || []).map((item) => escapeHtml(item)),
                 escapeHtml(word.example),
+                `<button type="button" class="icon-btn" data-action="play-example" data-id="${escapeHtml(word.id)}" aria-label="Play example">${speakerIcon()}</button>`,
               )
             : speakWordDetail(
                 pictogramSvg(word.source || word.word),
@@ -1308,6 +1338,286 @@ async function renderStory(storyId) {
   article?.insertBefore(toc, article.querySelector("h2"));
 }
 
+function dictationDateList() {
+  return dictationDates(state.dictation.packs);
+}
+
+function selectedDictationDate(requested) {
+  return resolveDictationDate(requested, dictationDateList(), todayKey());
+}
+
+function defaultDictationShortcut() {
+  return isMacPlatform(navigator.platform, navigator.userAgent) ? "command" : "ctrl_shift";
+}
+
+function newDictationSession(dateKey, fromRetry = false) {
+  return {
+    date: dateKey,
+    index: 0,
+    input: "",
+    showValidation: false,
+    validation: [],
+    correct: false,
+    skipped: false,
+    hinted: new Set(),
+    clickedHints: new Set(),
+    playing: false,
+    currentTime: 0,
+    duration: 0,
+    rate: Number(state.settings.dictationRate) || 1,
+    loopCount: startDictationLoop(state.settings.dictationLoop),
+    loopRemaining: startDictationLoop(state.settings.dictationLoop),
+    shortcut: state.settings.dictationShortcut || defaultDictationShortcut(),
+    startTime: Date.now(),
+    skipAutoPlay: false,
+    fromRetry,
+    results: [],
+    finished: false,
+    attempt: null,
+  };
+}
+
+function clearDictationLoopTimer() {
+  if (!state.dictationLoopTimer) return;
+  clearTimeout(state.dictationLoopTimer);
+  state.dictationLoopTimer = 0;
+}
+
+function stopDictationPlayback() {
+  clearDictationLoopTimer();
+  state.dictationPlayer.pause();
+  if (state.dictationSession) state.dictationSession.playing = false;
+}
+
+function keepDictationAudio() {
+  if (state.dictationSession) state.dictationSession.skipAutoPlay = true;
+}
+
+async function readDictationCompletedDates() {
+  state.dictationCompletedDates = completedDictationDates(await readStore("dictation-completed", { dates: [] }));
+  return state.dictationCompletedDates;
+}
+
+function dictationCalendarHtml(dateKey) {
+  const dates = dictationDateList();
+  const months = [...new Set(dates.map(monthKey))].sort();
+  const month = state.dictationCalendarMonth || monthKey(dateKey) || months.at(-1) || "";
+  return renderDictationCalendar({
+    dates,
+    dateKey,
+    month,
+    open: state.dictationCalendarOpen,
+    today: todayKey(),
+    months,
+    completedDates: state.dictationCompletedDates,
+  });
+}
+
+function currentDictationLine() {
+  const pack = packForDictationDate(state.dictation.packs, state.dictationSession?.date);
+  return pack?.lines[state.dictationSession.index] || null;
+}
+
+function markDictationHints() {
+  const line = currentDictationLine();
+  if (!line || !state.dictationSession) return;
+  const next = new Set(state.dictationSession.hinted);
+  for (const hint of extractProperNounHints(line.text)) next.add(cleanText(hint.name));
+  state.dictationSession.hinted = next;
+}
+
+function bindDictationPlayer(pack, autoPlay) {
+  const session = state.dictationSession;
+  const player = state.dictationPlayer;
+  const src = currentDictationAudio(pack, session.index);
+  player.onended = () => {
+    if (state.dictationSession !== session) return;
+    const loop = nextDictationLoop(session.loopRemaining);
+    session.loopRemaining = loop.remaining;
+    if (loop.again) {
+      clearDictationLoopTimer();
+      state.dictationLoopTimer = setTimeout(() => replayDictation(), 500);
+      return;
+    }
+    session.playing = false;
+    const button = document.querySelector("[data-action='dictation-toggle']");
+    if (button) {
+      button.textContent = "Play";
+      button.setAttribute("aria-label", "Play");
+    }
+  };
+  player.ontimeupdate = () => {
+    session.currentTime = player.currentTime;
+    const time = document.querySelector("#dictation-time");
+    if (time) time.textContent = `${formatClock(session.currentTime)} / ${formatClock(session.duration)}`;
+  };
+  player.onloadedmetadata = () => {
+    session.duration = player.duration;
+    const time = document.querySelector("#dictation-time");
+    if (time) time.textContent = `${formatClock(session.currentTime)} / ${formatClock(session.duration)}`;
+  };
+  player.onerror = () => {
+    session.playing = false;
+  };
+  const srcChanged = player.getAttribute("data-src") !== src;
+  let started = false;
+  const start = () => {
+    if (started || state.dictationSession !== session) return;
+    started = true;
+    session.loopRemaining = startDictationLoop(session.loopCount);
+    player.play().then(() => {
+      session.playing = true;
+      const button = document.querySelector("[data-action='dictation-toggle']");
+      if (button) {
+        button.textContent = "Pause";
+        button.setAttribute("aria-label", "Pause");
+      }
+    }).catch(() => {
+      session.playing = false;
+      const button = document.querySelector("[data-action='dictation-toggle']");
+      if (button) {
+        button.textContent = "Play";
+        button.setAttribute("aria-label", "Play");
+      }
+    });
+    document.querySelector("#dictation-input")?.focus();
+  };
+  if (autoPlay) player.addEventListener("canplay", start, { once: true });
+  if (srcChanged) {
+    player.src = src;
+    player.setAttribute("data-src", src);
+    player.load();
+  } else if (autoPlay && player.readyState >= 2) {
+    start();
+  }
+  player.playbackRate = session.rate;
+}
+
+function replayDictation() {
+  const session = state.dictationSession;
+  if (!session) return;
+  clearDictationLoopTimer();
+  if (session.loopRemaining === 0) session.loopRemaining = startDictationLoop(session.loopCount);
+  state.dictationPlayer.currentTime = 0;
+  state.dictationPlayer.play().then(() => {
+    session.playing = true;
+  }).catch(() => {
+    session.playing = false;
+  });
+}
+
+async function finishDictation(pack) {
+  const session = state.dictationSession;
+  const duration = Math.round((Date.now() - session.startTime) / 1000);
+  const attempt = {
+    date: pack.date,
+    duration,
+    correctCount: session.results.filter((item) => item.correct).length,
+    totalCount: pack.lines.length,
+    expanded: null,
+    lines: pack.lines.map((line, index) => {
+      const result = session.results.find((item) => item.index === index) || {
+        userInput: "",
+        correct: false,
+        skipped: true,
+      };
+      return {
+        text: line.text,
+        gloss: line.gloss,
+        userInput: result.userInput,
+        correct: result.correct,
+        skipped: result.skipped,
+      };
+    }),
+  };
+  session.finished = true;
+  session.attempt = attempt;
+  const saved = (await readStore("dictationAttempts", { items: [] })) || { items: [] };
+  saved.items = [attempt, ...(saved.items || [])].slice(0, 40);
+  await writeStore("dictationAttempts", saved);
+  const completed = await readStore("dictation-completed", { dates: [] });
+  state.dictationCompletedDates = markDictationCompleted(completed, pack.date);
+  await writeStore("dictation-completed", { dates: state.dictationCompletedDates });
+  location.hash = `#/dictation/${pack.date}/result`;
+}
+
+async function renderDictation(requestedDate, showResult = false) {
+  const dateKey = selectedDictationDate(requestedDate);
+  const pack = packForDictationDate(state.dictation.packs, dateKey);
+  if (!state.dictationSession || state.dictationSession.date !== dateKey) {
+    stopDictationPlayback();
+    state.dictationSession = newDictationSession(dateKey);
+  }
+  if (!state.dictationCalendarMonth) state.dictationCalendarMonth = monthKey(dateKey);
+  await readDictationCompletedDates();
+  const calendarHtml = dictationCalendarHtml(dateKey);
+  if (!pack) {
+    main.innerHTML = renderDictationMissing(dateKey, calendarHtml);
+    return;
+  }
+  if (showResult && state.dictationSession.attempt) {
+    stopDictationPlayback();
+    main.innerHTML = renderDictationResult({ pack, attempt: state.dictationSession.attempt });
+    return;
+  }
+  if (showResult) {
+    location.hash = `#/dictation/${dateKey}`;
+    return;
+  }
+  const session = state.dictationSession;
+  const autoPlay = !session.skipAutoPlay;
+  session.skipAutoPlay = false;
+  main.innerHTML = renderDictationPractice({ pack, session, calendarHtml });
+  bindDictationPlayer(pack, autoPlay && !session.correct && !session.skipped);
+  if (!session.correct && !session.skipped) {
+    document.querySelector("#dictation-input")?.focus();
+  }
+}
+
+async function handleDictationEnter() {
+  const session = state.dictationSession;
+  const pack = packForDictationDate(state.dictation.packs, session?.date);
+  if (!session || !pack) return;
+  const line = pack.lines[session.index];
+  if (session.correct || session.skipped) {
+    markDictationHints();
+    if (session.index >= pack.lines.length - 1) {
+      await finishDictation(pack);
+      return;
+    }
+    session.index += 1;
+    session.input = "";
+    session.showValidation = false;
+    session.validation = [];
+    session.correct = false;
+    session.skipped = false;
+    session.clickedHints = new Set();
+    session.currentTime = 0;
+    session.duration = 0;
+    session.skipAutoPlay = false;
+    await renderDictation(session.date);
+    return;
+  }
+  const input = document.querySelector("#dictation-input");
+  session.input = input ? input.value : session.input;
+  const checked = validateDictation(session.input, line.text);
+  session.validation = checked.words;
+  session.correct = checked.correct;
+  session.showValidation = true;
+  session.skipAutoPlay = true;
+  stopDictationPlayback();
+  if (checked.correct) {
+    session.results = session.results.filter((item) => item.index !== session.index);
+    session.results.push({
+      index: session.index,
+      userInput: session.input,
+      correct: true,
+      skipped: false,
+    });
+  }
+  await renderDictation(session.date);
+}
+
 async function render() {
   closeReaderWordDialog();
   applyTheme();
@@ -1316,17 +1626,19 @@ async function render() {
   const parts = route();
   try {
     if (!state.publishedWords.length) {
-      const [words, vocabulary, schedule, speaking, northHarbour] = await Promise.all([
+      const [words, vocabulary, schedule, speaking, dictation, northHarbour] = await Promise.all([
         loadJson("./content/words.json"),
         loadJson("./content/vocabulary.json"),
         loadJson("./content/schedule.json"),
         loadJson("./content/speaking.json"),
+        loadJson("./content/dictation.json"),
         loadJson("./content/north-harbour.json"),
       ]);
       state.publishedWords = words.words || [];
       state.publishedQuestions = vocabulary.questions || [];
       state.schedule = schedule;
       state.speaking = speaking;
+      state.dictation = dictation;
       state.readerWords = northHarbour.words || [];
       await hydrateLexicon();
     }
@@ -1347,6 +1659,12 @@ async function render() {
       await renderSpeak(parts[1]);
       return;
     }
+    if (parts[0] === "dictation") {
+      await renderDictation(parts[1], parts[2] === "result");
+      return;
+    }
+    stopDictationPlayback();
+    state.dictationCalendarOpen = false;
     stopSpeakPlayback();
     state.speakWordSource = "";
     state.speakCalendarMonth = "";
@@ -1487,7 +1805,28 @@ async function checkQuiz(notSure) {
 }
 
 document.addEventListener("keydown", async (event) => {
+  if (route()[0] === "dictation" && state.dictationSession && !state.dictationSession.finished) {
+    const isMac = isMacPlatform(navigator.platform, navigator.userAgent);
+    if (isReplayShortcut(event, state.dictationSession.shortcut, isMac)) {
+      event.preventDefault();
+      replayDictation();
+      return;
+    }
+    if (event.key === "Enter") {
+      const tag = event.target?.tagName;
+      if (tag === "TEXTAREA" || tag === "INPUT") return;
+      event.preventDefault();
+      await handleDictationEnter();
+      return;
+    }
+  }
   if (event.key !== "Escape") return;
+  if (state.dictationCalendarOpen) {
+    state.dictationCalendarOpen = false;
+    keepDictationAudio();
+    if (route()[0] === "dictation") await renderDictation(route()[1], route()[2] === "result");
+    return;
+  }
   if (state.speakWordSource) {
     state.speakWordSource = "";
     if (route()[0] === "speak") await renderSpeak(route()[1]);
@@ -1498,7 +1837,44 @@ document.addEventListener("keydown", async (event) => {
   if (route()[0] === "speak") await renderSpeak(route()[1]);
 });
 
+document.addEventListener("input", (event) => {
+  if (event.target.id !== "dictation-input" || !state.dictationSession) return;
+  state.dictationSession.input = event.target.value;
+  if (state.dictationSession.showValidation) {
+    state.dictationSession.showValidation = false;
+    const diff = document.querySelector(".dictation-diff");
+    if (diff) diff.remove();
+  }
+});
+
+document.addEventListener("keydown", async (event) => {
+  if (event.target?.id !== "dictation-input" || event.key !== "Enter") return;
+  event.preventDefault();
+  await handleDictationEnter();
+});
+
 document.addEventListener("change", async (event) => {
+  const dictationSetting = event.target.dataset.dictation;
+  if (dictationSetting && state.dictationSession) {
+    if (dictationSetting === "rate") {
+      state.dictationSession.rate = Number(event.target.value) || 1;
+      state.settings.dictationRate = state.dictationSession.rate;
+      state.dictationPlayer.playbackRate = state.dictationSession.rate;
+      if (state.dictationSession.playing) replayDictation();
+    }
+    if (dictationSetting === "loop") {
+      state.dictationSession.loopCount = startDictationLoop(event.target.value);
+      state.dictationSession.loopRemaining = state.dictationSession.loopCount;
+      state.settings.dictationLoop = state.dictationSession.loopCount;
+      if (state.dictationSession.playing) replayDictation();
+    }
+    if (dictationSetting === "shortcut") {
+      state.dictationSession.shortcut = event.target.value;
+      state.settings.dictationShortcut = event.target.value;
+    }
+    writeSettings(state.settings);
+    return;
+  }
   const setting = event.target.dataset.setting;
   if (!setting) return;
   let value = event.target.type === "checkbox" ? event.target.checked : event.target.value;
@@ -1569,6 +1945,12 @@ document.addEventListener("click", async (event) => {
   if (state.speakCalendarOpen && event.target.id === "speak-calendar-dialog") {
     state.speakCalendarOpen = false;
     await renderSpeak(route()[1]);
+    return;
+  }
+  if (state.dictationCalendarOpen && event.target.id === "dictation-calendar-dialog") {
+    state.dictationCalendarOpen = false;
+    keepDictationAudio();
+    await renderDictation(route()[1], route()[2] === "result");
     return;
   }
   const control = event.target.closest("[data-action]");
@@ -1657,6 +2039,148 @@ document.addEventListener("click", async (event) => {
     await checkMeaning(true);
     return;
   }
+  if (action === "toggle-dictation-calendar") {
+    state.dictationCalendarOpen = !state.dictationCalendarOpen;
+    if (state.dictationCalendarOpen) {
+      state.dictationCalendarMonth = monthKey(selectedDictationDate(route()[1]));
+    }
+    keepDictationAudio();
+    await renderDictation(route()[1], route()[2] === "result");
+    return;
+  }
+  if (action === "close-dictation-calendar") {
+    state.dictationCalendarOpen = false;
+    keepDictationAudio();
+    await renderDictation(route()[1], route()[2] === "result");
+    return;
+  }
+  if (action === "dictation-month") {
+    const dates = dictationDateList();
+    const months = [...new Set(dates.map(monthKey))].sort();
+    const next = shiftMonth(state.dictationCalendarMonth || monthKey(selectedDictationDate(route()[1])), Number(control.dataset.delta));
+    if (months.length && next >= months[0] && next <= months.at(-1)) {
+      state.dictationCalendarMonth = next;
+      keepDictationAudio();
+      await renderDictation(route()[1], route()[2] === "result");
+    }
+    return;
+  }
+  if (action === "dictation-date") {
+    const dateKey = control.dataset.date || "";
+    if (!dictationDateList().includes(dateKey)) return;
+    state.dictationCalendarOpen = false;
+    state.dictationCalendarMonth = monthKey(dateKey);
+    stopDictationPlayback();
+    state.dictationSession = newDictationSession(dateKey);
+    if (location.hash === `#/dictation/${dateKey}`) await renderDictation(dateKey);
+    else location.hash = `#/dictation/${dateKey}`;
+    return;
+  }
+  if (action === "dictation-toggle") {
+    const session = state.dictationSession;
+    if (!session) return;
+    if (session.playing) {
+      state.dictationPlayer.pause();
+      session.playing = false;
+    } else {
+      if (session.loopRemaining === 0) session.loopRemaining = startDictationLoop(session.loopCount);
+      state.dictationPlayer.play().then(() => {
+        session.playing = true;
+      }).catch(() => {
+        session.playing = false;
+        control.textContent = "Play";
+        control.setAttribute("aria-label", "Play");
+      });
+      session.playing = true;
+    }
+    control.textContent = session.playing ? "Pause" : "Play";
+    control.setAttribute("aria-label", session.playing ? "Pause" : "Play");
+    return;
+  }
+  if (action === "dictation-prev") {
+    const session = state.dictationSession;
+    if (!session || session.index <= 0) return;
+    stopDictationPlayback();
+    session.skipAutoPlay = false;
+    session.index -= 1;
+    session.input = "";
+    session.showValidation = false;
+    session.validation = [];
+    session.correct = false;
+    session.skipped = false;
+    session.clickedHints = new Set();
+    session.loopRemaining = startDictationLoop(session.loopCount);
+    session.currentTime = 0;
+    session.duration = 0;
+    await renderDictation(session.date);
+    return;
+  }
+  if (action === "dictation-next-line") {
+    const session = state.dictationSession;
+    const pack = packForDictationDate(state.dictation.packs, session?.date);
+    if (!session || !pack || session.index >= pack.lines.length - 1) return;
+    stopDictationPlayback();
+    session.skipAutoPlay = false;
+    session.index += 1;
+    session.input = "";
+    session.showValidation = false;
+    session.validation = [];
+    session.correct = false;
+    session.skipped = false;
+    session.clickedHints = new Set();
+    session.loopRemaining = startDictationLoop(session.loopCount);
+    session.currentTime = 0;
+    session.duration = 0;
+    await renderDictation(session.date);
+    return;
+  }
+  if (action === "dictation-hint") {
+    const session = state.dictationSession;
+    if (!session) return;
+    const hint = control.dataset.hint || "";
+    session.clickedHints = new Set([...session.clickedHints, cleanText(hint)]);
+    const input = document.querySelector("#dictation-input");
+    const current = input ? input.value : session.input;
+    session.input = `${current.trim()}${current.trim() ? " " : ""}${hint}`.trim();
+    session.skipAutoPlay = true;
+    await renderDictation(session.date);
+    return;
+  }
+  if (action === "dictation-skip") {
+    const session = state.dictationSession;
+    const line = currentDictationLine();
+    if (!session || !line) return;
+    stopDictationPlayback();
+    session.skipped = true;
+    session.correct = true;
+    session.showValidation = true;
+    session.skipAutoPlay = true;
+    session.validation = line.text.trim().split(/\s+/).map((word) => ({ text: word, status: "correct", errorIndex: -1 }));
+    session.results = session.results.filter((item) => item.index !== session.index);
+    session.results.push({ index: session.index, userInput: "SKIPPED", correct: false, skipped: true });
+    await renderDictation(session.date);
+    return;
+  }
+  if (action === "dictation-enter") {
+    await handleDictationEnter();
+    return;
+  }
+  if (action === "dictation-expand") {
+    const session = state.dictationSession;
+    if (!session?.attempt) return;
+    const index = Number(control.dataset.index);
+    session.attempt.expanded = session.attempt.expanded === index ? null : index;
+    await renderDictation(session.date, true);
+    return;
+  }
+  if (action === "dictation-retry") {
+    const dateKey = selectedDictationDate(route()[1]);
+    stopDictationPlayback();
+    state.dictationSession = newDictationSession(dateKey, true);
+    if (location.hash === `#/dictation/${dateKey}`) await renderDictation(dateKey);
+    else location.hash = `#/dictation/${dateKey}`;
+    return;
+  }
   if (action === "toggle-speak-calendar") {
     state.speakWordSource = "";
     state.speakCalendarOpen = !state.speakCalendarOpen;
@@ -1726,6 +2250,13 @@ document.addEventListener("click", async (event) => {
       playClip(audioUrl("word", word.id), word.word);
       if (looping && route()[0] === "speak") await renderSpeak(route()[1]);
     }
+    return;
+  }
+  if (action === "play-example") {
+    const word =
+      state.words.find((item) => item.id === control.dataset.id) ||
+      state.readerWords.find((item) => item.id === control.dataset.id);
+    if (word) playClip(audioUrl("example", word.id), word.example);
     return;
   }
   if (action === "play-speak") {

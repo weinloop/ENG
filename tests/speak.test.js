@@ -13,6 +13,7 @@ import {
   shiftMonth,
   speakPassageHtml,
   speakPassageToolbarHtml,
+  readerWordDetail,
   speakWordDetail,
   speakingDates,
   toggleLearnedDate,
@@ -75,18 +76,55 @@ test("the speak page opens the requested date, then today, then the newest date"
   assert.equal(resolveSpeakDate("", dates, "2027-01-01"), "2026-12-31");
 });
 
-test("a Speak word popup stacks the pictogram, meaning, a blank line, and the example", () => {
-  const html = speakWordDetail(
+test("every B2 word has an Oxford-style detail, synonyms, and antonyms", () => {
+  const details = [];
+  for (const word of words) {
+    const detail = String(word.definitionDetail || "").trim();
+    const count = detail.split(/\s+/).filter(Boolean).length;
+    assert.ok(detail, word.source);
+    assert.notEqual(detail, word.definition, word.source);
+    assert.ok(count >= 8 && count <= 30, `${word.source}: ${count} words`);
+    details.push(detail);
+
+    assert.equal(Array.isArray(word.synonyms), true, word.source);
+    assert.ok(word.synonyms.length >= 1 && word.synonyms.length <= 3, word.source);
+    for (const item of word.synonyms) {
+      assert.equal(typeof item, "string");
+      assert.ok(item.trim(), word.source);
+      assert.notEqual(item.toLowerCase(), word.word.toLowerCase(), word.source);
+    }
+
+    assert.equal(Array.isArray(word.antonyms), true, word.source);
+    assert.ok(word.antonyms.length >= 1 && word.antonyms.length <= 3, word.source);
+    for (const item of word.antonyms) {
+      assert.equal(typeof item, "string");
+      assert.ok(item.trim(), word.source);
+    }
+    if (word.antonyms.includes("none")) {
+      assert.deepEqual(word.antonyms, ["none"], word.source);
+    }
+  }
+  assert.equal(new Set(details).size, details.length);
+});
+
+test("a Speak word popup shows the pictogram, Oxford detail, synonyms, antonyms, example, and pronunciation", () => {
+  const html = readerWordDetail(
     '<svg class="word-pictogram" viewBox="0 0 96 96" aria-hidden="true"></svg>',
-    "to travel by getting free rides from passing drivers",
+    "to travel by standing beside the road and getting free rides from drivers who are willing to stop",
+    ["thumb a lift", "hitch a ride"],
+    ["none"],
     "After the train stopped, they had to hitchhike to the next town.",
+    '<button type="button" class="icon-btn" data-action="play-example" data-id="hitchhike" aria-label="Play example">play</button>',
   );
   const pic = html.indexOf("word-pictogram");
-  const meaning = html.indexOf("to travel by getting free rides");
-  const gap = html.indexOf("speak-gap");
+  const detail = html.indexOf("to travel by standing beside the road");
+  const synonyms = html.indexOf("Synonyms");
+  const antonyms = html.indexOf("Antonyms");
   const example = html.indexOf("After the train stopped");
-  assert.ok(pic >= 0 && meaning > pic && gap > meaning && example > gap);
-  assert.match(html, /class="speak-word-detail"/);
+  const pronunciation = html.indexOf("play-example");
+  assert.ok(pic >= 0 && detail > pic && synonyms > detail && antonyms > synonyms && example > antonyms && pronunciation > example);
+  assert.match(html, /thumb a lift, hitch a ride/);
+  assert.match(html, /none/);
 });
 
 test("a speaking word list item can open that word's English meaning and example", () => {
