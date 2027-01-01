@@ -723,7 +723,7 @@ function userWordSpans(text) {
   const pattern = /\S+/g;
   let match = pattern.exec(source);
   while (match) {
-    spans.push({ text: match[0], start: match.index });
+    spans.push({ text: match[0], start: match.index, end: match.index + match[0].length });
     match = pattern.exec(source);
   }
   return spans;
@@ -771,14 +771,14 @@ export function firstDictationErrorCaret(userInput, targetText) {
         userIndex += 2;
         continue;
       }
-      return span.start;
+      return span.end;
     }
 
     targetIndex += 1;
     userIndex += 1;
   }
 
-  return spans[userIndex] ? spans[userIndex].start : String(userInput || "").length;
+  return spans[userIndex] ? spans[userIndex].end : String(userInput || "").length;
 }
 
 function normalizeHint(value) {

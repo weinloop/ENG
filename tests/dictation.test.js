@@ -46,11 +46,11 @@ test("an English number matches the same digit", () => {
   assert.equal(result.correct, true);
 });
 
-test("Enter after a wrong answer places the caret on the first wrong word", () => {
+test("Enter after a wrong answer places the caret at the end of the first wrong word", () => {
   const input = "The train leave at six.";
-  assert.equal(firstDictationErrorCaret(input, "The train leaves at six."), input.indexOf("leave"));
+  assert.equal(firstDictationErrorCaret(input, "The train leaves at six."), input.indexOf("leave") + "leave".length);
   assert.equal(firstDictationErrorCaret("The train", "The train leaves at six."), "The train".length);
-  assert.equal(firstDictationErrorCaret("The train leaves at six now.", "The train leaves at six."), "The train leaves at six ".length);
+  assert.equal(firstDictationErrorCaret("The train leaves at six now.", "The train leaves at six."), "The train leaves at six now.".length);
   assert.equal(firstDictationErrorCaret("The train leaves at six.", "The train leaves at six."), null);
 });
 
