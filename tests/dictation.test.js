@@ -187,5 +187,33 @@ test("dictation history can be filtered by practice date", () => {
   assert.match(html, /00:10/);
   assert.match(html, /Phone/);
   assert.match(html, /name="history-date"/);
+  assert.doesNotMatch(html, /type="date"/);
   assert.doesNotMatch(html, /2026-12-31/);
+});
+
+test("dictation history uses an English calendar instead of a native date field", () => {
+  const closed = renderDictationHistory({
+    items: [],
+    date: "2027-01-01",
+    calendarOpen: false,
+    month: "2027-01",
+    months: ["2026-12", "2027-01"],
+    today: "2027-01-01",
+  });
+  assert.match(closed, /2027-01-01/);
+  assert.doesNotMatch(closed, /type="date"/);
+  assert.doesNotMatch(closed, /年/);
+  const open = renderDictationHistory({
+    items: [],
+    date: "2027-01-01",
+    calendarOpen: true,
+    month: "2027-01",
+    months: ["2026-12", "2027-01"],
+    today: "2027-01-01",
+  });
+  assert.match(open, /January 2027/);
+  assert.match(open, />Sun</);
+  assert.match(open, />Mon</);
+  assert.match(open, /data-action="history-date"/);
+  assert.doesNotMatch(open, /type="date"/);
 });

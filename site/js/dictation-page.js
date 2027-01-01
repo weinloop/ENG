@@ -85,6 +85,76 @@ function monthLabel(month) {
   });
 }
 
+export function renderEnglishDatePicker({
+  name,
+  dateKey = "",
+  month = "",
+  open = false,
+  months = [],
+  today = "",
+  emptyLabel = "Choose date",
+  toggleAction,
+  closeAction,
+  monthAction,
+  dateAction,
+  dialogId,
+  titleId,
+  allowAnyDate = true,
+  selectableDates = [],
+}) {
+  const shownMonth = month || (dateKey ? dateKey.slice(0, 7) : today.slice(0, 7));
+  const first = months[0] || "";
+  const last = months.at(-1) || "";
+  const selected = new Set(selectableDates);
+  const toggle = `
+    <button type="button" class="secondary speak-calendar-toggle" data-action="${escapeHtml(toggleAction)}" aria-expanded="${open}" aria-haspopup="dialog">
+      ${escapeHtml(dateKey || emptyLabel)}
+    </button>
+    <input type="hidden" name="${escapeHtml(name)}" value="${escapeHtml(dateKey)}" />
+  `;
+  if (!open) return `<div class="speak-calendar-bar">${toggle}</div>`;
+  return `
+    <div class="speak-calendar-bar">${toggle}</div>
+    <div class="dialog-backdrop" id="${escapeHtml(dialogId)}">
+      <div class="dialog card speak-calendar-dialog" role="dialog" aria-modal="true" aria-labelledby="${escapeHtml(titleId)}">
+        <section class="speak-calendar" aria-label="English calendar">
+          <div class="speak-calendar-nav">
+            <button type="button" class="secondary" data-action="${escapeHtml(monthAction)}" data-delta="-1" ${first && shownMonth <= first ? "disabled" : ""}>Previous</button>
+            <strong id="${escapeHtml(titleId)}">${escapeHtml(monthLabel(shownMonth))}</strong>
+            <button type="button" class="secondary" data-action="${escapeHtml(monthAction)}" data-delta="1" ${last && shownMonth >= last ? "disabled" : ""}>Next</button>
+          </div>
+          <div class="speak-calendar-weekdays" aria-hidden="true">
+            ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => `<span>${day}</span>`).join("")}
+          </div>
+          <div class="speak-calendar-grid">
+            ${calendarCells(shownMonth)
+              .map((cell) => {
+                if (!cell.date) return `<span class="speak-day empty"></span>`;
+                const available = allowAnyDate || selected.has(cell.date);
+                const classes = [
+                  "speak-day",
+                  available ? "" : "unavailable",
+                  cell.date === dateKey ? "selected" : "",
+                  cell.date === today ? "today" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ");
+                if (!available) {
+                  return `<button type="button" class="${classes}" disabled aria-label="${escapeHtml(cell.date)} unavailable">${cell.day}</button>`;
+                }
+                return `<button type="button" class="${classes}" data-action="${escapeHtml(dateAction)}" data-date="${escapeHtml(cell.date)}" aria-pressed="${cell.date === dateKey}" aria-label="${escapeHtml(cell.date)}">${cell.day}</button>`;
+              })
+              .join("")}
+          </div>
+        </section>
+        <div class="actions dialog-actions">
+          <button type="button" class="secondary" data-action="${escapeHtml(closeAction)}">Close</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function calendarCells(month) {
   const [year, mon] = String(month || "").split("-").map(Number);
   if (!year || !mon) return [];
@@ -255,7 +325,14 @@ export function currentDictationAudio(pack, index) {
   return dictationAudioUrl(pack.date, line.index);
 }
 
-export function renderDictationHistory({ items = [], date = "" } = {}) {
+export function renderDictationHistory({
+  items = [],
+  date = "",
+  calendarOpen = false,
+  month = "",
+  months = [],
+  today = "",
+} = {}) {
   const rows = items.length
     ? items
         .map(
@@ -274,9 +351,24 @@ export function renderDictationHistory({ items = [], date = "" } = {}) {
     <h1 class="page-title">Dictation history</h1>
     <p class="lede">Practiced dictation, with the lesson date, duration, finish time, and terminal.</p>
     <form class="card dictation-history-filter" id="dictation-history-filter">
-      <label>Practice date
-        <input type="date" name="history-date" value="${escapeHtml(date)}" />
-      </label>
+      <div class="history-date-field">
+        <span>Practice date</span>
+        ${renderEnglishDatePicker({
+          name: "history-date",
+          dateKey: date,
+          month,
+          open: calendarOpen,
+          months,
+          today,
+          emptyLabel: "Choose date",
+          toggleAction: "toggle-history-calendar",
+          closeAction: "close-history-calendar",
+          monthAction: "history-month",
+          dateAction: "history-date",
+          dialogId: "history-calendar-dialog",
+          titleId: "history-calendar-title",
+        })}
+      </div>
       <div class="actions">
         <button type="submit">Show history</button>
         <a class="button secondary" href="#/dictation/history">Show all</a>

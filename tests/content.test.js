@@ -71,6 +71,15 @@ test("every definition is a short unique explanation in plain English", () => {
   }
 });
 
+test("date fields use an English calendar instead of a native date input", () => {
+  const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
+  const dictationPage = readFileSync(new URL("../site/js/dictation-page.js", import.meta.url), "utf8");
+  assert.doesNotMatch(app, /type="date"/);
+  assert.doesNotMatch(dictationPage, /type="date"/);
+  assert.match(app, /Study date/);
+  assert.match(dictationPage, /Practice date/);
+});
+
 test("the site title and home heading use English Practice", () => {
   const index = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
   const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");

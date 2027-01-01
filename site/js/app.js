@@ -59,6 +59,7 @@ import {
   currentDictationAudio,
   renderDictationCalendar,
   renderDictationHistory,
+  renderEnglishDatePicker,
   renderDictationMissing,
   renderDictationPractice,
   renderDictationResult,
@@ -80,6 +81,10 @@ const state = {
   dictationCalendarOpen: false,
   dictationCompletedDates: [],
   dictationHistoryDate: "",
+  dictationHistoryCalendarOpen: false,
+  dictationHistoryCalendarMonth: "",
+  addWordsCalendarOpen: false,
+  addWordsCalendarMonth: "",
   cacheSyncMessage: "",
   readerWords: [],
   localWords: [],
@@ -663,6 +668,15 @@ function addDaysSafe(dateKey) {
   return new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10);
 }
 
+function currentAddWordsDraft() {
+  const form = document.querySelector("#add-words-form");
+  if (!form) return {};
+  return {
+    date: form.querySelector('[name="date"]')?.value || "",
+    words: form.querySelector('[name="words"]')?.value || "",
+  };
+}
+
 async function renderAddWords(message = "", draft = {}) {
   const dateKey = draft.date || defaultAddDate();
   main.innerHTML = `
@@ -670,9 +684,23 @@ async function renderAddWords(message = "", draft = {}) {
     <h1 class="page-title">Add 10 words</h1>
     <p class="lede">Paste one word per line: word | English meaning | example sentence. The example must contain the word. Saved words stay on this browser and join the daily plan.</p>
     <form class="card settings-form" id="add-words-form">
-      <label>Study date
-        <input type="date" name="date" value="${escapeHtml(dateKey)}" required />
-      </label>
+      <div class="history-date-field">
+        <span>Study date</span>
+        ${renderEnglishDatePicker({
+          name: "date",
+          dateKey,
+          month: state.addWordsCalendarMonth || dateKey.slice(0, 7),
+          open: state.addWordsCalendarOpen,
+          today: todayKey(),
+          emptyLabel: "Choose date",
+          toggleAction: "toggle-add-date-calendar",
+          closeAction: "close-add-date-calendar",
+          monthAction: "add-date-month",
+          dateAction: "add-date",
+          dialogId: "add-date-calendar-dialog",
+          titleId: "add-date-calendar-title",
+        })}
+      </div>
       <label>Ten words
         <textarea name="words" rows="12" placeholder="ransom | money paid to free someone who is being held | The company refused to pay the ransom." required>${escapeHtml(draft.words || "")}</textarea>
       </label>
@@ -1439,9 +1467,15 @@ async function renderDictationHistoryPage(requestedDate = "") {
   const date = /^\d{4}-\d{2}-\d{2}$/.test(requestedDate) ? requestedDate : "";
   state.dictationHistoryDate = date;
   const saved = (await readStore("dictationAttempts", { items: [] })) || { items: [] };
+  if (!state.dictationHistoryCalendarMonth) {
+    state.dictationHistoryCalendarMonth = (date || todayKey()).slice(0, 7);
+  }
   main.innerHTML = renderDictationHistory({
     items: filterDictationHistory(saved.items, { date }),
     date,
+    calendarOpen: state.dictationHistoryCalendarOpen,
+    month: state.dictationHistoryCalendarMonth,
+    today: todayKey(),
   });
 }
 
@@ -2095,6 +2129,16 @@ document.addEventListener("click", async (event) => {
     await renderDictation(route()[1], route()[2] === "result");
     return;
   }
+  if (state.dictationHistoryCalendarOpen && event.target.id === "history-calendar-dialog") {
+    state.dictationHistoryCalendarOpen = false;
+    await renderDictationHistoryPage(route()[2] || "");
+    return;
+  }
+  if (state.addWordsCalendarOpen && event.target.id === "add-date-calendar-dialog") {
+    state.addWordsCalendarOpen = false;
+    await renderAddWords("", currentAddWordsDraft());
+    return;
+  }
   const control = event.target.closest("[data-action]");
   if (!control) return;
   const action = control.dataset.action;
@@ -2179,6 +2223,61 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "meaning-unsure") {
     await checkMeaning(true);
+    return;
+  }
+  if (action === "toggle-history-calendar") {
+    state.dictationHistoryCalendarOpen = !state.dictationHistoryCalendarOpen;
+    if (state.dictationHistoryCalendarOpen) {
+      state.dictationHistoryCalendarMonth = monthKey(state.dictationHistoryDate || todayKey());
+    }
+    await renderDictationHistoryPage(route()[2] || "");
+    return;
+  }
+  if (action === "close-history-calendar") {
+    state.dictationHistoryCalendarOpen = false;
+    await renderDictationHistoryPage(route()[2] || "");
+    return;
+  }
+  if (action === "history-month") {
+    const next = shiftMonth(state.dictationHistoryCalendarMonth || monthKey(state.dictationHistoryDate || todayKey()), Number(control.dataset.delta));
+    state.dictationHistoryCalendarMonth = next;
+    await renderDictationHistoryPage(route()[2] || "");
+    return;
+  }
+  if (action === "history-date") {
+    const dateKey = control.dataset.date || "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return;
+    state.dictationHistoryCalendarOpen = false;
+    state.dictationHistoryCalendarMonth = monthKey(dateKey);
+    state.dictationHistoryDate = dateKey;
+    if (location.hash === `#/dictation/history/${dateKey}`) await renderDictationHistoryPage(dateKey);
+    else location.hash = `#/dictation/history/${dateKey}`;
+    return;
+  }
+  if (action === "toggle-add-date-calendar") {
+    const draft = currentAddWordsDraft();
+    state.addWordsCalendarOpen = !state.addWordsCalendarOpen;
+    if (state.addWordsCalendarOpen) state.addWordsCalendarMonth = monthKey(draft.date || todayKey());
+    await renderAddWords("", draft);
+    return;
+  }
+  if (action === "close-add-date-calendar") {
+    state.addWordsCalendarOpen = false;
+    await renderAddWords("", currentAddWordsDraft());
+    return;
+  }
+  if (action === "add-date-month") {
+    state.addWordsCalendarMonth = shiftMonth(state.addWordsCalendarMonth || monthKey(currentAddWordsDraft().date || todayKey()), Number(control.dataset.delta));
+    await renderAddWords("", currentAddWordsDraft());
+    return;
+  }
+  if (action === "add-date") {
+    const dateKey = control.dataset.date || "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return;
+    const draft = currentAddWordsDraft();
+    state.addWordsCalendarOpen = false;
+    state.addWordsCalendarMonth = monthKey(dateKey);
+    await renderAddWords("", { ...draft, date: dateKey });
     return;
   }
   if (action === "toggle-dictation-calendar") {
