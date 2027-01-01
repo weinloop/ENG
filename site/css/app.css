@@ -1185,12 +1185,17 @@ textarea {
 }
 
 .speak-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
   min-height: 40px;
   padding: 0;
   border-radius: 10px;
   background: var(--card);
   color: var(--ink);
   border: 1px solid var(--line);
+  text-align: center;
 }
 
 .speak-day.empty {

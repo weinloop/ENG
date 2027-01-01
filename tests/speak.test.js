@@ -172,6 +172,14 @@ test("the speak calendar links to dictation for the selected date", () => {
   assert.match(app, />Dictation</);
 });
 
+test("calendar day numbers stay centered in each date cell", () => {
+  const css = readFileSync(new URL("../site/css/app.css", import.meta.url), "utf8");
+  const rule = css.match(/\.speak-day\s*\{[^}]+\}/);
+  assert.ok(rule, "missing .speak-day rule");
+  assert.match(rule[0], /justify-content:\s*center/);
+  assert.match(rule[0], /text-align:\s*center/);
+});
+
 test("the speak calendar lays out December 2026 from Sunday and keeps every day", () => {
   const days = calendarDays("2026-12");
   assert.equal(days[0].date, "");
