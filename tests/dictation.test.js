@@ -145,6 +145,8 @@ test("the dictation calendar marks a completed date", () => {
   assert.doesNotMatch(html, /class="[^"]*learned[^"]*"[^>]*data-date="2026-12-30"/);
   assert.match(html, /href="#\/dictation\/history"/);
   assert.match(html, />History</);
+  assert.match(html, /href="#\/speak\/2026-12-31"/);
+  assert.match(html, />Speak</);
 });
 
 test("dictation history keeps content date, duration, completion time, and terminal", () => {

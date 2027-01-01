@@ -201,6 +201,9 @@ button,
   background: var(--accent);
   color: var(--accent-ink);
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
 }
 
 button.secondary,

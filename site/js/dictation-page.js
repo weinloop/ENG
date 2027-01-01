@@ -27,6 +27,7 @@ export function renderDictationCalendar({ dates, dateKey, month, open, today, mo
     <button type="button" class="secondary speak-calendar-toggle" data-action="toggle-dictation-calendar" aria-expanded="${open}" aria-haspopup="dialog">
       ${escapeHtml(dateKey || "Date")}
     </button>
+    <a class="button secondary" href="#/speak/${escapeHtml(dateKey || "")}">Speak</a>
     <a class="button secondary" href="#/dictation/history">History</a>
   `;
   if (!open) return `<div class="speak-calendar-bar dictation-toolbar">${toggle}</div>`;

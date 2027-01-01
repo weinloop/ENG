@@ -934,12 +934,13 @@ function renderSpeakCalendar(dates, dateKey) {
     <button type="button" class="secondary speak-calendar-toggle" data-action="toggle-speak-calendar" aria-expanded="${state.speakCalendarOpen}" aria-haspopup="dialog">
       ${escapeHtml(dateKey || "Date")}
     </button>
+    <a class="button secondary" href="#/dictation/${escapeHtml(dateKey || "")}">Dictation</a>
   `;
   if (!state.speakCalendarOpen) {
-    return `<div class="speak-calendar-bar">${toggle}</div>`;
+    return `<div class="speak-calendar-bar dictation-toolbar">${toggle}</div>`;
   }
   return `
-    <div class="speak-calendar-bar">${toggle}</div>
+    <div class="speak-calendar-bar dictation-toolbar">${toggle}</div>
     <div class="dialog-backdrop" id="speak-calendar-dialog">
       <div class="dialog card speak-calendar-dialog" role="dialog" aria-modal="true" aria-labelledby="speak-calendar-title">
         <section class="speak-calendar" aria-label="Speaking dates">

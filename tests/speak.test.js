@@ -166,6 +166,12 @@ test("a Speak passage bolds that day's learning words and opens them", () => {
   assert.equal(html.includes("<script>"), false);
 });
 
+test("the speak calendar links to dictation for the selected date", () => {
+  const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
+  assert.match(app, /href="#\/dictation\/\$\{escapeHtml\(dateKey \|\| ""\)\}"/);
+  assert.match(app, />Dictation</);
+});
+
 test("the speak calendar lays out December 2026 from Sunday and keeps every day", () => {
   const days = calendarDays("2026-12");
   assert.equal(days[0].date, "");
