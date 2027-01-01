@@ -18,8 +18,11 @@ import {
   toCanonical,
   validateDictation,
   visibleDictationHints,
+  normalizeDictationAttempts,
+  filterDictationHistory,
+  formatCompletedAt,
 } from "../site/js/dictation.js";
-import { renderDictationCalendar } from "../site/js/dictation-page.js";
+import { renderDictationCalendar, renderDictationHistory } from "../site/js/dictation-page.js";
 
 const schedule = JSON.parse(readFileSync(new URL("../site/content/schedule.json", import.meta.url)));
 const dictation = JSON.parse(readFileSync(new URL("../site/content/dictation.json", import.meta.url)));
@@ -140,4 +143,49 @@ test("the dictation calendar marks a completed date", () => {
   assert.match(html, /class="[^"]*learned[^"]*"[^>]*data-date="2026-12-31"/);
   assert.match(html, /2026-12-31, completed/);
   assert.doesNotMatch(html, /class="[^"]*learned[^"]*"[^>]*data-date="2026-12-30"/);
+  assert.match(html, /href="#\/dictation\/history"/);
+  assert.match(html, />History</);
+});
+
+test("dictation history keeps content date, duration, completion time, and terminal", () => {
+  const items = normalizeDictationAttempts([
+    {
+      date: "2027-01-01",
+      duration: 252,
+      completedAt: "2027-01-01T05:40:00.000Z",
+      terminal: "Computer",
+      deviceId: "desk-1",
+    },
+    {
+      date: "2026-12-31",
+      duration: 90,
+    },
+  ]);
+  assert.equal(items[0].date, "2027-01-01");
+  assert.equal(items[0].duration, 252);
+  assert.equal(items[0].completedAt, "2027-01-01T05:40:00.000Z");
+  assert.equal(items[0].terminal, "Computer");
+  assert.equal(items[1].terminal, "Unknown");
+  assert.equal(formatCompletedAt(""), "Unknown");
+  assert.match(formatCompletedAt("2027-01-01T05:40:00.000Z"), /2027-01-01/);
+});
+
+test("dictation history can be filtered by practice date", () => {
+  const items = normalizeDictationAttempts([
+    { id: "a", date: "2027-01-01", duration: 10, completedAt: "2027-01-01T05:00:00.000Z", terminal: "Phone" },
+    { id: "b", date: "2026-12-31", duration: 20, completedAt: "2026-12-31T05:00:00.000Z", terminal: "Computer" },
+  ]);
+  assert.deepEqual(
+    filterDictationHistory(items, { date: "2027-01-01" }).map((item) => item.id),
+    ["a"],
+  );
+  const html = renderDictationHistory({
+    items: filterDictationHistory(items, { date: "2027-01-01" }),
+    date: "2027-01-01",
+  });
+  assert.match(html, /2027-01-01/);
+  assert.match(html, /00:10/);
+  assert.match(html, /Phone/);
+  assert.match(html, /name="history-date"/);
+  assert.doesNotMatch(html, /2026-12-31/);
 });

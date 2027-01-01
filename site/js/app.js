@@ -35,7 +35,8 @@ import {
 } from "./speak.js";
 import { findStoryMatches } from "./marks.js";
 import { adjustFontScale, normalizeFontScale } from "./font.js";
-import { clearStore, readSettings, readStore, writeSettings, writeStore } from "./store.js";
+import { clearStore, readAllStores, readSettings, readStore, writeAllStores, writeSettings, writeStore } from "./store.js";
+import { detectTerminal, mergePracticeCache, parsePracticeCache, serializePracticeCache } from "./cache.js";
 import {
   cleanText,
   dictationDates,
@@ -44,6 +45,7 @@ import {
   isMacPlatform,
   isReplayShortcut,
   firstDictationErrorCaret,
+  filterDictationHistory,
   packForDictationDate,
   resolveDictationDate,
   completedDictationDates,
@@ -56,6 +58,7 @@ import {
 import {
   currentDictationAudio,
   renderDictationCalendar,
+  renderDictationHistory,
   renderDictationMissing,
   renderDictationPractice,
   renderDictationResult,
@@ -76,6 +79,8 @@ const state = {
   dictationCalendarMonth: "",
   dictationCalendarOpen: false,
   dictationCompletedDates: [],
+  dictationHistoryDate: "",
+  cacheSyncMessage: "",
   readerWords: [],
   localWords: [],
   localGroups: [],
@@ -705,6 +710,16 @@ async function renderSettings() {
         <button type="button" class="secondary" data-action="clear-cache">Clear cached practice</button>
       </div>
     </form>
+    <section class="card settings-form cache-sync">
+      <h2>Cache sync</h2>
+      <p class="muted">Export this browser's cache as a txt file, then import it on another phone or computer. Import merges both copies.</p>
+      <div class="actions">
+        <button type="button" class="secondary" data-action="export-cache">Export cache</button>
+        <button type="button" class="secondary" data-action="import-cache">Import cache</button>
+        <input id="cache-import-file" type="file" accept=".txt,text/plain" hidden />
+      </div>
+      ${state.cacheSyncMessage ? `<p class="muted" id="cache-sync-status">${escapeHtml(state.cacheSyncMessage)}</p>` : ""}
+    </section>
   `;
 }
 
@@ -1396,6 +1411,80 @@ function keepDictationAudio() {
   if (state.dictationSession) state.dictationSession.skipAutoPlay = true;
 }
 
+function currentDeviceId() {
+  const key = "english-practice-device";
+  let id = "";
+  try {
+    id = localStorage.getItem(key) || "";
+    if (!id) {
+      id = crypto.randomUUID ? crypto.randomUUID() : `device-${Date.now()}`;
+      localStorage.setItem(key, id);
+    }
+  } catch {
+    id = `device-${Date.now()}`;
+  }
+  return id;
+}
+
+function currentTerminal() {
+  return detectTerminal({
+    userAgent: navigator.userAgent,
+    width: window.innerWidth,
+  });
+}
+
+async function renderDictationHistoryPage(requestedDate = "") {
+  stopDictationPlayback();
+  state.dictationCalendarOpen = false;
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(requestedDate) ? requestedDate : "";
+  state.dictationHistoryDate = date;
+  const saved = (await readStore("dictationAttempts", { items: [] })) || { items: [] };
+  main.innerHTML = renderDictationHistory({
+    items: filterDictationHistory(saved.items, { date }),
+    date,
+  });
+}
+
+async function exportPracticeCache() {
+  const text = serializePracticeCache({
+    exportedAt: new Date().toISOString(),
+    deviceId: currentDeviceId(),
+    terminal: currentTerminal(),
+    stores: await readAllStores(),
+    settings: state.settings,
+    notice: localStorage.getItem("english-practice-notice") || "",
+  });
+  const blob = new Blob([text], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "english-practice-cache.txt";
+  link.click();
+  URL.revokeObjectURL(url);
+  state.cacheSyncMessage = "Cache exported as english-practice-cache.txt.";
+  await renderSettings();
+}
+
+async function importPracticeCache(file) {
+  const incoming = parsePracticeCache(await file.text());
+  const merged = mergePracticeCache(
+    {
+      stores: await readAllStores(),
+      settings: state.settings,
+      notice: localStorage.getItem("english-practice-notice") || "",
+    },
+    incoming,
+  );
+  const saved = await writeAllStores(merged.stores);
+  if (!saved) throw new Error("The merged cache could not be saved in this browser.");
+  if (merged.notice === "dismissed") localStorage.setItem("english-practice-notice", "dismissed");
+  await hydrateLexicon();
+  state.markedIds = ((await readStore("marks", { ids: [] })) || { ids: [] }).ids || [];
+  state.speakLearnedDates = learnedDateSet(await readStore("speak-learned", { dates: [] }));
+  await readDictationCompletedDates();
+  state.cacheSyncMessage = "Cache imported and merged with this terminal.";
+}
+
 async function readDictationCompletedDates() {
   state.dictationCompletedDates = completedDictationDates(await readStore("dictation-completed", { dates: [] }));
   return state.dictationCompletedDates;
@@ -1512,9 +1601,16 @@ function replayDictation() {
 async function finishDictation(pack) {
   const session = state.dictationSession;
   const duration = Math.round((Date.now() - session.startTime) / 1000);
+  const completedAt = new Date().toISOString();
+  const terminal = currentTerminal();
+  const deviceId = currentDeviceId();
   const attempt = {
+    id: `${pack.date}-${completedAt}-${deviceId}`,
     date: pack.date,
     duration,
+    completedAt,
+    terminal,
+    deviceId,
     correctCount: session.results.filter((item) => item.correct).length,
     totalCount: pack.lines.length,
     expanded: null,
@@ -1536,7 +1632,7 @@ async function finishDictation(pack) {
   session.finished = true;
   session.attempt = attempt;
   const saved = (await readStore("dictationAttempts", { items: [] })) || { items: [] };
-  saved.items = [attempt, ...(saved.items || [])].slice(0, 40);
+  saved.items = [attempt, ...(saved.items || [])].slice(0, 500);
   await writeStore("dictationAttempts", saved);
   const completed = await readStore("dictation-completed", { dates: [] });
   state.dictationCompletedDates = markDictationCompleted(completed, pack.date);
@@ -1677,6 +1773,10 @@ async function render() {
     }
     if (parts[0] === "speak") {
       await renderSpeak(parts[1]);
+      return;
+    }
+    if (parts[0] === "dictation" && parts[1] === "history") {
+      await renderDictationHistoryPage(parts[2] || "");
       return;
     }
     if (parts[0] === "dictation") {
@@ -1874,6 +1974,18 @@ document.addEventListener("keydown", async (event) => {
 });
 
 document.addEventListener("change", async (event) => {
+  if (event.target.id === "cache-import-file") {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      await importPracticeCache(file);
+    } catch (error) {
+      state.cacheSyncMessage = error.message || "The cache file could not be imported.";
+    }
+    await renderSettings();
+    return;
+  }
   const dictationSetting = event.target.dataset.dictation;
   if (dictationSetting && state.dictationSession) {
     if (dictationSetting === "rate") {
@@ -1939,6 +2051,16 @@ document.addEventListener("submit", async (event) => {
       location.hash = "#/review";
     } catch (error) {
       await renderAddWords(error.message || "The words could not be saved.", { date: dateKey, words: wordsText });
+    }
+    return;
+  }
+  if (event.target.id === "dictation-history-filter") {
+    event.preventDefault();
+    const date = String(new FormData(event.target).get("history-date") || "");
+    state.dictationHistoryDate = date;
+    location.hash = date ? `#/dictation/history/${date}` : "#/dictation/history";
+    if (location.hash === (date ? `#/dictation/history/${date}` : "#/dictation/history")) {
+      await renderDictationHistoryPage(date);
     }
     return;
   }
@@ -2434,6 +2556,14 @@ document.addEventListener("click", async (event) => {
     else vocab.index = (vocab.index || 0) + 1;
     await writeStore("vocabulary", vocab);
     await renderPractice(state.quizMode);
+    return;
+  }
+  if (action === "export-cache") {
+    await exportPracticeCache();
+    return;
+  }
+  if (action === "import-cache") {
+    document.querySelector("#cache-import-file")?.click();
     return;
   }
   if (action === "clear-progress") {

@@ -44,6 +44,35 @@ export async function writeStore(key, value) {
   }
 }
 
+export async function readAllStores() {
+  try {
+    const db = await openDb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction("kv", "readonly");
+      const store = tx.objectStore("kv");
+      const keysRequest = store.getAllKeys();
+      const valuesRequest = store.getAll();
+      tx.oncomplete = () => {
+        const keys = keysRequest.result || [];
+        const values = valuesRequest.result || [];
+        resolve(Object.fromEntries(keys.map((key, index) => [key, values[index]])));
+      };
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {
+    return {};
+  }
+}
+
+export async function writeAllStores(stores) {
+  const entries = Object.entries(stores || {});
+  for (const [key, value] of entries) {
+    const saved = await writeStore(key, value);
+    if (!saved) return false;
+  }
+  return true;
+}
+
 export async function clearStore() {
   const db = await openDb();
   await new Promise((resolve, reject) => {

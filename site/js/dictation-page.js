@@ -3,6 +3,7 @@ import {
   dictationAudioUrl,
   extractProperNounHints,
   formatClock,
+  formatCompletedAt,
   isMacPlatform,
   replayShortcutOptions,
   visibleDictationHints,
@@ -26,12 +27,13 @@ export function renderDictationCalendar({ dates, dateKey, month, open, today, mo
     <button type="button" class="secondary speak-calendar-toggle" data-action="toggle-dictation-calendar" aria-expanded="${open}" aria-haspopup="dialog">
       ${escapeHtml(dateKey || "Date")}
     </button>
+    <a class="button secondary" href="#/dictation/history">History</a>
   `;
-  if (!open) return `<div class="speak-calendar-bar">${toggle}</div>`;
+  if (!open) return `<div class="speak-calendar-bar dictation-toolbar">${toggle}</div>`;
   const first = months[0] || "";
   const last = months.at(-1) || "";
   return `
-    <div class="speak-calendar-bar">${toggle}</div>
+    <div class="speak-calendar-bar dictation-toolbar">${toggle}</div>
     <div class="dialog-backdrop" id="dictation-calendar-dialog">
       <div class="dialog card speak-calendar-dialog" role="dialog" aria-modal="true" aria-labelledby="dictation-calendar-title">
         <section class="speak-calendar" aria-label="Dictation dates">
@@ -251,4 +253,44 @@ export function renderDictationResult({ pack, attempt }) {
 export function currentDictationAudio(pack, index) {
   const line = pack.lines[index];
   return dictationAudioUrl(pack.date, line.index);
+}
+
+export function renderDictationHistory({ items = [], date = "" } = {}) {
+  const rows = items.length
+    ? items
+        .map(
+          (item) => `
+            <a class="dictation-history-row" href="#/dictation/${escapeHtml(item.date)}">
+              <span>${escapeHtml(item.date || "Unknown")}</span>
+              <span>${formatClock(item.duration)}</span>
+              <span>${escapeHtml(formatCompletedAt(item.completedAt))}</span>
+              <span>${escapeHtml(item.terminal || "Unknown")}</span>
+            </a>
+          `,
+        )
+        .join("")
+    : `<p class="muted">No dictation practice is saved${date ? ` for ${escapeHtml(date)}` : ""} yet.</p>`;
+  return `
+    <h1 class="page-title">Dictation history</h1>
+    <p class="lede">Practiced dictation, with the lesson date, duration, finish time, and terminal.</p>
+    <form class="card dictation-history-filter" id="dictation-history-filter">
+      <label>Practice date
+        <input type="date" name="history-date" value="${escapeHtml(date)}" />
+      </label>
+      <div class="actions">
+        <button type="submit">Show history</button>
+        <a class="button secondary" href="#/dictation/history">Show all</a>
+        <a class="button secondary" href="#/dictation">Back to dictation</a>
+      </div>
+    </form>
+    <section class="card dictation-history">
+      <div class="dictation-history-head" aria-hidden="true">
+        <span>Date</span>
+        <span>Duration</span>
+        <span>Completed</span>
+        <span>Terminal</span>
+      </div>
+      ${rows}
+    </section>
+  `;
 }

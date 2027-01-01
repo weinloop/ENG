@@ -908,6 +908,51 @@ export function markDictationCompleted(dates, dateKey) {
   return [...next].sort();
 }
 
+export function formatCompletedAt(value) {
+  if (!value) return "Unknown";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Unknown";
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  return `${year}-${month}-${day} ${hours}:${minutes}`;
+}
+
+export function normalizeDictationAttempts(items) {
+  return (Array.isArray(items) ? items : [])
+    .filter((item) => item && typeof item === "object")
+    .map((item, index) => {
+      const date = item.date || "";
+      const completedAt = item.completedAt || "";
+      const terminal = item.terminal || "Unknown";
+      const deviceId = item.deviceId || "";
+      return {
+        ...item,
+        id: item.id || [date, completedAt, item.duration || 0, deviceId || terminal, index].join("|"),
+        date,
+        duration: Math.max(0, Number(item.duration) || 0),
+        completedAt,
+        terminal,
+        deviceId,
+      };
+    })
+    .sort((left, right) => {
+      const byTime = String(right.completedAt || "").localeCompare(String(left.completedAt || ""));
+      if (byTime) return byTime;
+      return String(right.date || "").localeCompare(String(left.date || ""));
+    });
+}
+
+export function filterDictationHistory(items, { date = "", terminal = "" } = {}) {
+  return normalizeDictationAttempts(items).filter((item) => {
+    if (date && item.date !== date) return false;
+    if (terminal && item.terminal !== terminal) return false;
+    return true;
+  });
+}
+
 export function isReplayShortcut(event, shortcut, isMac) {
   if (isMac) {
     if (shortcut === "command") return event.key === "Meta" && event.metaKey && !event.altKey && !event.ctrlKey && !event.shiftKey;
