@@ -385,7 +385,7 @@ async function renderVocabularyHome() {
   const counts = levelCounts();
   main.innerHTML = `
     ${setNotice()}
-    <h1 class="page-title">Learn English Vocabulary</h1>
+    <h1 class="page-title">English Practice</h1>
     <section class="card vocab-start">
       <div class="level-banner">
         <div>
