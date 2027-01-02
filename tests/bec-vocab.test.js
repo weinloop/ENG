@@ -205,6 +205,65 @@ test("existing vocabulary practice moves to Review and daily BEC count lives in 
   assert.match(app, /parts\[0\] === "vocabulary" && parts\[1\] === "ielts"/);
 });
 
+test("mobile BEC Learn opens with Start practice before the fullscreen card", () => {
+  const ready = renderBecLearnPage({
+    word: sampleWords[0],
+    theme: "Recruitment and staffing",
+    index: 0,
+    total: 2,
+    doneToday: 0,
+    dailyCount: 2,
+    remainingTotal: 6,
+    mobile: true,
+    started: false,
+    speakerIcon: "<svg></svg>",
+  });
+  assert.match(ready, /data-action="bec-learn-begin"/);
+  assert.match(ready, /Start practice/);
+  assert.doesNotMatch(ready, /data-action="bec-learn-mark"/);
+  assert.doesNotMatch(ready, /vacancy/);
+
+  const started = renderBecLearnPage({
+    word: sampleWords[0],
+    theme: "Recruitment and staffing",
+    index: 0,
+    total: 2,
+    doneToday: 0,
+    dailyCount: 2,
+    remainingTotal: 6,
+    mobile: true,
+    started: true,
+    speakerIcon: "<svg></svg>",
+  });
+  assert.match(started, /data-action="bec-learn-back"/);
+  assert.match(started, /vacancy/);
+  assert.match(started, /data-action="bec-learn-mark"[^>]*data-mark="hard"/);
+  assert.match(started, /data-action="bec-learn-mark"[^>]*data-mark="simple"/);
+  assert.doesNotMatch(started, /Start practice/);
+  assert.doesNotMatch(started, /href="#\/vocabulary\/bec\/words"/);
+});
+
+test("desktop BEC Learn still opens on the word card", () => {
+  const html = renderBecLearnPage({
+    word: sampleWords[0],
+    theme: "Recruitment and staffing",
+    index: 0,
+    total: 2,
+    doneToday: 0,
+    dailyCount: 2,
+    speakerIcon: "<svg></svg>",
+  });
+  assert.match(html, /vacancy/);
+  assert.doesNotMatch(html, /data-action="bec-learn-begin"/);
+});
+
+test("mobile BEC Learn fullscreen keeps the practice controls on screen", () => {
+  const css = readFileSync(new URL("../site/css/app.css", import.meta.url), "utf8");
+  assert.match(css, /body\.bec-learn-focus/);
+  assert.match(css, /bec-learn-stage/);
+  assert.match(css, /@media \(max-width: 720px\)[\s\S]*bec-learn-focus/);
+});
+
 test("BEC Learn does not auto-play the word when opening or switching tabs", () => {
   const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
   const start = app.indexOf("async function renderBecLearn");

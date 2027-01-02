@@ -155,6 +155,7 @@ const state = {
   addWordsCalendarOpen: false,
   addWordsCalendarMonth: "",
   cacheSyncMessage: "",
+  becLearnStarted: false,
   readerWords: [],
   localWords: [],
   localGroups: [],
@@ -555,6 +556,10 @@ async function renderVocabularyHome() {
   });
 }
 
+function isMobileLearnViewport() {
+  return window.matchMedia("(max-width: 720px)").matches;
+}
+
 async function renderBecLearn() {
   const ordered = currentBecOrderedWords();
   const dailyCount = currentBecDailyCount();
@@ -563,6 +568,9 @@ async function renderBecLearn() {
   await writeBecVocabProgress(progress);
   const learn = todayLearnState(ordered, progress, dailyCount, dateKey);
   const remainingTotal = ordered.filter((item) => !learn.progress.learnedIds.includes(item.id)).length;
+  const mobile = isMobileLearnViewport();
+  const started = mobile && state.becLearnStarted && !learn.complete && Boolean(learn.word);
+  document.body.classList.toggle("bec-learn-focus", started);
   main.innerHTML = renderBecLearnPage({
     word: learn.word,
     theme: becThemeForWord(learn.word),
@@ -575,6 +583,8 @@ async function renderBecLearn() {
     mark: learn.word ? learn.progress.marks[learn.word.id] || "" : "",
     complete: learn.complete,
     speakerIcon: speakerIcon(),
+    mobile,
+    started,
   });
 }
 
@@ -2255,6 +2265,7 @@ async function render() {
   stopDictationPlayback();
   document.body.classList.remove("write-typing");
   document.body.classList.remove("write-focus");
+  document.body.classList.remove("bec-learn-focus");
   if (state.dictationSession) {
     state.dictationSession.fromNavigation = true;
     state.dictationSession.skipAutoPlay = true;
@@ -2266,6 +2277,9 @@ async function render() {
   applyFontScale();
   offlineBanner.hidden = !state.usedCache;
   const parts = route();
+  if (!(parts[0] === "vocabulary" && parts[1] === "bec" && parts[2] !== "words")) {
+    state.becLearnStarted = false;
+  }
   const previousRouteKey = state.lastRouteKey;
   try {
     if (!state.publishedWords.length) {
@@ -3421,6 +3435,16 @@ document.addEventListener("click", async (event) => {
     else vocab.index = (vocab.index || 0) + 1;
     await writeStore("vocabulary", vocab);
     await renderPractice(state.quizMode);
+    return;
+  }
+  if (action === "bec-learn-begin") {
+    state.becLearnStarted = true;
+    await renderBecLearn();
+    return;
+  }
+  if (action === "bec-learn-back") {
+    state.becLearnStarted = false;
+    await renderBecLearn();
     return;
   }
   if (action === "bec-learn-mark") {
