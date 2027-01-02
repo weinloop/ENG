@@ -182,6 +182,40 @@ test("calendar day numbers stay centered in each date cell", () => {
   assert.match(rule[0], /text-align:\s*center/);
 });
 
+test("word popup details are left aligned", () => {
+  const css = readFileSync(new URL("../site/css/app.css", import.meta.url), "utf8");
+  const detail = css.match(/\.speak-word-detail\s*\{[^}]+\}/);
+  const example = css.match(/\.speak-example-row\s*\{\s*display:\s*flex;[^}]+\}/);
+  assert.ok(detail, "missing .speak-word-detail rule");
+  assert.ok(example, "missing .speak-example-row rule");
+  assert.match(detail[0], /align-items:\s*(flex-start|start)/);
+  assert.match(detail[0], /text-align:\s*left/);
+  assert.doesNotMatch(detail[0], /text-align:\s*center/);
+  assert.match(example[0], /justify-content:\s*(flex-start|start)/);
+});
+
+test("the dictation Play label stays centered in its button", () => {
+  const css = readFileSync(new URL("../site/css/app.css", import.meta.url), "utf8");
+  const rule = css.match(/\.dictation-play\s*\{[^}]+\}/);
+  assert.ok(rule, "missing .dictation-play rule");
+  assert.match(rule[0], /justify-content:\s*center/);
+});
+
+test("Speak dialogue speakers share one column and the sentence line height", () => {
+  const css = readFileSync(new URL("../site/css/app.css", import.meta.url), "utf8");
+  const line = css.match(/\.dialogue-line\s*\{[^}]+\}/);
+  const speaker = css.match(/\.dialogue-speaker\s*\{[^}]+\}/);
+  const passage = css.match(/\.speak-list p,\s*\.speak-passage\s*\{[^}]+\}/);
+  assert.ok(line, "missing .dialogue-line rule");
+  assert.ok(speaker, "missing .dialogue-speaker rule");
+  assert.ok(passage, "missing .speak-passage rule");
+  assert.match(line[0], /grid-template-columns:\s*auto\s+[\d.]+em\s+1fr/);
+  assert.match(speaker[0], /font-size:\s*1\.12rem/);
+  assert.match(speaker[0], /line-height:\s*1\.7/);
+  assert.match(passage[0], /font-size:\s*1\.12rem/);
+  assert.match(passage[0], /line-height:\s*1\.7/);
+});
+
 test("the speak calendar lays out December 2026 from Sunday and keeps every day", () => {
   const days = calendarDays("2026-12");
   assert.equal(days[0].date, "");

@@ -706,6 +706,7 @@ textarea {
 
 .dictation-play {
   min-width: 88px;
+  justify-content: center;
 }
 
 .dictation-progress {
@@ -1051,8 +1052,8 @@ textarea {
 .speak-word-detail {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
   margin-top: 8px;
 }
 
@@ -1065,13 +1066,13 @@ textarea {
 .speak-word-detail .word-relations,
 .speak-word-detail .speak-example-row {
   margin: 0;
-  max-width: 36ch;
+  width: 100%;
 }
 
 .speak-example-row {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-start;
   gap: 8px;
 }
 
@@ -1404,14 +1405,22 @@ textarea {
 
 .dialogue-line {
   display: grid;
-  grid-template-columns: auto auto 1fr;
+  grid-template-columns: auto 1.2em 1fr;
   gap: 8px;
   align-items: start;
   margin: 0;
 }
 
+.dialogue-line .icon-btn {
+  width: 32px;
+  height: calc(1.12rem * 1.7);
+}
+
 .dialogue-speaker {
+  font-family: var(--serif);
+  font-size: 1.12rem;
   font-weight: 700;
+  line-height: 1.7;
   color: var(--accent);
 }
 
