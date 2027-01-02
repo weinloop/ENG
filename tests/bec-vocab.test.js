@@ -157,10 +157,9 @@ test("BEC Learn card shows word details, audio, and Hard or Simple", () => {
     doneToday: 0,
     dailyCount: 2,
     mark: "",
+    started: true,
     speakerIcon: "<svg></svg>",
   });
-  assert.match(html, /href="#\/vocabulary\/bec"/);
-  assert.match(html, /href="#\/vocabulary\/bec\/words"/);
   assert.match(html, /vacancy/);
   assert.match(html, /\/ˈveɪkənsi\//);
   assert.match(html, /an empty job/);
@@ -205,7 +204,7 @@ test("existing vocabulary practice moves to Review and daily BEC count lives in 
   assert.match(app, /parts\[0\] === "vocabulary" && parts\[1\] === "ielts"/);
 });
 
-test("mobile BEC Learn opens with Start practice before the fullscreen card", () => {
+test("BEC Learn opens with Start practice before the popup card", () => {
   const ready = renderBecLearnPage({
     word: sampleWords[0],
     theme: "Recruitment and staffing",
@@ -214,7 +213,6 @@ test("mobile BEC Learn opens with Start practice before the fullscreen card", ()
     doneToday: 0,
     dailyCount: 2,
     remainingTotal: 6,
-    mobile: true,
     started: false,
     speakerIcon: "<svg></svg>",
   });
@@ -226,42 +224,51 @@ test("mobile BEC Learn opens with Start practice before the fullscreen card", ()
   const started = renderBecLearnPage({
     word: sampleWords[0],
     theme: "Recruitment and staffing",
-    index: 0,
+    index: 1,
     total: 2,
     doneToday: 0,
     dailyCount: 2,
     remainingTotal: 6,
-    mobile: true,
     started: true,
     speakerIcon: "<svg></svg>",
   });
+  assert.match(started, /bec-learn-overlay/);
   assert.match(started, /data-action="bec-learn-back"/);
   assert.match(started, /vacancy/);
   assert.match(started, /data-action="bec-learn-mark"[^>]*data-mark="hard"/);
   assert.match(started, /data-action="bec-learn-mark"[^>]*data-mark="simple"/);
+  assert.match(started, /data-action="bec-learn-prev"[^>]*aria-label="Previous"/);
+  assert.match(started, /data-action="bec-learn-next"[^>]*aria-label="Next"/);
+  assert.doesNotMatch(started, /← Previous/);
+  assert.doesNotMatch(started, /Next →/);
   assert.doesNotMatch(started, /Start practice/);
   assert.doesNotMatch(started, /href="#\/vocabulary\/bec\/words"/);
 });
 
-test("desktop BEC Learn still opens on the word card", () => {
+test("BEC Learn synonyms and antonyms wrap onto separate lines", () => {
   const html = renderBecLearnPage({
-    word: sampleWords[0],
+    word: {
+      ...sampleWords[0],
+      synonyms: ["opening", "empty post", "job opening"],
+      antonyms: ["filled post", "occupied role"],
+    },
     theme: "Recruitment and staffing",
     index: 0,
     total: 2,
-    doneToday: 0,
-    dailyCount: 2,
+    started: true,
     speakerIcon: "<svg></svg>",
   });
-  assert.match(html, /vacancy/);
-  assert.doesNotMatch(html, /data-action="bec-learn-begin"/);
+  assert.match(html, /<ul class="bec-related-list">[\s\S]*<li>opening<\/li>[\s\S]*<li>empty post<\/li>[\s\S]*<li>job opening<\/li>/);
+  assert.match(html, /<ul class="bec-related-list">[\s\S]*<li>filled post<\/li>[\s\S]*<li>occupied role<\/li>/);
 });
 
-test("mobile BEC Learn fullscreen keeps the practice controls on screen", () => {
+test("BEC Learn popup keeps arrow controls visible and enlarges desktop type", () => {
   const css = readFileSync(new URL("../site/css/app.css", import.meta.url), "utf8");
-  assert.match(css, /body\.bec-learn-focus/);
-  assert.match(css, /bec-learn-stage/);
-  assert.match(css, /@media \(max-width: 720px\)[\s\S]*bec-learn-focus/);
+  assert.match(css, /\.bec-learn-overlay/);
+  assert.match(css, /safe-area-inset-bottom/);
+  assert.match(css, /\.bec-learn-actions/);
+  assert.match(css, /\.bec-related-list/);
+  assert.match(css, /@media \(min-width: 721px\)[\s\S]*bec-learn-overlay[\s\S]*110%/);
 });
 
 test("BEC Learn does not auto-play the word when opening or switching tabs", () => {
@@ -272,4 +279,5 @@ test("BEC Learn does not auto-play the word when opening or switching tabs", () 
   assert.match(learn, /renderBecLearnPage/);
   assert.doesNotMatch(learn, /playClip/);
   assert.doesNotMatch(learn, /autoPlay/);
+  assert.doesNotMatch(learn, /isMobileLearnViewport/);
 });

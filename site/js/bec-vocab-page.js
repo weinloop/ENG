@@ -39,7 +39,14 @@ function markButtons(wordId, mark, action) {
 function relatedLine(label, items) {
   const list = visibleWordList(items);
   if (!list.length) return "";
-  return `<p><strong>${label}</strong> ${list.map((item) => escapeHtml(item)).join(" · ")}</p>`;
+  return `
+    <div class="bec-related">
+      <strong>${label}</strong>
+      <ul class="bec-related-list">
+        ${list.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+      </ul>
+    </div>
+  `;
 }
 
 export function renderVocabularyHub({ becCount = 0, ieltsCount = 0 } = {}) {
@@ -74,7 +81,6 @@ function renderBecLearnCard({
   theme,
   index,
   total,
-  mark,
   speakerIcon,
 }) {
   return `
@@ -92,12 +98,19 @@ function renderBecLearnCard({
         <span>${escapeHtml(word.example || "")}</span>
         <button type="button" class="icon-btn" data-action="play-example" data-id="${escapeHtml(word.id)}" aria-label="Play example">${speakerIcon}</button>
       </p>
-      ${markButtons(word.id, mark, "bec-learn-mark")}
-      <div class="write-line-nav">
-        ${index > 0 ? `<button type="button" class="write-relisten" data-action="bec-learn-prev">← Previous</button>` : ""}
-        ${index + 1 < total ? `<button type="button" class="write-relisten" data-action="bec-learn-next">Next →</button>` : ""}
-      </div>
     </article>
+  `;
+}
+
+function renderBecLearnActions({ word, index, total, mark }) {
+  return `
+    <div class="bec-learn-actions">
+      ${markButtons(word.id, mark, "bec-learn-mark")}
+      <div class="bec-learn-arrows">
+        <button type="button" class="bec-learn-arrow" data-action="bec-learn-prev" aria-label="Previous"${index > 0 ? "" : " disabled"}>←</button>
+        <button type="button" class="bec-learn-arrow" data-action="bec-learn-next" aria-label="Next"${index + 1 < total ? "" : " disabled"}>→</button>
+      </div>
+    </div>
   `;
 }
 
@@ -113,40 +126,34 @@ export function renderBecLearnPage({
   mark = "",
   complete = false,
   speakerIcon = "",
-  mobile = false,
   started = false,
 } = {}) {
   const done = complete || !word;
-  const body = done
-    ? `
+  if (done) {
+    return `
+      <p class="back-row"><a href="#/vocabulary">Back to Vocabulary</a></p>
+      <h1 class="page-title">BEC</h1>
+      ${becTabs("learn")}
+      <p class="lede">${doneToday} of ${dailyCount} today · ${remainingTotal} words left</p>
       <section class="card vocab-start">
         <h2>${total ? "Today's words are done" : "No more new words"}</h2>
         <p>${doneToday} of ${dailyCount} words learned today. ${remainingTotal} words left · about ${daysLeft} day${daysLeft === 1 ? "" : "s"} at this pace.</p>
         <p><a href="#/vocabulary/bec/words">Open Words</a></p>
       </section>
-    `
-    : renderBecLearnCard({ word, theme, index, total, mark, speakerIcon });
-
-  if (mobile && started && !done) {
-    return `
-      <section class="bec-learn-stage">
-        <div class="bec-learn-top">
-          <button type="button" class="back-link" data-action="bec-learn-back" aria-label="Back">Back</button>
-          <span>${doneToday} of ${dailyCount} today</span>
-        </div>
-        ${body}
-      </section>
     `;
   }
 
-  if (mobile && !started && !done) {
+  if (started) {
     return `
-      <p class="back-row"><a href="#/vocabulary">Back to Vocabulary</a></p>
-      <h1 class="page-title">BEC</h1>
-      ${becTabs("learn")}
-      <section class="card vocab-start bec-learn-ready">
-        <p class="lede">${doneToday} of ${dailyCount} today · ${remainingTotal} words left</p>
-        <button type="button" class="write-start" data-action="bec-learn-begin">Start practice</button>
+      <section class="bec-learn-overlay" role="dialog" aria-modal="true" aria-label="Learn practice">
+        <div class="bec-learn-stage">
+          <div class="bec-learn-top">
+            <button type="button" class="back-link" data-action="bec-learn-back" aria-label="Back">Back</button>
+            <span>${doneToday} of ${dailyCount} today</span>
+          </div>
+          ${renderBecLearnCard({ word, theme, index, total, speakerIcon })}
+          ${renderBecLearnActions({ word, index, total, mark })}
+        </div>
       </section>
     `;
   }
@@ -155,8 +162,10 @@ export function renderBecLearnPage({
     <p class="back-row"><a href="#/vocabulary">Back to Vocabulary</a></p>
     <h1 class="page-title">BEC</h1>
     ${becTabs("learn")}
-    <p class="lede">${doneToday} of ${dailyCount} today · ${remainingTotal} words left</p>
-    ${body}
+    <section class="card vocab-start bec-learn-ready">
+      <p class="lede">${doneToday} of ${dailyCount} today · ${remainingTotal} words left</p>
+      <button type="button" class="write-start" data-action="bec-learn-begin">Start practice</button>
+    </section>
   `;
 }
 

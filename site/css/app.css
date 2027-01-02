@@ -1722,10 +1722,37 @@ body.write-focus .site-main {
   margin: 0;
 }
 
+.bec-learn-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+@supports (height: 100svh) {
+  .bec-learn-overlay {
+    height: 100svh;
+    max-height: 100svh;
+  }
+}
+
 .bec-learn-stage {
   display: flex;
   flex-direction: column;
-  min-height: calc(100dvh - 24px);
+  flex: 1;
+  min-height: 0;
+  width: min(720px, 100%);
+  margin-inline: auto;
 }
 
 .bec-learn-top {
@@ -1746,8 +1773,54 @@ body.write-focus .site-main {
 }
 
 .bec-learn-card {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.bec-related strong {
+  display: block;
+}
+
+.bec-related-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.bec-learn-actions {
+  flex: none;
+  padding-top: 10px;
+}
+
+.bec-learn-actions .vocab-mark-actions {
+  margin-top: 0;
+}
+
+.bec-learn-arrows {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.bec-learn-arrow {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.bec-learn-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 body.bec-learn-focus .site-header,
@@ -1760,7 +1833,7 @@ body.bec-learn-focus .site-main {
   width: 100%;
   max-width: none;
   min-height: 100dvh;
-  padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+  padding: 0;
 }
 
 body.bec-learn-focus {
@@ -1831,35 +1904,17 @@ body.bec-learn-focus {
     grid-template-columns: 1fr;
   }
 
-  body.bec-learn-focus .bec-learn-stage {
-    height: calc(100dvh - 24px);
-  }
-
-  body.bec-learn-focus .bec-learn-card {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    overflow: hidden;
-  }
-
   body.bec-learn-focus .bec-learn-word h2 {
     font-size: 1.7rem;
   }
+}
 
-  body.bec-learn-focus .bec-learn-definition,
-  body.bec-learn-focus .bec-learn-example span {
-    overflow: auto;
+@media (min-width: 721px) {
+  .bec-learn-overlay {
+    font-size: 110%;
   }
 
-  body.bec-learn-focus .vocab-mark-actions {
-    margin-top: auto;
-    flex: none;
-  }
-
-  body.bec-learn-focus .write-line-nav {
-    margin-top: 8px;
-    flex: none;
+  .bec-learn-overlay .bec-learn-word h2 {
+    font-size: 2.2rem;
   }
 }

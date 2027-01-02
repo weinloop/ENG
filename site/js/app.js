@@ -556,10 +556,6 @@ async function renderVocabularyHome() {
   });
 }
 
-function isMobileLearnViewport() {
-  return window.matchMedia("(max-width: 720px)").matches;
-}
-
 async function renderBecLearn() {
   const ordered = currentBecOrderedWords();
   const dailyCount = currentBecDailyCount();
@@ -568,8 +564,7 @@ async function renderBecLearn() {
   await writeBecVocabProgress(progress);
   const learn = todayLearnState(ordered, progress, dailyCount, dateKey);
   const remainingTotal = ordered.filter((item) => !learn.progress.learnedIds.includes(item.id)).length;
-  const mobile = isMobileLearnViewport();
-  const started = mobile && state.becLearnStarted && !learn.complete && Boolean(learn.word);
+  const started = state.becLearnStarted && !learn.complete && Boolean(learn.word);
   document.body.classList.toggle("bec-learn-focus", started);
   main.innerHTML = renderBecLearnPage({
     word: learn.word,
@@ -583,7 +578,6 @@ async function renderBecLearn() {
     mark: learn.word ? learn.progress.marks[learn.word.id] || "" : "",
     complete: learn.complete,
     speakerIcon: speakerIcon(),
-    mobile,
     started,
   });
 }
