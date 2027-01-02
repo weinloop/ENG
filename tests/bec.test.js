@@ -1,11 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import {
   completedDialogueIds,
   dialogueListLabel,
   isDialoguePracticed,
+  isLocalPracticeHost,
   markDialoguePracticed,
+  mergeLocalBecPack,
   packForDialogue,
   themeProgress,
   themeSlug,
@@ -144,14 +146,22 @@ test("the dictation home lists themes with practiced over total and keeps Histor
   assert.match(html, />History</);
   assert.doesNotMatch(html, /Practice date/);
   assert.doesNotMatch(html, /#\/speak/);
+  const due = renderDictationThemes({
+    themes: [{ slug: "recruitment-and-staffing", name: "Recruitment and staffing", practiced: 1, total: 9 }],
+    reviews: [{ id: "001", title: "Filling a vacancy", completedDate: "2027-01-02" }],
+  });
+  assert.match(due, /Write review/);
+  assert.match(due, /href="#\/dictation\/001\/review"/);
+  assert.match(due, /001 · Filling a vacancy/);
+  assert.match(due, /2027-01-02/);
 });
 
 test("a theme list uses the dialogue number and title, and marks finished dictation in bold color", () => {
   const html = renderDictationThemeList({
     theme: "Recruitment and staffing",
     dialogues: [
-      { id: "001", title: "Filling a vacancy", practiced: false },
-      { id: "002", title: "Restructuring the night shift", practiced: true },
+      { id: "001", title: "Filling a vacancy", writeDone: false, dictationDone: false },
+      { id: "002", title: "Restructuring the night shift", writeDone: true, dictationDone: true },
     ],
   });
   assert.match(html, /001 · Filling a vacancy/);
@@ -163,18 +173,51 @@ test("a theme list uses the dialogue number and title, and marks finished dictat
   assert.equal(dialogueListLabel({ id: "002", title: "Restructuring the night shift" }), "002 · Restructuring the night shift");
 });
 
-test("a dialogue practice page has Dictation and Speak tabs for the same dialogue", () => {
+test("a theme list shows Write and Dictation progress", () => {
+  const html = renderDictationThemeList({
+    theme: "Recruitment and staffing",
+    dialogues: [
+      { id: "001", title: "Filling a vacancy", writeDone: false, dictationDone: false },
+      { id: "002", title: "Restructuring the night shift", writeDone: true, dictationDone: false },
+      { id: "003", title: "Reviewing a shortlist", writeDone: false, dictationDone: true },
+      { id: "004", title: "Cover for leave and retirement", writeDone: true, dictationDone: true, reviewDue: true },
+    ],
+  });
+  assert.match(html, />001 · Filling a vacancy</);
+  assert.doesNotMatch(html, /001 · Filling a vacancy \(1\/2\)/);
+  assert.match(html, /002 · Restructuring the night shift \(1\/2\)/);
+  assert.match(html, /003 · Reviewing a shortlist \(1\/2\)/);
+  assert.match(html, />004 · Cover for leave and retirement</);
+  assert.doesNotMatch(html, /004 · Cover for leave and retirement \(1\/2\)/);
+  assert.match(html, /class="[^"]*dialogue-done[^"]*"[^>]*>[\s\S]*004 · Cover for leave and retirement/);
+  assert.doesNotMatch(html, /class="[^"]*dialogue-done[^"]*"[^>]*>[\s\S]*002 · Restructuring the night shift/);
+  assert.doesNotMatch(html, /class="[^"]*dialogue-done[^"]*"[^>]*>[\s\S]*003 · Reviewing a shortlist/);
+  const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
+  assert.match(app, /write-completed/);
+  assert.match(app, /writeDone/);
+  assert.match(app, /dictationDone/);
+  assert.match(html, /href="#\/dictation\/004\/review"/);
+  assert.match(html, />Review</);
+  assert.doesNotMatch(html, /href="#\/dictation\/001\/review"/);
+  assert.match(app, /parts\[2\] === "review"/);
+  assert.match(app, /write-review/);
+});
+
+test("a dialogue practice page has Write, Dictation, and Speak tabs for the same dialogue", () => {
   const pack = packForDialogue(bec.dialogues, "002");
   const dictationHtml = renderDialoguePractice({
     pack,
     tab: "dictation",
     words: bec.words,
+    writeHtml: "",
     dictationHtml: "<section>dictation body</section>",
     speakHtml: "",
   });
+  assert.match(dictationHtml, /data-tab="write"/);
   assert.match(dictationHtml, /data-tab="dictation"/);
   assert.match(dictationHtml, /data-tab="speak"/);
   assert.match(dictationHtml, /href="#\/dictation\/002"/);
+  assert.match(dictationHtml, /href="#\/dictation\/002\/dictation"/);
   assert.match(dictationHtml, /href="#\/dictation\/002\/speak"/);
   assert.match(dictationHtml, /dictation body/);
   const speakHtml = renderDialoguePractice({
@@ -281,6 +324,23 @@ test("cache import merges finished BEC dialogues and dialogue history", () => {
     },
   );
   assert.deepEqual(merged.stores["dictation-completed"].ids, ["001", "002"]);
+  const writeMerged = mergePracticeCache(
+    { stores: { "write-completed": { ids: ["001"] } } },
+    { stores: { "write-completed": { ids: ["002"] } } },
+  );
+  assert.deepEqual(writeMerged.stores["write-completed"].ids, ["001", "002"]);
+  const reviewMerged = mergePracticeCache(
+    { stores: { "write-review": { items: { "001": { stage: 1, dueAt: 10, completedDate: "2027-01-02" } } } } },
+    { stores: { "write-review": { items: { "002": { stage: 0, dueAt: 20, completedDate: "2027-01-03" } } } } },
+  );
+  assert.equal(reviewMerged.stores["write-review"].items["001"].stage, 1);
+  assert.equal(reviewMerged.stores["write-review"].items["002"].completedDate, "2027-01-03");
+  const graduatedMerged = mergePracticeCache(
+    { stores: { "write-review": { items: { "001": { stage: 3, dueAt: 30, completedDate: "2027-01-02" } }, graduated: [] } } },
+    { stores: { "write-review": { items: {}, graduated: ["001"] } } },
+  );
+  assert.equal(graduatedMerged.stores["write-review"].items["001"], undefined);
+  assert.deepEqual(graduatedMerged.stores["write-review"].graduated, ["001"]);
   assert.deepEqual(
     merged.stores.dictationAttempts.items.map((item) => item.id),
     ["phone", "desk"],
@@ -295,6 +355,75 @@ test("the site navigation keeps Dictation and drops the old Speak entry", () => 
   assert.match(app, /content\/bec\.json/);
   assert.doesNotMatch(app, /Practice today's spoken English/);
   assert.match(app, /#\/dictation/);
+});
+
+test("a local practice host can load a short dialogue that GitHub Pages does not publish", () => {
+  assert.equal(isLocalPracticeHost("127.0.0.1"), true);
+  assert.equal(isLocalPracticeHost("localhost"), true);
+  assert.equal(isLocalPracticeHost("weinloop.github.io"), false);
+  const merged = mergeLocalBecPack(
+    { words: [{ source: "vacancy" }], dialogues: [{ id: "001", title: "Filling a vacancy" }] },
+    { dialogues: [{ id: "000", title: "Local check", theme: "Local test" }] },
+  );
+  assert.equal(merged.dialogues[0].id, "000");
+  assert.equal(merged.dialogues[1].id, "001");
+  const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
+  const ignore = readFileSync(new URL("../.gitignore", import.meta.url), "utf8");
+  const pages = readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
+  assert.match(app, /bec-local\.json/);
+  assert.match(app, /isLocalPracticeHost/);
+  assert.match(ignore, /site\/content\/bec-local\.json/);
+  assert.match(ignore, /site\/audio\/bec\/dictation\/000/);
+  assert.match(pages, /repo\/site/);
+});
+
+test("the local practice dialogue has four short lines, target words, and audio", (t) => {
+  const localPath = new URL("../site/content/bec-local.json", import.meta.url);
+  if (!existsSync(localPath)) {
+    t.skip("local practice dialogue is not published");
+    return;
+  }
+  const local = JSON.parse(readFileSync(localPath, "utf8"));
+  const pack = packForDialogue(local.dialogues, "000");
+  assert.equal(pack.theme, "Local test");
+  assert.equal(pack.lines.length, 4);
+  for (const line of pack.lines) {
+    const count = String(line.text || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
+    assert.ok(count >= 5 && count <= 6, `${line.text} has ${count} words`);
+    const audio = new URL(`../site/audio/bec/dictation/000/${line.index}.mp3`, import.meta.url);
+    assert.equal(existsSync(audio), true, audio.pathname);
+    assert.ok(statSync(audio).size > 1000, audio.pathname);
+  }
+  assert.ok(pack.words.length >= 4);
+  for (const source of pack.words) {
+    assert.ok(
+      bec.words.some((word) => word.source === source),
+      source,
+    );
+    assert.ok(pack.lines.some((line) => line.text.toLowerCase().includes(source.toLowerCase())), source);
+  }
+  const speak = renderDialogueSpeak({ pack, words: bec.words });
+  assert.match(speak, /Target words/);
+  assert.match(speak, /vacancy/);
+  const practice = renderDialoguePractice({ pack, tab: "write" });
+  assert.match(practice, /data-tab="write"/);
+  assert.match(practice, /data-tab="dictation"/);
+  assert.match(practice, /data-tab="speak"/);
+});
+
+test("Dictation comes before Vocabulary and the home page opens Dictation", () => {
+  const index = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+  const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
+  const dictationAt = index.indexOf('href="#/dictation">Dictation<');
+  const vocabularyAt = index.indexOf('href="#/vocabulary">Vocabulary<');
+  assert.ok(dictationAt >= 0 && vocabularyAt > dictationAt);
+  assert.match(app, /if \(!location\.hash\) location\.hash = "#\/dictation"/);
+  assert.match(app, /parts\.length === 0[\s\S]*renderDictationHome/);
+  assert.match(app, /href === "#\/dictation"/);
+  assert.doesNotMatch(app, /if \(!location\.hash\) location\.hash = "#\/vocabulary"/);
 });
 
 test("theme slugs stay stable for routing", () => {

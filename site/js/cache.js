@@ -8,7 +8,10 @@ const STORE_KEYS = [
   "meaning",
   "speak-learned",
   "dictation-completed",
+  "write-completed",
+  "write-review",
   "dictationAttempts",
+  "writeWords",
 ];
 
 export function detectTerminal({ userAgent = "", width = 1024 } = {}) {
@@ -79,6 +82,28 @@ function uniqueSorted(values) {
 function attemptKey(item, index) {
   if (item?.id) return String(item.id);
   return [item?.date || "", item?.completedAt || "", item?.duration || 0, item?.deviceId || item?.terminal || "", index].join("|");
+}
+
+function mergeWriteWords(localItems, incomingItems) {
+  const merged = new Map();
+  for (const item of [...(incomingItems || []), ...(localItems || [])]) {
+    if (!item?.word || !item?.date) continue;
+    merged.set([item.date, String(item.word).toLowerCase(), item.dialogueId || ""].join("|"), item);
+  }
+  return [...merged.values()].sort((left, right) => String(right.date).localeCompare(String(left.date)));
+}
+
+function mergeWriteReview(localStore, incomingStore) {
+  const graduated = uniqueSorted([...(localStore?.graduated || []), ...(incomingStore?.graduated || [])]);
+  const items = { ...(localStore?.items || {}) };
+  for (const [id, item] of Object.entries(incomingStore?.items || {})) {
+    const current = items[id];
+    if (!current || Number(item?.stage) > Number(current.stage) || (Number(item?.stage) === Number(current.stage) && Number(item?.dueAt) >= Number(current.dueAt))) {
+      items[id] = item;
+    }
+  }
+  for (const id of graduated) delete items[id];
+  return { items, graduated };
 }
 
 function mergeAttempts(localItems, incomingItems) {
@@ -178,8 +203,18 @@ export function mergePracticeCache(local = {}, incoming = {}) {
       ...(incomingStores["dictation-completed"]?.dates || []),
     ]),
   };
+  stores["write-completed"] = {
+    ids: uniqueSorted([
+      ...(localStores["write-completed"]?.ids || []),
+      ...(incomingStores["write-completed"]?.ids || []),
+    ]),
+  };
+  stores["write-review"] = mergeWriteReview(localStores["write-review"], incomingStores["write-review"]);
   stores.dictationAttempts = {
     items: mergeAttempts(localStores.dictationAttempts?.items, incomingStores.dictationAttempts?.items),
+  };
+  stores.writeWords = {
+    items: mergeWriteWords(localStores.writeWords?.items, incomingStores.writeWords?.items),
   };
   return {
     stores,

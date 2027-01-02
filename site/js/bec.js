@@ -58,6 +58,18 @@ export function themeBySlug(dialogues, slug) {
   return themesFromPacks(dialogues).find((item) => item.slug === slug) || null;
 }
 
+export function isLocalPracticeHost(hostname = "") {
+  return hostname === "localhost" || hostname === "127.0.0.1";
+}
+
+export function mergeLocalBecPack(bec, localPack) {
+  return {
+    ...(bec || {}),
+    words: bec?.words || [],
+    dialogues: [...(localPack?.dialogues || []), ...(bec?.dialogues || [])],
+  };
+}
+
 export function becWordBySource(words, source) {
   const key = String(source || "").toLowerCase();
   return (words || []).find((item) => String(item.source || item.word || "").toLowerCase() === key) || null;

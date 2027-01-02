@@ -15,6 +15,7 @@ import {
   dictationAutoPlayOnRender,
   firstDictationErrorCaret,
   startDictationLoop,
+  startDictationTimer,
   toCanonical,
   validateDictation,
   visibleDictationHints,
@@ -147,6 +148,21 @@ test("the dictation calendar marks a completed date", () => {
   assert.match(html, />History</);
   assert.match(html, /href="#\/speak\/2026-12-31"/);
   assert.match(html, />Speak</);
+});
+
+test("dictation duration starts when the Dictation tab opens, not when Write opens", () => {
+  const openedOnWrite = startDictationTimer({ date: "000", startTime: 0, dictationStarted: false }, "write", 1_000);
+  assert.equal(openedOnWrite.startTime, 0);
+  assert.equal(openedOnWrite.dictationStarted, false);
+  const openedOnSpeak = startDictationTimer(openedOnWrite, "speak", 5_000);
+  assert.equal(openedOnSpeak.startTime, 0);
+  const openedOnDictation = startDictationTimer(openedOnSpeak, "dictation", 20_000);
+  assert.equal(openedOnDictation.startTime, 20_000);
+  assert.equal(openedOnDictation.dictationStarted, true);
+  const stayedOnDictation = startDictationTimer(openedOnDictation, "dictation", 25_000);
+  assert.equal(stayedOnDictation.startTime, 20_000);
+  const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
+  assert.match(app, /startDictationTimer/);
 });
 
 test("dictation history keeps content date, duration, completion time, and terminal", () => {

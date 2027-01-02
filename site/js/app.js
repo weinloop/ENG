@@ -53,6 +53,7 @@ import {
   dictationAutoPlayOnRender,
   nextDictationLoop,
   startDictationLoop,
+  startDictationTimer,
   validateDictation,
 } from "./dictation.js";
 import {
@@ -67,10 +68,38 @@ import {
   renderDictationThemes,
 } from "./dictation-page.js";
 import {
+  addWriteReview,
+  addWriteUnknownWords,
+  advanceWriteReviewLine,
+  applyWriteKey,
+  applyWriteReviewResult,
+  dueWriteReviewIds,
+  missingWriteReviewIds,
+  beginWritePractice,
+  chooseWriteUnscramble,
+  createWriteSession,
+  createWriteTyping,
+  dialoguePracticeTab,
+  finishWriteLine,
+  groupWriteWordsByDate,
+  scoreWriteCloze,
+  retreatWriteLine,
+  skipWriteReview,
+  skipWriteUnscramble,
+  startWriteTyping,
+  startWriteUnscramble,
+  typeWriteUnscrambleLetter,
+  writeAutoPlayOnRender,
+  writePracticeFocus,
+} from "./write.js";
+import { renderWritePractice, renderWriteWordsByDate } from "./write-page.js";
+import {
   becWordBySource,
   completedDialogueIds,
   isDialoguePracticed,
   markDialoguePracticed,
+  isLocalPracticeHost,
+  mergeLocalBecPack,
   packForDialogue,
   themeBySlug,
   themeProgress,
@@ -90,10 +119,15 @@ const state = {
   dictation: { packs: [] },
   bec: { words: [], dialogues: [] },
   dictationSession: null,
+  writeSession: null,
+  lastRouteKey: "",
   dictationCalendarMonth: "",
   dictationCalendarOpen: false,
   dictationCompletedDates: [],
   dictationCompletedIds: [],
+  writeCompletedIds: [],
+  writeReview: {},
+  writeReviewGraduated: [],
   speakLoopWords: false,
   speakLoopDialogue: false,
   speakLoopDialogueId: "",
@@ -175,9 +209,8 @@ function route() {
   document.querySelectorAll(".site-nav a").forEach((link) => {
     const href = link.getAttribute("href");
     const active =
-      (parts.length === 0 && (href === "#/" || href === "#/vocabulary")) ||
-      (parts[0] && href === `#/${parts[0]}`) ||
-      (parts.length === 0 && href === "#/vocabulary");
+      (parts.length === 0 && (href === "#/" || href === "#/dictation")) ||
+      (parts[0] && href === `#/${parts[0]}`);
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
@@ -493,30 +526,6 @@ async function renderVocabularyHome() {
       <p><a href="#/review">Open today's review plan</a></p>
       <p><a href="#/story/north-harbour">Read The Road Back to North Harbour</a></p>
       <p><a href="#/story">Read the B2 stories</a></p>
-      <div class="settings-list">
-        <div class="settings-row">
-          <span>Voice</span>
-          <select data-setting="voice">
-            <option value="andrew" ${state.settings.voice === "andrew" ? "selected" : ""}>Andrew, male neural voice</option>
-            <option value="emma" ${state.settings.voice === "emma" ? "selected" : ""}>Emma, female neural voice</option>
-          </select>
-        </div>
-        <div class="settings-row">
-          <span>Auto-play pronunciation</span>
-          <label class="switch">
-            <input type="checkbox" data-setting="autoPlay" ${state.settings.autoPlay ? "checked" : ""} />
-            <span>${state.settings.autoPlay ? "On" : "Off"}</span>
-          </label>
-        </div>
-        <div class="settings-row">
-          <span>Auto-check answers</span>
-          <label class="switch">
-            <input type="checkbox" data-setting="autoCheck" ${state.settings.autoCheck ? "checked" : ""} />
-            <span>${state.settings.autoCheck ? "On" : "Off"}</span>
-          </label>
-        </div>
-      </div>
-      <p class="muted">Meanings are shown in English.</p>
     </section>
   `;
 }
@@ -813,6 +822,30 @@ async function renderSettings() {
         </div>
         <p class="muted">Default is 12 pt at 100%. Each step changes the page by 10%.</p>
       </div>
+      <div class="settings-list">
+        <div class="settings-row">
+          <span>Voice</span>
+          <select data-setting="voice">
+            <option value="andrew" ${state.settings.voice === "andrew" ? "selected" : ""}>Andrew, male neural voice</option>
+            <option value="emma" ${state.settings.voice === "emma" ? "selected" : ""}>Emma, female neural voice</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <span>Auto-play pronunciation</span>
+          <label class="switch">
+            <input type="checkbox" data-setting="autoPlay" ${state.settings.autoPlay ? "checked" : ""} />
+            <span>${state.settings.autoPlay ? "On" : "Off"}</span>
+          </label>
+        </div>
+        <div class="settings-row">
+          <span>Auto-check answers</span>
+          <label class="switch">
+            <input type="checkbox" data-setting="autoCheck" ${state.settings.autoCheck ? "checked" : ""} />
+            <span>${state.settings.autoCheck ? "On" : "Off"}</span>
+          </label>
+        </div>
+      </div>
+      <p class="muted">Meanings are shown in English.</p>
       <div class="actions">
         <button type="submit">Save settings</button>
         <button type="button" class="secondary" data-action="clear-progress">Clear local progress</button>
@@ -1497,7 +1530,8 @@ function newDictationSession(dateKey, fromRetry = false) {
     loopCount: startDictationLoop(state.settings.dictationLoop),
     loopRemaining: startDictationLoop(state.settings.dictationLoop),
     shortcut: state.settings.dictationShortcut || defaultDictationShortcut(),
-    startTime: Date.now(),
+    startTime: 0,
+    dictationStarted: false,
     skipAutoPlay: true,
     fromRetry,
     fromNavigation: true,
@@ -1551,15 +1585,27 @@ async function renderDictationHistoryPage(requestedDate = "") {
   const date = /^\d{4}-\d{2}-\d{2}$/.test(requestedDate) ? requestedDate : "";
   state.dictationHistoryDate = date;
   const saved = (await readStore("dictationAttempts", { items: [] })) || { items: [] };
+  const savedWords = (await readStore("writeWords", { items: [] })) || { items: [] };
   if (!state.dictationHistoryCalendarMonth) {
     state.dictationHistoryCalendarMonth = (date || todayKey()).slice(0, 7);
   }
   main.innerHTML = renderDictationHistory({
     items: filterDictationHistory(saved.items, { date }).filter((item) => item.dialogueId),
+    words: (savedWords.items || []).filter((item) => !date || item.date === date),
     date,
     calendarOpen: state.dictationHistoryCalendarOpen,
     month: state.dictationHistoryCalendarMonth,
     today: todayKey(),
+  });
+}
+
+async function renderWriteWordsPage(requestedDate = "") {
+  stopDictationPlayback();
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(requestedDate) ? requestedDate : "";
+  const saved = (await readStore("writeWords", { items: [] })) || { items: [] };
+  main.innerHTML = renderWriteWordsByDate({
+    groups: groupWriteWordsByDate(saved.items, date),
+    date,
   });
 }
 
@@ -1607,7 +1653,53 @@ async function readDictationCompletedDates() {
   const saved = await readStore("dictation-completed", { ids: [], dates: [] });
   state.dictationCompletedDates = completedDictationDates(saved);
   state.dictationCompletedIds = completedDialogueIds(saved);
+  const writeSaved = await readStore("write-completed", { ids: [] });
+  state.writeCompletedIds = completedDialogueIds(writeSaved);
+  const reviewSaved = await readStore("write-review", { items: {}, graduated: [] });
+  let reviewItems = { ...(reviewSaved?.items || {}) };
+  const graduated = [...new Set((reviewSaved?.graduated || []).map((id) => String(id).padStart(3, "0")))].sort();
+  const today = todayKey();
+  const now = Date.now();
+  for (const id of missingWriteReviewIds(reviewItems, state.writeCompletedIds, graduated)) {
+    reviewItems = addWriteReview(reviewItems, id, { now, date: today });
+  }
+  state.writeReview = reviewItems;
+  state.writeReviewGraduated = graduated;
+  if (
+    JSON.stringify(reviewItems) !== JSON.stringify(reviewSaved?.items || {}) ||
+    JSON.stringify(graduated) !== JSON.stringify(reviewSaved?.graduated || [])
+  ) {
+    await writeStore("write-review", { items: reviewItems, graduated });
+  }
   return state.dictationCompletedIds;
+}
+
+async function markWriteCompleted(dialogueId) {
+  const saved = await readStore("write-completed", { ids: [] });
+  state.writeCompletedIds = markDialoguePracticed(saved, dialogueId);
+  await writeStore("write-completed", { ids: state.writeCompletedIds });
+  const reviewSaved = await readStore("write-review", { items: {}, graduated: [] });
+  const graduated = reviewSaved?.graduated || [];
+  if (graduated.includes(String(dialogueId).padStart(3, "0"))) {
+    state.writeReview = reviewSaved?.items || {};
+    state.writeReviewGraduated = graduated;
+    return;
+  }
+  state.writeReview = addWriteReview(reviewSaved?.items || {}, dialogueId, {
+    now: Date.now(),
+    date: todayKey(),
+  });
+  state.writeReviewGraduated = graduated;
+  await writeStore("write-review", { items: state.writeReview, graduated });
+}
+
+async function saveWriteReviewResult(dialogueId, correct) {
+  const reviewSaved = await readStore("write-review", { items: {}, graduated: [] });
+  const key = String(dialogueId).padStart(3, "0");
+  state.writeReview = applyWriteReviewResult(reviewSaved?.items || {}, dialogueId, correct, Date.now());
+  const graduated = [...new Set([...(reviewSaved?.graduated || []), ...(!state.writeReview[key] && correct ? [key] : [])])].sort();
+  state.writeReviewGraduated = graduated;
+  await writeStore("write-review", { items: state.writeReview, graduated });
 }
 
 function currentBecPack(dialogueId = state.dictationSession?.date) {
@@ -1632,7 +1724,16 @@ async function renderDictationHome() {
     const progress = themeProgress(state.bec.dialogues, state.dictationCompletedIds, theme.name);
     return { ...theme, practiced: progress.practiced, total: progress.total };
   });
-  main.innerHTML = renderDictationThemes({ themes });
+  const dueIds = dueWriteReviewIds(state.writeReview);
+  const reviews = dueIds
+    .map((id) => packForDialogue(state.bec.dialogues, id))
+    .filter(Boolean)
+    .map((pack) => ({
+      id: pack.id,
+      title: pack.title,
+      completedDate: state.writeReview[pack.id]?.completedDate || "",
+    }));
+  main.innerHTML = renderDictationThemes({ themes, reviews });
 }
 
 async function renderDictationTheme(slug) {
@@ -1646,7 +1747,9 @@ async function renderDictationTheme(slug) {
     theme: theme.name,
     dialogues: theme.dialogues.map((dialogue) => ({
       ...dialogue,
-      practiced: isDialoguePracticed(state.dictationCompletedIds, dialogue.id),
+      writeDone: isDialoguePracticed(state.writeCompletedIds, dialogue.id),
+      dictationDone: isDialoguePracticed(state.dictationCompletedIds, dialogue.id),
+      reviewDue: dueWriteReviewIds(state.writeReview).includes(dialogue.id),
     })),
   });
 }
@@ -1655,9 +1758,156 @@ function currentDialogueRoute() {
   const parts = route();
   return {
     id: parts[1] || "",
-    tab: parts[2] === "speak" ? "speak" : "dictation",
+    tab: dialoguePracticeTab(parts[2] || ""),
     result: parts[2] === "result",
   };
+}
+
+function resetWriteSession() {
+  state.writeSession = null;
+}
+
+function sameDialoguePracticeRoute(routeKey, dialogueId) {
+  return routeKey === `dictation/${dialogueId}` || String(routeKey || "").startsWith(`dictation/${dialogueId}/`);
+}
+
+function ensureWriteSession(pack) {
+  if (!state.writeSession || state.writeSession.dialogueId !== pack.id) {
+    state.writeSession = createWriteSession(pack);
+  }
+  return state.writeSession;
+}
+
+function writeAudioSrc(pack, session) {
+  const lineIndex = session.lineIndexes[session.index] ?? session.index;
+  return currentDictationAudio(pack, lineIndex);
+}
+
+function bindWritePlayer(pack, autoPlay) {
+  const session = state.writeSession;
+  const player = state.dictationPlayer;
+  if (!session || session.phase === "ready" || session.phase === "cloze" || session.phase === "done") return;
+  const src = writeAudioSrc(pack, session);
+  player.onended = () => {
+    if (state.writeSession !== session) return;
+    session.playing = false;
+    session.heard = true;
+    session.skipAutoPlay = true;
+    const button = document.querySelector("[data-action='write-replay']");
+    if (button) {
+      button.textContent = "Play";
+      button.setAttribute("aria-label", "Replay");
+    }
+    if (session.phase === "listen" || session.phase === "type") {
+      renderWrite(pack);
+    }
+  };
+  player.onerror = () => {
+    session.playing = false;
+  };
+  const srcChanged = player.getAttribute("data-src") !== src;
+  let started = false;
+  const start = () => {
+    if (started || state.writeSession !== session) return;
+    started = true;
+    player.play().then(() => {
+      session.playing = true;
+      const button = document.querySelector("[data-action='write-replay']");
+      if (button) {
+        button.textContent = "Pause";
+        button.setAttribute("aria-label", "Pause");
+      }
+    }).catch(() => {
+      session.playing = false;
+    });
+    if (session.phase === "type") document.querySelector("#write-input")?.focus();
+  };
+  player.oncanplay = autoPlay ? start : null;
+  if (srcChanged) {
+    player.src = src;
+    player.setAttribute("data-src", src);
+    player.load();
+  } else if (autoPlay && player.readyState >= 2) {
+    start();
+  }
+}
+
+function replayWrite() {
+  const session = state.writeSession;
+  const player = state.dictationPlayer;
+  if (!session || !player) return;
+  if (player.ended || player.currentTime >= (player.duration || 0)) player.currentTime = 0;
+  player.play().then(() => {
+    session.playing = true;
+  }).catch(() => {
+    session.playing = false;
+  });
+}
+
+async function renderWrite(pack) {
+  const session = ensureWriteSession(pack);
+  const autoPlay = writeAutoPlayOnRender({
+    phase: session.phase,
+    fromNavigation: Boolean(session.fromNavigation),
+    skipAutoPlay: session.skipAutoPlay,
+  });
+  session.fromNavigation = false;
+  document.body.classList.toggle("write-focus", writePracticeFocus(session.phase));
+  document.body.classList.toggle("write-typing", session.phase === "type");
+  main.innerHTML = renderDialoguePractice({
+    pack,
+    tab: "write",
+    writeHtml: renderWritePractice({ pack, session, words: state.bec.words }),
+  });
+  bindWritePlayer(pack, autoPlay);
+  if (session.phase === "type") document.querySelector("#write-input")?.focus();
+}
+
+async function advanceWriteAfterTyping(pack) {
+  const session = state.writeSession;
+  if (!session?.typing?.complete) return;
+  state.writeSession = startWriteUnscramble(session, pack);
+  await renderWrite(pack);
+}
+
+async function handleWriteEnter() {
+  const pack = currentBecPack(currentDialogueRoute().id);
+  const session = state.writeSession;
+  if (!pack || !session) return;
+  if (session.phase === "ready") {
+    state.writeSession = beginWritePractice(session, pack);
+    await renderWrite(pack);
+    return;
+  }
+  if (session.phase === "listen") {
+    stopDictationPlayback();
+    state.writeSession = startWriteTyping(session, pack);
+    state.writeSession.playing = false;
+    await renderWrite(pack);
+    return;
+  }
+  if (session.phase === "type" && session.typing.complete) {
+    await advanceWriteAfterTyping(pack);
+    return;
+  }
+  if (session.phase === "review") {
+    await confirmWriteWords();
+  }
+}
+
+async function confirmWriteWords() {
+  const pack = currentBecPack(currentDialogueRoute().id);
+  const session = state.writeSession;
+  if (!pack || !session || session.phase !== "review") return;
+  const saved = (await readStore("writeWords", { items: [] })) || { items: [] };
+  saved.items = addWriteUnknownWords(saved.items, {
+    words: session.selectedWords || [],
+    date: todayKey(),
+    dialogueId: pack.id,
+  });
+  await writeStore("writeWords", saved);
+  state.writeSession = finishWriteLine(session, pack, state.bec.words);
+  await renderWrite(pack);
 }
 
 function markDictationHints() {
@@ -1750,7 +2000,7 @@ function replayDictation() {
 
 async function finishDictation(pack) {
   const session = state.dictationSession;
-  const duration = Math.round((Date.now() - session.startTime) / 1000);
+  const duration = Math.round((Date.now() - (session.startTime || Date.now())) / 1000);
   const completedAt = new Date().toISOString();
   const terminal = currentTerminal();
   const deviceId = currentDeviceId();
@@ -1797,7 +2047,23 @@ async function finishDictation(pack) {
   location.hash = `#/dictation/${pack.id}/result`;
 }
 
-async function renderDictation(requestedId, showResult = false, tab = "dictation") {
+async function renderWriteReview(dialogueId) {
+  const pack = packForDialogue(state.bec.dialogues, dialogueId);
+  if (!pack) {
+    location.hash = "#/dictation";
+    return;
+  }
+  await readDictationCompletedDates();
+  if (!dueWriteReviewIds(state.writeReview).includes(pack.id)) {
+    location.hash = `#/dictation/${pack.id}`;
+    return;
+  }
+  stopDictationPlayback();
+  state.writeSession = { ...createWriteSession(pack), review: true };
+  await renderWrite(pack);
+}
+
+async function renderDictation(requestedId, showResult = false, tab = "write") {
   const pack = packForDialogue(state.bec.dialogues, requestedId);
   if (!pack) {
     location.hash = "#/dictation";
@@ -1807,6 +2073,7 @@ async function renderDictation(requestedId, showResult = false, tab = "dictation
     stopDictationPlayback();
     state.dictationSession = newDictationSession(pack.id);
   }
+  state.dictationSession = startDictationTimer(state.dictationSession, tab);
   await readDictationCompletedDates();
   if (showResult && state.dictationSession.attempt) {
     stopDictationPlayback();
@@ -1814,7 +2081,12 @@ async function renderDictation(requestedId, showResult = false, tab = "dictation
     return;
   }
   if (showResult) {
-    location.hash = `#/dictation/${pack.id}`;
+    location.hash = `#/dictation/${pack.id}/dictation`;
+    return;
+  }
+  if (tab === "write") {
+    stopSpeakPlayback();
+    await renderWrite(pack);
     return;
   }
   if (tab === "speak") {
@@ -1878,7 +2150,7 @@ async function handleDictationEnter() {
     session.currentTime = 0;
     session.duration = 0;
     session.skipAutoPlay = false;
-    await renderDictation(session.date);
+    await renderDictation(session.date, false, "dictation");
     return;
   }
   const input = document.querySelector("#dictation-input");
@@ -1898,21 +2170,27 @@ async function handleDictationEnter() {
       skipped: false,
     });
   }
-  await renderDictation(session.date);
+  await renderDictation(session.date, false, "dictation");
 }
 
 async function render() {
   closeReaderWordDialog();
   stopSpeakPlayback();
   stopDictationPlayback();
+  document.body.classList.remove("write-typing");
+  document.body.classList.remove("write-focus");
   if (state.dictationSession) {
     state.dictationSession.fromNavigation = true;
     state.dictationSession.skipAutoPlay = true;
+  }
+  if (state.writeSession) {
+    state.writeSession.fromNavigation = true;
   }
   applyTheme();
   applyFontScale();
   offlineBanner.hidden = !state.usedCache;
   const parts = route();
+  const previousRouteKey = state.lastRouteKey;
   try {
     if (!state.publishedWords.length) {
       const [words, vocabulary, schedule, bec, northHarbour] = await Promise.all([
@@ -1926,6 +2204,14 @@ async function render() {
       state.publishedQuestions = vocabulary.questions || [];
       state.schedule = schedule;
       state.bec = { words: bec.words || [], dialogues: bec.dialogues || [] };
+      if (isLocalPracticeHost(location.hostname)) {
+        try {
+          const localResponse = await fetch("./content/bec-local.json");
+          if (localResponse.ok) state.bec = mergeLocalBecPack(state.bec, await localResponse.json());
+        } catch {
+          // Local practice content is optional.
+        }
+      }
       state.readerWords = northHarbour.words || [];
       await hydrateLexicon();
     }
@@ -1950,15 +2236,25 @@ async function render() {
       await renderDictationHistoryPage(parts[2] || "");
       return;
     }
+    if (parts[0] === "dictation" && parts[1] === "words") {
+      await renderWriteWordsPage(parts[2] || "");
+      return;
+    }
     if (parts[0] === "dictation" && parts[1] === "theme") {
       await renderDictationTheme(parts[2] || "");
       return;
     }
-    if (parts[0] === "dictation" && parts[1]) {
-      await renderDictation(parts[1], parts[2] === "result", parts[2] === "speak" ? "speak" : "dictation");
+    if (parts[0] === "dictation" && parts[1] && parts[2] === "review") {
+      resetWriteSession();
+      await renderWriteReview(parts[1]);
       return;
     }
-    if (parts[0] === "dictation") {
+    if (parts[0] === "dictation" && parts[1]) {
+      if (!sameDialoguePracticeRoute(previousRouteKey, parts[1])) resetWriteSession();
+      await renderDictation(parts[1], parts[2] === "result", dialoguePracticeTab(parts[2] || ""));
+      return;
+    }
+    if (parts.length === 0 || (parts[0] === "dictation" && !parts[1])) {
       await renderDictationHome();
       return;
     }
@@ -1968,7 +2264,7 @@ async function render() {
     state.speakWordSource = "";
     state.speakCalendarMonth = "";
     state.speakCalendarOpen = false;
-    if (parts.length === 0 || (parts[0] === "vocabulary" && parts.length === 1)) await renderVocabularyHome();
+    if (parts[0] === "vocabulary" && parts.length === 1) await renderVocabularyHome();
     else if (parts[0] === "vocabulary" && parts[1] === "practice") {
       state.practicePool = "all";
       await renderPractice("practice");
@@ -1999,6 +2295,8 @@ async function render() {
     else await renderVocabularyHome();
   } catch (error) {
     renderError(error.message || "The page could not load.");
+  } finally {
+    state.lastRouteKey = parts.join("/");
   }
 }
 
@@ -2104,7 +2402,76 @@ async function checkQuiz(notSure) {
 }
 
 document.addEventListener("keydown", async (event) => {
-  if (route()[0] === "dictation" && state.dictationSession && !state.dictationSession.finished) {
+  if (route()[0] === "dictation" && currentDialogueRoute().tab === "write" && state.writeSession) {
+    const session = state.writeSession;
+    if (event.key === "Escape" && session.phase === "listen") {
+      event.preventDefault();
+      stopDictationPlayback();
+      state.writeSession = {
+        ...session,
+        phase: "ready",
+        playing: false,
+        skipAutoPlay: true,
+      };
+      await renderWrite(currentBecPack(session.dialogueId));
+      return;
+    }
+    if (event.key === "Escape" && session.phase === "type") {
+      event.preventDefault();
+      stopDictationPlayback();
+      state.writeSession = {
+        ...session,
+        phase: "listen",
+        playing: false,
+        skipAutoPlay: true,
+      };
+      await renderWrite(currentBecPack(session.dialogueId));
+      return;
+    }
+    if (event.key === " " && session.phase !== "ready" && session.phase !== "type" && session.phase !== "unscramble") {
+      event.preventDefault();
+      replayWrite();
+      return;
+    }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      await handleWriteEnter();
+      return;
+    }
+    if (session.phase === "type") {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key === "Backspace" || event.key === " " || event.key.length === 1) {
+        event.preventDefault();
+        session.typing = applyWriteKey(session.typing, event.key);
+        if (session.typing.complete) {
+          await advanceWriteAfterTyping(currentBecPack(session.dialogueId));
+          return;
+        }
+        await renderWrite(currentBecPack(session.dialogueId));
+      }
+      return;
+    }
+    if (session.phase === "unscramble" && event.key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault();
+      session.unscramble = typeWriteUnscrambleLetter(session.unscramble, event.key);
+      if (session.unscramble.complete) session.phase = "review";
+      await renderWrite(currentBecPack(session.dialogueId));
+      return;
+    }
+    if (session.phase === "review" && (event.key === "r" || event.key === "R")) {
+      event.preventDefault();
+      const pack = currentBecPack(session.dialogueId);
+      state.writeSession = startWriteTyping({ ...session, phase: "listen" }, pack);
+      await renderWrite(pack);
+      return;
+    }
+  }
+  if (
+    route()[0] === "dictation" &&
+    currentDialogueRoute().tab === "dictation" &&
+    state.dictationSession &&
+    !state.dictationSession.finished
+  ) {
     const isMac = isMacPlatform(navigator.platform, navigator.userAgent);
     if (isReplayShortcut(event, state.dictationSession.shortcut, isMac)) {
       event.preventDefault();
@@ -2123,7 +2490,7 @@ document.addEventListener("keydown", async (event) => {
   if (state.dictationCalendarOpen) {
     state.dictationCalendarOpen = false;
     keepDictationAudio();
-    if (route()[0] === "dictation") await renderDictation(route()[1], route()[2] === "result");
+    if (route()[0] === "dictation") await renderDictation(route()[1], route()[2] === "result", currentDialogueRoute().tab);
     return;
   }
   if (state.speakWordSource) {
@@ -2192,7 +2559,7 @@ document.addEventListener("change", async (event) => {
   state.settings[setting] = value;
   writeSettings(state.settings);
   if (setting === "voice" || setting === "autoPlay" || setting === "autoCheck") {
-    await renderVocabularyHome();
+    await renderSettings();
   }
 });
 
@@ -2275,7 +2642,7 @@ document.addEventListener("click", async (event) => {
   if (state.dictationCalendarOpen && event.target.id === "dictation-calendar-dialog") {
     state.dictationCalendarOpen = false;
     keepDictationAudio();
-    await renderDictation(route()[1], route()[2] === "result");
+    await renderDictation(route()[1], route()[2] === "result", currentDialogueRoute().tab);
     return;
   }
   if (state.dictationHistoryCalendarOpen && event.target.id === "history-calendar-dialog") {
@@ -2292,6 +2659,149 @@ document.addEventListener("click", async (event) => {
   if (!control) return;
   const action = control.dataset.action;
 
+  if (action === "write-begin" || action === "write-start") {
+    await handleWriteEnter();
+    return;
+  }
+  if (action === "write-relisten") {
+    const session = state.writeSession;
+    const pack = currentBecPack(session?.dialogueId);
+    if (!session || !pack) return;
+    stopDictationPlayback();
+    state.writeSession = retreatWriteLine(session, pack);
+    await renderWrite(pack);
+    replayWrite();
+    return;
+  }
+  if (action === "write-next-line") {
+    const session = state.writeSession;
+    const pack = currentBecPack(session?.dialogueId);
+    if (!session || !pack) return;
+    stopDictationPlayback();
+    state.writeSession = advanceWriteReviewLine(session, pack);
+    await renderWrite(pack);
+    replayWrite();
+    return;
+  }
+  if (action === "write-replay") {
+    const session = state.writeSession;
+    if (!session) return;
+    if (session.playing) {
+      stopDictationPlayback();
+      session.playing = false;
+      control.textContent = "Play";
+    } else {
+      replayWrite();
+      control.textContent = "Pause";
+    }
+    return;
+  }
+  if (action === "write-chip") {
+    const session = state.writeSession;
+    const pack = currentBecPack(session?.dialogueId);
+    if (!session || !pack || session.phase !== "unscramble") return;
+    session.unscramble = chooseWriteUnscramble(session.unscramble, control.dataset.word || "");
+    if (session.unscramble.complete) session.phase = "review";
+    await renderWrite(pack);
+    return;
+  }
+  if (action === "write-skip-unscramble") {
+    const session = state.writeSession;
+    const pack = currentBecPack(session?.dialogueId);
+    if (!session || !pack || session.phase !== "unscramble") return;
+    state.writeSession = skipWriteUnscramble(session);
+    await renderWrite(pack);
+    return;
+  }
+  if (action === "write-retry-line") {
+    const session = state.writeSession;
+    const pack = currentBecPack(session?.dialogueId);
+    if (!session || !pack) return;
+    state.writeSession = startWriteTyping({ ...session, phase: "listen" }, pack);
+    await renderWrite(pack);
+    return;
+  }
+  if (action === "write-next") {
+    await handleWriteEnter();
+    return;
+  }
+  if (action === "write-pick-word") {
+    const session = state.writeSession;
+    const pack = currentBecPack(session?.dialogueId);
+    if (!session || !pack || session.phase !== "review") return;
+    const word = control.dataset.word || "";
+    const selected = new Set(session.selectedWords || []);
+    if (selected.has(word)) selected.delete(word);
+    else selected.add(word);
+    session.selectedWords = [...selected];
+    await renderWrite(pack);
+    return;
+  }
+  if (action === "write-confirm-words") {
+    await confirmWriteWords();
+    return;
+  }
+  if (action === "write-skip-words") {
+    const session = state.writeSession;
+    const pack = currentBecPack(session?.dialogueId);
+    if (!session || !pack || session.phase !== "review") return;
+    state.writeSession = skipWriteReview(session, pack, state.bec.words);
+    await renderWrite(pack);
+    return;
+  }
+  if (action === "write-cloze") {
+    const session = state.writeSession;
+    const pack = currentBecPack(session?.dialogueId);
+    if (!session || !pack) return;
+    session.answers = { ...session.answers, [control.dataset.index]: control.dataset.option || "" };
+    await renderWrite(pack);
+    return;
+  }
+  if (action === "write-cloze-submit") {
+    const session = state.writeSession;
+    const pack = currentBecPack(session?.dialogueId);
+    if (!session || !pack || !session.cloze) return;
+    const answers = session.cloze.map((_, index) => session.answers?.[index] || "");
+    const scored = scoreWriteCloze(session.cloze, answers);
+    if (scored.wrongIndexes.length && !session.retry) {
+      const first = scored.wrongIndexes[0];
+      state.writeSession = {
+        ...session,
+        retry: true,
+        index: 0,
+        progressIndex: 0,
+        lineIndexes: scored.wrongIndexes,
+        phase: "listen",
+        typing: createWriteTyping(pack.lines[first]?.text || ""),
+        unscramble: null,
+        cloze: null,
+        answers: {},
+        skipAutoPlay: false,
+      };
+    } else {
+      session.phase = "done";
+      session.result = {
+        correctCount: scored.correctCount,
+        totalCount: session.cloze.length,
+        retried: Boolean(session.retry),
+      };
+      await markWriteCompleted(pack.id);
+      if (session.review && !session.reviewApplied) {
+        await saveWriteReviewResult(pack.id, scored.correctCount === session.cloze.length);
+        session.reviewApplied = true;
+      }
+    }
+    await renderWrite(pack);
+    return;
+  }
+  if (action === "write-again") {
+    const pack = currentBecPack(currentDialogueRoute().id);
+    if (!pack) return;
+    stopDictationPlayback();
+    state.writeSession = { ...createWriteSession(pack), review: Boolean(state.writeSession?.review) };
+    await renderWrite(pack);
+    return;
+  }
   if (action === "dismiss-notice") {
     localStorage.setItem("english-practice-notice", "dismissed");
     render();
@@ -2435,13 +2945,13 @@ document.addEventListener("click", async (event) => {
       state.dictationCalendarMonth = monthKey(selectedDictationDate(route()[1]));
     }
     keepDictationAudio();
-    await renderDictation(route()[1], route()[2] === "result");
+    await renderDictation(route()[1], route()[2] === "result", currentDialogueRoute().tab);
     return;
   }
   if (action === "close-dictation-calendar") {
     state.dictationCalendarOpen = false;
     keepDictationAudio();
-    await renderDictation(route()[1], route()[2] === "result");
+    await renderDictation(route()[1], route()[2] === "result", currentDialogueRoute().tab);
     return;
   }
   if (action === "dictation-month") {
@@ -2451,7 +2961,7 @@ document.addEventListener("click", async (event) => {
     if (months.length && next >= months[0] && next <= months.at(-1)) {
       state.dictationCalendarMonth = next;
       keepDictationAudio();
-      await renderDictation(route()[1], route()[2] === "result");
+      await renderDictation(route()[1], route()[2] === "result", currentDialogueRoute().tab);
     }
     return;
   }
@@ -2502,7 +3012,7 @@ document.addEventListener("click", async (event) => {
     session.loopRemaining = startDictationLoop(session.loopCount);
     session.currentTime = 0;
     session.duration = 0;
-    await renderDictation(session.date);
+    await renderDictation(session.date, false, "dictation");
     return;
   }
   if (action === "dictation-next-line") {
@@ -2521,7 +3031,7 @@ document.addEventListener("click", async (event) => {
     session.loopRemaining = startDictationLoop(session.loopCount);
     session.currentTime = 0;
     session.duration = 0;
-    await renderDictation(session.date);
+    await renderDictation(session.date, false, "dictation");
     return;
   }
   if (action === "dictation-hint") {
@@ -2533,7 +3043,7 @@ document.addEventListener("click", async (event) => {
     const current = input ? input.value : session.input;
     session.input = `${current.trim()}${current.trim() ? " " : ""}${hint}`.trim();
     session.skipAutoPlay = true;
-    await renderDictation(session.date);
+    await renderDictation(session.date, false, "dictation");
     return;
   }
   if (action === "dictation-skip") {
@@ -2548,7 +3058,7 @@ document.addEventListener("click", async (event) => {
     session.validation = line.text.trim().split(/\s+/).map((word) => ({ text: word, status: "correct", errorIndex: -1 }));
     session.results = session.results.filter((item) => item.index !== session.index);
     session.results.push({ index: session.index, userInput: "SKIPPED", correct: false, skipped: true });
-    await renderDictation(session.date);
+    await renderDictation(session.date, false, "dictation");
     return;
   }
   if (action === "dictation-enter") {
@@ -2567,8 +3077,8 @@ document.addEventListener("click", async (event) => {
     const dialogueId = currentDialogueRoute().id;
     stopDictationPlayback();
     state.dictationSession = newDictationSession(dialogueId, true);
-    if (location.hash === `#/dictation/${dialogueId}`) await renderDictation(dialogueId);
-    else location.hash = `#/dictation/${dialogueId}`;
+    if (location.hash === `#/dictation/${dialogueId}/dictation`) await renderDictation(dialogueId, false, "dictation");
+    else location.hash = `#/dictation/${dialogueId}/dictation`;
     return;
   }
   if (action === "toggle-speak-calendar") {
@@ -2861,6 +3371,6 @@ window.addEventListener("load", async () => {
       // Practice still works without offline cache.
     }
   }
-  if (!location.hash) location.hash = "#/vocabulary";
+  if (!location.hash) location.hash = "#/dictation";
   else render();
 });

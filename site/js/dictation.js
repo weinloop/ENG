@@ -857,6 +857,15 @@ export function dictationAudioUrl(dialogueId, index) {
   return `./audio/bec/dictation/${dialogueId}/${index}.mp3`;
 }
 
+export function startDictationTimer(session, tab = "", now = Date.now()) {
+  if (!session || tab !== "dictation" || session.dictationStarted) return session;
+  return {
+    ...session,
+    startTime: now,
+    dictationStarted: true,
+  };
+}
+
 export function formatClock(seconds) {
   const total = Math.max(0, Math.floor(Number(seconds) || 0));
   const minutes = Math.floor(total / 60);

@@ -80,6 +80,29 @@ test("date fields use an English calendar instead of a native date input", () =>
   assert.match(dictationPage, /Practice date/);
 });
 
+test("Vocabulary settings live on the Settings page", () => {
+  const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
+  const vocabStart = app.indexOf("async function renderVocabularyHome");
+  const vocabEnd = app.indexOf("function currentQuestion");
+  const settingsStart = app.indexOf("async function renderSettings");
+  const settingsEnd = app.indexOf("function recallBackHref");
+  const vocabulary = app.slice(vocabStart, vocabEnd);
+  const settings = app.slice(settingsStart, settingsEnd);
+  assert.doesNotMatch(vocabulary, /Auto-play pronunciation/);
+  assert.doesNotMatch(vocabulary, /Auto-check answers/);
+  assert.doesNotMatch(vocabulary, /data-setting="voice"/);
+  assert.doesNotMatch(vocabulary, /Meanings are shown in English/);
+  assert.match(settings, /data-setting="voice"/);
+  assert.match(settings, /Auto-play pronunciation/);
+  assert.match(settings, /Auto-check answers/);
+  assert.match(settings, /Meanings are shown in English/);
+  const changeStart = app.indexOf('const setting = event.target.dataset.setting;');
+  const changeHandler = app.slice(changeStart, app.indexOf('document.addEventListener("submit"', changeStart));
+  assert.match(changeHandler, /setting === "voice" \|\| setting === "autoPlay" \|\| setting === "autoCheck"/);
+  assert.match(changeHandler, /await renderSettings\(\)/);
+  assert.doesNotMatch(changeHandler, /await renderVocabularyHome\(\)/);
+});
+
 test("the site title and home heading use English Practice", () => {
   const index = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
   const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");

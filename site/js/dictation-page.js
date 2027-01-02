@@ -199,7 +199,7 @@ function renderValidation(session) {
   `;
 }
 
-export function renderDictationThemes({ themes = [] } = {}) {
+export function renderDictationThemes({ themes = [], reviews = [] } = {}) {
   const cards = themes
     .map(
       (theme) => `
@@ -210,12 +210,31 @@ export function renderDictationThemes({ themes = [] } = {}) {
       `,
     )
     .join("");
+  const reviewRows = reviews
+    .map(
+      (item) => `
+        <a class="dialogue-row" href="#/dictation/${escapeHtml(item.id)}/review">
+          ${escapeHtml(dialogueListLabel(item))}
+          <span class="muted">${escapeHtml(item.completedDate || "")}</span>
+        </a>
+      `,
+    )
+    .join("");
   return `
     <div class="toolbar">
       <h1 class="page-title">Dictation</h1>
       <a class="button secondary" href="#/dictation/history">History</a>
     </div>
     <p class="lede">Choose a workplace theme. Practiced counts only finished dictation.</p>
+    ${
+      reviews.length
+        ? `<section class="card write-review-list">
+            <h2>Write review</h2>
+            <p class="muted">Due Write dialogues. Review uses the same listen, type, rebuild, and word steps.</p>
+            ${reviewRows}
+          </section>`
+        : ""
+    }
     <section class="theme-grid">${cards}</section>
   `;
 }
@@ -223,9 +242,15 @@ export function renderDictationThemes({ themes = [] } = {}) {
 export function renderDictationThemeList({ theme = "", dialogues = [] } = {}) {
   const rows = dialogues
     .map((dialogue) => {
-      const label = dialogueListLabel(dialogue);
-      const classes = ["dialogue-row", dialogue.practiced ? "dialogue-done" : ""].filter(Boolean).join(" ");
-      return `<a class="${classes}" href="#/dictation/${escapeHtml(dialogue.id)}">${escapeHtml(label)}</a>`;
+      const writeDone = Boolean(dialogue.writeDone);
+      const dictationDone = Boolean(dialogue.dictationDone || dialogue.practiced);
+      const doneCount = Number(writeDone) + Number(dictationDone);
+      const label = `${dialogueListLabel(dialogue)}${doneCount === 1 ? " (1/2)" : ""}`;
+      const classes = ["dialogue-row", doneCount === 2 ? "dialogue-done" : ""].filter(Boolean).join(" ");
+      const review = dialogue.reviewDue
+        ? `<a class="dialogue-review" href="#/dictation/${escapeHtml(dialogue.id)}/review">Review</a>`
+        : "";
+      return `<div class="${classes}"><a href="#/dictation/${escapeHtml(dialogue.id)}">${escapeHtml(label)}</a>${review}</div>`;
     })
     .join("");
   return `
@@ -235,8 +260,9 @@ export function renderDictationThemeList({ theme = "", dialogues = [] } = {}) {
   `;
 }
 
-export function renderDialoguePractice({ pack, tab = "dictation", dictationHtml = "", speakHtml = "" } = {}) {
-  const dictationOn = tab !== "speak";
+export function renderDialoguePractice({ pack, tab = "write", writeHtml = "", dictationHtml = "", speakHtml = "" } = {}) {
+  const current = tab === "speak" || tab === "dictation" ? tab : "write";
+  const body = current === "speak" ? speakHtml : current === "dictation" ? dictationHtml : writeHtml;
   return `
     <p class="back-row"><a href="#/dictation/theme/${escapeHtml(
       String(pack.theme || "")
@@ -246,10 +272,11 @@ export function renderDialoguePractice({ pack, tab = "dictation", dictationHtml 
     )}">Back to ${escapeHtml(pack.theme || "theme")}</a></p>
     <h1 class="page-title">${escapeHtml(dialogueListLabel(pack))}</h1>
     <div class="dialogue-tabs" role="tablist">
-      <a class="dialogue-tab${dictationOn ? " is-on" : ""}" role="tab" data-tab="dictation" aria-selected="${dictationOn}" href="#/dictation/${escapeHtml(pack.id)}">Dictation</a>
-      <a class="dialogue-tab${dictationOn ? "" : " is-on"}" role="tab" data-tab="speak" aria-selected="${!dictationOn}" href="#/dictation/${escapeHtml(pack.id)}/speak">Speak</a>
+      <a class="dialogue-tab${current === "write" ? " is-on" : ""}" role="tab" data-tab="write" aria-selected="${current === "write"}" href="#/dictation/${escapeHtml(pack.id)}">Write</a>
+      <a class="dialogue-tab${current === "dictation" ? " is-on" : ""}" role="tab" data-tab="dictation" aria-selected="${current === "dictation"}" href="#/dictation/${escapeHtml(pack.id)}/dictation">Dictation</a>
+      <a class="dialogue-tab${current === "speak" ? " is-on" : ""}" role="tab" data-tab="speak" aria-selected="${current === "speak"}" href="#/dictation/${escapeHtml(pack.id)}/speak">Speak</a>
     </div>
-    ${dictationOn ? dictationHtml : speakHtml}
+    ${body}
   `;
 }
 
@@ -434,7 +461,7 @@ export function renderDictationResult({ pack, attempt }) {
       </div>
     </section>
     <div class="actions quiz-actions">
-      <a class="button" href="#/dictation/${escapeHtml(pack.id || pack.date)}">Back</a>
+      <a class="button" href="#/dictation/${escapeHtml(pack.id || pack.date)}/dictation">Back</a>
       <button type="button" class="secondary" data-action="dictation-retry">Practice again</button>
     </div>
   `;
@@ -447,6 +474,7 @@ export function currentDictationAudio(pack, index) {
 
 export function renderDictationHistory({
   items = [],
+  words = [],
   date = "",
   calendarOpen = false,
   month = "",
@@ -468,7 +496,10 @@ export function renderDictationHistory({
         .join("")
     : `<p class="muted">No dictation practice is saved${date ? ` for ${escapeHtml(date)}` : ""} yet.</p>`;
   return `
-    <h1 class="page-title">Dictation history</h1>
+    <div class="toolbar">
+      <h1 class="page-title">Dictation history</h1>
+      <a class="button secondary" href="#/dictation/words">Unknown words</a>
+    </div>
     <p class="lede">Practiced dictation, newest first, with the dialogue, duration, finish time, and terminal.</p>
     <form class="card dictation-history-filter" id="dictation-history-filter">
       <div class="history-date-field">
@@ -503,6 +534,16 @@ export function renderDictationHistory({
         <span>Terminal</span>
       </div>
       ${rows}
+    </section>
+    <section class="card">
+      <h2>Unknown words</h2>
+      ${
+        words.length
+          ? `<p class="write-word-list">${words
+              .map((item) => `<a href="#/dictation/words/${escapeHtml(item.date)}">${escapeHtml(item.word)}</a>`)
+              .join("")}</p>`
+          : `<p class="muted">No unknown words are saved${date ? ` for ${escapeHtml(date)}` : ""} yet.</p>`
+      }
     </section>
   `;
 }

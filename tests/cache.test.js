@@ -73,6 +73,29 @@ test("import merges dictation history from another terminal without duplicating"
   assert.equal(again.stores.dictationAttempts.items.length, 2);
 });
 
+test("import merges Write unknown words from another terminal", () => {
+  const merged = mergePracticeCache(
+    {
+      stores: {
+        writeWords: {
+          items: [{ word: "vacancy", date: "2027-01-02", dialogueId: "001" }],
+        },
+      },
+    },
+    {
+      stores: {
+        writeWords: {
+          items: [
+            { word: "vacancy", date: "2027-01-02", dialogueId: "001" },
+            { word: "job-sharing", date: "2027-01-01", dialogueId: "002" },
+          ],
+        },
+      },
+    },
+  );
+  assert.equal(merged.stores.writeWords.items.length, 2);
+});
+
 test("settings page offers cache export and import", () => {
   const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
   assert.match(app, /data-action="export-cache"/);

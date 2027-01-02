@@ -388,6 +388,12 @@ textarea {
   gap: 6px;
 }
 
+.settings-form .switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .font-size-control {
   display: grid;
   gap: 8px;
@@ -1360,11 +1366,32 @@ textarea {
 }
 
 .dialogue-row {
-  display: block;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   padding: 10px 0;
   border-top: 1px solid var(--line);
   color: inherit;
   text-decoration: none;
+}
+
+.dialogue-row a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dialogue-review {
+  flex: none;
+  color: var(--accent);
+}
+
+.write-review-list {
+  margin: 0 0 18px;
+}
+
+.write-review-list h2 {
+  margin: 0 0 8px;
 }
 
 .dialogue-row:first-child {
@@ -1396,6 +1423,258 @@ textarea {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
+}
+
+.write-stage {
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0 24px;
+}
+
+.write-stage.is-typing,
+.write-stage.is-focus {
+  min-height: calc(100vh - 72px);
+  justify-content: center;
+}
+
+body.write-typing .site-header,
+body.write-typing .back-row,
+body.write-typing .page-title,
+body.write-typing .dialogue-tabs,
+body.write-focus .site-header,
+body.write-focus .back-row,
+body.write-focus .page-title,
+body.write-focus .dialogue-tabs {
+  display: none;
+}
+
+body.write-typing .site-main,
+body.write-focus .site-main {
+  width: min(1200px, calc(100% - 48px));
+  padding-top: 28px;
+}
+
+.write-progress {
+  height: 3px;
+  margin: 0 0 48px;
+  background: var(--line);
+}
+
+.write-progress span {
+  display: block;
+  height: 100%;
+  background: #b5523a;
+}
+
+.write-sentence {
+  margin: 8vh auto 40px;
+  max-width: min(92vw, 1100px);
+  font-family: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: calc(2.15rem * var(--font-scale, 1));
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+
+.write-stage.is-typing .write-sentence,
+.write-stage.is-focus .write-sentence {
+  margin: 0 auto;
+  width: 100%;
+}
+
+.write-hint {
+  margin: 0 auto 28px;
+  max-width: min(92vw, 1100px);
+  color: var(--muted);
+  text-align: center;
+}
+
+.write-build {
+  min-height: 1.8em;
+}
+
+.write-caret {
+  display: inline-block;
+  width: 0.7em;
+  margin-left: 0.08em;
+  border-bottom: 3px solid #b5523a;
+  vertical-align: baseline;
+}
+
+.write-stage.is-focus .write-chips {
+  justify-content: center;
+  width: min(92vw, 1100px);
+  margin: 36px auto 0;
+}
+
+.write-blind {
+  filter: blur(8px);
+  user-select: none;
+}
+
+.write-start {
+  align-self: center;
+}
+
+.write-ready {
+  min-height: calc(100vh - 280px);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.write-ready .lede {
+  margin: 0;
+}
+
+.write-ready .write-start {
+  align-self: center;
+}
+
+.write-line-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.write-relisten {
+  align-self: center;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.write-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 48px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.write-shortcuts kbd {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+}
+
+.write-pick {
+  width: min(92vw, 1100px);
+  margin: 0 auto;
+}
+
+.write-pick-sentence {
+  display: block;
+}
+
+.write-pick-word {
+  display: inline;
+  margin: 0;
+  padding: 0 0.08em;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.write-pick-word:hover,
+.write-pick-word.is-on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.write-word-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.write-word-list span,
+.write-word-list a {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.write-word-day h2 {
+  margin-bottom: 12px;
+}
+
+.write-char.write-done {
+  color: var(--ok);
+}
+
+.write-char.write-current {
+  border-bottom: 2px solid var(--accent);
+}
+
+.write-char.write-wrong {
+  color: var(--warn);
+  border-bottom: 2px solid var(--warn);
+}
+
+.write-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.write-chips,
+.write-cloze-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.write-chip.is-on,
+.write-cloze-options .is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.write-chip.is-wrong {
+  background: #c0392b;
+  border-color: #c0392b;
+  color: #fff;
+}
+
+.write-help p {
+  margin: 0 0 8px;
+}
+
+.write-cloze-item {
+  margin-bottom: 18px;
+}
+
+.write-cloze-stem {
+  font-family: var(--serif);
+  font-size: 1.2rem;
 }
 
 .dialogue-script {
