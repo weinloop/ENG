@@ -1536,6 +1536,7 @@ body.write-focus .site-main {
 .write-line-nav {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 12px;
   margin: 16px 0 0;
 }

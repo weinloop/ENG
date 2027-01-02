@@ -53,10 +53,16 @@ function renderShortcuts(session) {
 function renderRelisten(session) {
   const previous = writeCanGoPrevious(session);
   const next = writeCanGoNext(session);
-  if (!previous && !next) return "";
+  const skipAction = session.phase === "unscramble"
+    ? "write-skip-unscramble"
+    : session.phase === "review"
+      ? "write-skip-words"
+      : "";
+  if (!previous && !next && !skipAction) return "";
   return `
     <div class="write-line-nav">
       ${previous ? `<button type="button" class="write-relisten" data-action="write-relisten" aria-label="Previous sentence">← Previous</button>` : ""}
+      ${skipAction ? `<button type="button" class="secondary" data-action="${skipAction}">Skip</button>` : ""}
       ${next ? `<button type="button" class="write-relisten" data-action="write-next-line" aria-label="Next sentence">Next →</button>` : ""}
     </div>
   `;
@@ -88,7 +94,6 @@ function renderPickWords(session) {
       <p class="muted">Select unknown words, then confirm.</p>
       <div class="actions quiz-actions">
         <button type="button" class="secondary" data-action="write-retry-line">Practice again</button>
-        <button type="button" class="secondary" data-action="write-skip-words">Skip</button>
         <button type="button" data-action="write-confirm-words">Confirm</button>
       </div>
     </div>
@@ -185,9 +190,6 @@ export function renderWritePractice({ pack, session } = {}) {
                    return `<button type="button" class="secondary write-chip${wrong}" data-action="write-chip" data-word="${escapeHtml(phrase)}">${escapeHtml(phrase)}</button>`;
                  })
                  .join("")}
-             </div>
-             <div class="actions quiz-actions">
-               <button type="button" class="secondary" data-action="write-skip-unscramble">Skip</button>
              </div>`
           : ""
       }

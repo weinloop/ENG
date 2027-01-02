@@ -277,6 +277,19 @@ test("unscramble can be skipped and then asks for unknown words", () => {
   const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
   assert.match(app, /write-skip-unscramble/);
   assert.match(app, /skipWriteUnscramble/);
+  assert.ok(html.indexOf("write-shortcuts") < html.indexOf("write-skip-unscramble"));
+  assert.match(html, /write-line-nav[\s\S]*write-skip-unscramble/);
+  const later = renderWritePractice({
+    pack,
+    session: {
+      ...session,
+      index: 1,
+      progressIndex: 1,
+      heard: true,
+    },
+    words: bec.words,
+  });
+  assert.match(later, /write-line-nav[\s\S]*write-relisten[\s\S]*write-skip-unscramble/);
 });
 
 test("unknown-word pick can be skipped without saving words", () => {
@@ -296,6 +309,20 @@ test("unknown-word pick can be skipped without saving words", () => {
   const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
   assert.match(app, /write-skip-words/);
   assert.match(app, /skipWriteReview/);
+  assert.ok(html.indexOf("write-shortcuts") < html.indexOf("write-skip-words"));
+  assert.match(html, /write-line-nav[\s\S]*write-skip-words/);
+  assert.doesNotMatch(html.slice(html.indexOf("quiz-actions"), html.indexOf("write-shortcuts")), /write-skip-words/);
+  const later = renderWritePractice({
+    pack,
+    session: {
+      ...session,
+      index: 1,
+      progressIndex: 1,
+      heard: true,
+    },
+    words: bec.words,
+  });
+  assert.match(later, /write-line-nav[\s\S]*write-relisten[\s\S]*write-skip-words/);
 });
 
 test("after a sentence, Write lets the learner pick unknown words and confirm them", () => {
