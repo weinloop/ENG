@@ -78,14 +78,10 @@ export function renderIeltsVocabularyPage() {
 
 function renderBecLearnCard({
   word,
-  theme,
-  index,
-  total,
   speakerIcon,
 }) {
   return `
     <article class="card bec-learn-card">
-      <p class="kicker">${escapeHtml(theme)} · ${index + 1} / ${total}</p>
       <div class="bec-learn-word">
         <h2>${escapeHtml(word.word)}</h2>
         <button type="button" class="icon-btn" data-action="play-word" data-id="${escapeHtml(word.id)}" aria-label="Play ${escapeHtml(word.word)}">${speakerIcon}</button>
@@ -105,11 +101,9 @@ function renderBecLearnCard({
 function renderBecLearnActions({ word, index, total, mark }) {
   return `
     <div class="bec-learn-actions">
+      <button type="button" class="bec-learn-arrow" data-action="bec-learn-prev" aria-label="Previous"${index > 0 ? "" : " disabled"}>←</button>
       ${markButtons(word.id, mark, "bec-learn-mark")}
-      <div class="bec-learn-arrows">
-        <button type="button" class="bec-learn-arrow" data-action="bec-learn-prev" aria-label="Previous"${index > 0 ? "" : " disabled"}>←</button>
-        <button type="button" class="bec-learn-arrow" data-action="bec-learn-next" aria-label="Next"${index + 1 < total ? "" : " disabled"}>→</button>
-      </div>
+      <button type="button" class="bec-learn-arrow" data-action="bec-learn-next" aria-label="Next"${index + 1 < total ? "" : " disabled"}>→</button>
     </div>
   `;
 }
@@ -149,9 +143,10 @@ export function renderBecLearnPage({
         <div class="bec-learn-stage">
           <div class="bec-learn-top">
             <button type="button" class="back-link" data-action="bec-learn-back" aria-label="Back">Back</button>
-            <span>${doneToday} of ${dailyCount} today</span>
+            <span class="bec-learn-progress">${index + 1} / ${total}</span>
+            <span class="bec-learn-top-spacer" aria-hidden="true"></span>
           </div>
-          ${renderBecLearnCard({ word, theme, index, total, speakerIcon })}
+          ${renderBecLearnCard({ word, speakerIcon })}
           ${renderBecLearnActions({ word, index, total, mark })}
         </div>
       </section>

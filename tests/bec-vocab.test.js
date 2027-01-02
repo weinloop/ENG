@@ -245,6 +245,27 @@ test("BEC Learn opens with Start practice before the popup card", () => {
   assert.doesNotMatch(started, /href="#\/vocabulary\/bec\/words"/);
 });
 
+test("BEC Learn popup shows only card progress at the top and puts marks between the arrows", () => {
+  const html = renderBecLearnPage({
+    word: sampleWords[0],
+    theme: "Recruitment and staffing",
+    index: 5,
+    total: 30,
+    doneToday: 1,
+    dailyCount: 30,
+    started: true,
+    speakerIcon: "<svg></svg>",
+  });
+  assert.match(html, /class="bec-learn-progress"[^>]*>6 \/ 30</);
+  assert.doesNotMatch(html, /1 of 30 today/);
+  assert.doesNotMatch(html, /Recruitment and staffing/);
+  assert.doesNotMatch(html, /class="kicker"/);
+  assert.match(
+    html,
+    /data-action="bec-learn-prev"[\s\S]*data-mark="hard"[\s\S]*data-mark="simple"[\s\S]*data-action="bec-learn-next"/,
+  );
+});
+
 test("BEC Learn synonyms and antonyms wrap onto separate lines", () => {
   const html = renderBecLearnPage({
     word: {
@@ -268,6 +289,7 @@ test("BEC Learn popup keeps arrow controls visible and enlarges desktop type", (
   assert.match(css, /safe-area-inset-bottom/);
   assert.match(css, /\.bec-learn-actions/);
   assert.match(css, /\.bec-related-list/);
+  assert.match(css, /\.bec-learn-card[\s\S]*flex:\s*1/);
   assert.match(css, /@media \(min-width: 721px\)[\s\S]*bec-learn-overlay[\s\S]*110%/);
 });
 
