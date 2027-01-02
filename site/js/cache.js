@@ -12,6 +12,7 @@ const STORE_KEYS = [
   "write-review",
   "dictationAttempts",
   "writeWords",
+  "bec-vocab",
 ];
 
 export function detectTerminal({ userAgent = "", width = 1024 } = {}) {
@@ -91,6 +92,18 @@ function mergeWriteWords(localItems, incomingItems) {
     merged.set([item.date, String(item.word).toLowerCase(), item.dialogueId || ""].join("|"), item);
   }
   return [...merged.values()].sort((left, right) => String(right.date).localeCompare(String(left.date)));
+}
+
+function mergeBecVocab(localStore, incomingStore) {
+  const left = localStore || {};
+  const right = incomingStore || {};
+  return {
+    marks: { ...(right.marks || {}), ...(left.marks || {}) },
+    learnedIds: uniqueSorted([...(left.learnedIds || []), ...(right.learnedIds || [])]),
+    dayKey: left.dayKey || right.dayKey || "",
+    todayIds: (left.todayIds && left.todayIds.length ? left.todayIds : right.todayIds) || [],
+    cardIndex: Math.max(Number(left.cardIndex) || 0, Number(right.cardIndex) || 0),
+  };
 }
 
 function mergeWriteReview(localStore, incomingStore) {
@@ -216,6 +229,7 @@ export function mergePracticeCache(local = {}, incoming = {}) {
   stores.writeWords = {
     items: mergeWriteWords(localStores.writeWords?.items, incomingStores.writeWords?.items),
   };
+  stores["bec-vocab"] = mergeBecVocab(localStores["bec-vocab"], incomingStores["bec-vocab"]);
   return {
     stores,
     settings: { ...(local.settings || {}) },

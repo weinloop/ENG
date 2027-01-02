@@ -94,6 +94,24 @@ import {
 } from "./write.js";
 import { renderWritePractice, renderWriteWordsByDate } from "./write-page.js";
 import {
+  advanceLearnCard,
+  applyWordMark,
+  daysToFinish,
+  ensureTodayLearnProgress,
+  moveLearnCard,
+  normalizeBecVocabProgress,
+  normalizeDailyCount,
+  orderedBecWords,
+  todayLearnState,
+  wordsForSheet,
+} from "./bec-vocab.js";
+import {
+  renderBecLearnPage,
+  renderBecWordsPage,
+  renderIeltsVocabularyPage,
+  renderVocabularyHub,
+} from "./bec-vocab-page.js";
+import {
   becWordBySource,
   completedDialogueIds,
   isDialoguePracticed,
@@ -503,31 +521,77 @@ function renderLevelDialog() {
   `;
 }
 
+function currentBecOrderedWords() {
+  return orderedBecWords(state.bec.dialogues, state.bec.words);
+}
+
+function currentBecDailyCount() {
+  return normalizeDailyCount(state.settings.becDailyWords, currentBecOrderedWords().length);
+}
+
+async function readBecVocabProgress() {
+  return normalizeBecVocabProgress(await readStore("bec-vocab", {}));
+}
+
+async function writeBecVocabProgress(progress) {
+  await writeStore("bec-vocab", normalizeBecVocabProgress(progress));
+}
+
+function becThemeForWord(word) {
+  const source = String(word?.source || word?.word || "").toLowerCase();
+  const dialogue = (state.bec.dialogues || []).find((item) =>
+    item.id !== "000" &&
+    item.theme !== "Local test" &&
+    (item.words || []).some((entry) => String(entry).toLowerCase() === source),
+  );
+  return dialogue?.theme || "";
+}
+
 async function renderVocabularyHome() {
-  const vocab = await getVocabState();
-  const level = PRACTICE_LEVEL;
-  const counts = levelCounts();
-  main.innerHTML = `
-    ${setNotice()}
-    <h1 class="page-title">English Practice</h1>
-    <section class="card vocab-start">
-      <div class="level-banner">
-        <div>
-          <p class="kicker">Current level</p>
-          <h2>Level ${escapeHtml(level)}</h2>
-          <p class="muted">${counts[level] || 0} published question${counts[level] === 1 ? "" : "s"}</p>
-        </div>
-      </div>
-      <button type="button" data-action="continue-practice">Continue</button>
-      <p><a href="#/vocabulary/meaning">Choose the meaning of a word</a></p>
-      <p><a href="#/vocabulary/recall">Recall the word from its English meaning</a></p>
-      <p><a href="#/vocabulary/phrases">Practice phrases</a></p>
-      <p><a href="#/dictation">Practice workplace dictation</a></p>
-      <p><a href="#/review">Open today's review plan</a></p>
-      <p><a href="#/story/north-harbour">Read The Road Back to North Harbour</a></p>
-      <p><a href="#/story">Read the B2 stories</a></p>
-    </section>
-  `;
+  const ordered = currentBecOrderedWords();
+  main.innerHTML = renderVocabularyHub({
+    becCount: ordered.length,
+    ieltsCount: state.publishedWords.length,
+  });
+}
+
+async function renderBecLearn() {
+  const ordered = currentBecOrderedWords();
+  const dailyCount = currentBecDailyCount();
+  const dateKey = todayKey();
+  let progress = ensureTodayLearnProgress(ordered, await readBecVocabProgress(), dailyCount, dateKey);
+  await writeBecVocabProgress(progress);
+  const learn = todayLearnState(ordered, progress, dailyCount, dateKey);
+  const remainingTotal = ordered.filter((item) => !learn.progress.learnedIds.includes(item.id)).length;
+  main.innerHTML = renderBecLearnPage({
+    word: learn.word,
+    theme: becThemeForWord(learn.word),
+    index: learn.index,
+    total: learn.total,
+    doneToday: learn.doneToday,
+    dailyCount: learn.dailyCount,
+    remainingTotal,
+    daysLeft: daysToFinish(remainingTotal, dailyCount),
+    mark: learn.word ? learn.progress.marks[learn.word.id] || "" : "",
+    complete: learn.complete,
+    speakerIcon: speakerIcon(),
+  });
+}
+
+async function renderBecWords(sheet = "total") {
+  const ordered = currentBecOrderedWords();
+  const progress = await readBecVocabProgress();
+  const safeSheet = sheet === "hard" || sheet === "simple" ? sheet : "total";
+  main.innerHTML = renderBecWordsPage({
+    sheet: safeSheet,
+    words: wordsForSheet(ordered, progress.marks, safeSheet),
+    marks: progress.marks,
+    speakerIcon: speakerIcon(),
+  });
+}
+
+function renderIeltsVocabulary() {
+  main.innerHTML = renderIeltsVocabularyPage();
 }
 
 function currentQuestion(vocab) {
@@ -627,7 +691,7 @@ async function renderPractice(mode = "practice") {
       <div class="empty">
         <h1 class="page-title">${mode === "review" || mode === "plan" ? "Review" : `Level ${escapeHtml(vocab.level)}`}</h1>
         <p>${mode === "plan" ? "This review group is finished." : mode === "review" ? "No questions are due for review yet." : "No questions are published for this level yet."}</p>
-        <p><a href="${mode === "review" || mode === "plan" ? "#/review" : "#/vocabulary"}">${mode === "review" || mode === "plan" ? "Back to review" : "Back to vocabulary settings"}</a></p>
+        <p><a href="#/review">${mode === "review" || mode === "plan" ? "Back to review" : "Back to review"}</a></p>
       </div>
     `;
     return;
@@ -641,7 +705,7 @@ async function renderPractice(mode = "practice") {
   main.innerHTML = `
     <section class="vocab-card quiz-card">
       <div class="vocab-top">
-        <a class="back-link" href="${mode === "plan" || mode === "review" ? "#/review" : state.practicePool === "phrases" ? "#/vocabulary/phrases" : "#/vocabulary"}" aria-label="Back">Back</a>
+        <a class="back-link" href="${mode === "plan" || mode === "review" ? "#/review" : state.practicePool === "phrases" ? "#/review/phrases" : "#/review"}" aria-label="Back">Back</a>
         <strong>${mode === "plan" ? escapeHtml(state.planTitle) : state.practicePool === "phrases" ? "Phrases" : `Level ${escapeHtml(mode === "review" ? question.level : vocab.level)}`}</strong>
       </div>
       ${state.levelNotice ? `<p class="notice">${escapeHtml(state.levelNotice)}</p>` : ""}
@@ -722,6 +786,13 @@ async function renderReviewHome() {
           .join("")}
       </div>
       <p><a href="#/review/add">Add the next 10 words</a></p>
+    </section>
+    <section class="card vocab-start">
+      <h2>Vocabulary practice</h2>
+      <button type="button" data-action="continue-practice">Continue</button>
+      <p><a href="#/review/meaning">Choose the meaning of a word</a></p>
+      <p><a href="#/review/recall-all">Recall the word from its English meaning</a></p>
+      <p><a href="#/review/phrases">Practice phrases</a></p>
     </section>
     <section class="card vocab-start">
       <h2>Missed questions</h2>
@@ -844,7 +915,12 @@ async function renderSettings() {
             <span>${state.settings.autoCheck ? "On" : "Off"}</span>
           </label>
         </div>
+        <div class="settings-row">
+          <span>BEC words per day</span>
+          <input type="number" name="becDailyWords" min="1" max="${Math.max(currentBecOrderedWords().length, 1)}" value="${currentBecDailyCount()}" />
+        </div>
       </div>
+      <p class="muted">${currentBecOrderedWords().length} BEC words · about ${daysToFinish(currentBecOrderedWords().length, currentBecDailyCount())} days at this pace.</p>
       <p class="muted">Meanings are shown in English.</p>
       <div class="actions">
         <button type="submit">Save settings</button>
@@ -867,9 +943,9 @@ async function renderSettings() {
 
 function recallBackHref() {
   if (state.recallScope === "plan") return "#/review";
-  if (state.recallScope === "phrases") return "#/vocabulary/phrases";
+  if (state.recallScope === "phrases") return "#/review/phrases";
   if (state.recallScope === "marked") return "#/story";
-  return "#/vocabulary";
+  return "#/review";
 }
 
 function buildRecallQueue(scope) {
@@ -885,7 +961,7 @@ function buildRecallQueue(scope) {
 async function renderPhraseHome() {
   const phrases = phraseItems(state.words);
   main.innerHTML = `
-    <p class="kicker"><a href="#/vocabulary">Vocabulary</a></p>
+    <p class="kicker"><a href="#/review">Review</a></p>
     <h1 class="page-title">Phrases</h1>
     <section class="card vocab-start">
       <p>${phrases.length} phrases and phrasal verbs from the current list.</p>
@@ -937,7 +1013,7 @@ async function renderMeaning() {
       <div class="empty">
         <h1 class="page-title">Meanings</h1>
         <p>No words are ready yet.</p>
-        <p><a href="#/vocabulary">Back to vocabulary</a></p>
+        <p><a href="#/review">Back to review</a></p>
       </div>
     `;
     return;
@@ -948,7 +1024,7 @@ async function renderMeaning() {
   main.innerHTML = `
     <section class="vocab-card quiz-card">
       <div class="vocab-top">
-        <a class="back-link" href="#/vocabulary" aria-label="Back">Back</a>
+        <a class="back-link" href="#/review" aria-label="Back">Back</a>
         <strong>Meaning</strong>
       </div>
       ${renderDailyStats(daily)}
@@ -2265,24 +2341,33 @@ async function render() {
     state.speakCalendarMonth = "";
     state.speakCalendarOpen = false;
     if (parts[0] === "vocabulary" && parts.length === 1) await renderVocabularyHome();
-    else if (parts[0] === "vocabulary" && parts[1] === "practice") {
+    else if (parts[0] === "vocabulary" && parts[1] === "bec" && parts[2] === "words") await renderBecWords(parts[3] || "total");
+    else if (parts[0] === "vocabulary" && parts[1] === "bec") await renderBecLearn();
+    else if (parts[0] === "vocabulary" && parts[1] === "ielts") renderIeltsVocabulary();
+    else if (parts[0] === "vocabulary" && parts[1] === "practice") location.hash = "#/review/continue";
+    else if (parts[0] === "vocabulary" && parts[1] === "recall") location.hash = "#/review/recall-all";
+    else if (parts[0] === "vocabulary" && parts[1] === "meaning") location.hash = "#/review/meaning";
+    else if (parts[0] === "vocabulary" && parts[1] === "phrases" && parts[2] === "practice") location.hash = "#/review/phrases/practice";
+    else if (parts[0] === "vocabulary" && parts[1] === "phrases" && parts[2] === "recall") location.hash = "#/review/phrases/recall";
+    else if (parts[0] === "vocabulary" && parts[1] === "phrases") location.hash = "#/review/phrases";
+    else if (parts[0] === "review" && parts[1] === "continue") {
       state.practicePool = "all";
       await renderPractice("practice");
     }
-    else if (parts[0] === "vocabulary" && parts[1] === "recall") {
+    else if (parts[0] === "review" && parts[1] === "meaning") await renderMeaning();
+    else if (parts[0] === "review" && parts[1] === "recall-all") {
       state.recallScope = "all";
       await renderRecall();
     }
-    else if (parts[0] === "vocabulary" && parts[1] === "meaning") await renderMeaning();
-    else if (parts[0] === "vocabulary" && parts[1] === "phrases" && parts[2] === "practice") {
+    else if (parts[0] === "review" && parts[1] === "phrases" && parts[2] === "practice") {
       state.practicePool = "phrases";
       await renderPractice("practice");
     }
-    else if (parts[0] === "vocabulary" && parts[1] === "phrases" && parts[2] === "recall") {
+    else if (parts[0] === "review" && parts[1] === "phrases" && parts[2] === "recall") {
       state.recallScope = "phrases";
       await renderRecall();
     }
-    else if (parts[0] === "vocabulary" && parts[1] === "phrases") await renderPhraseHome();
+    else if (parts[0] === "review" && parts[1] === "phrases") await renderPhraseHome();
     else if (parts[0] === "review" && parts[1] === "practice") await renderPractice("review");
     else if (parts[0] === "review" && parts[1] === "plan") await renderPractice("plan");
     else if (parts[0] === "review" && parts[1] === "recall") {
@@ -2614,6 +2699,7 @@ document.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = new FormData(event.target);
   state.settings.theme = form.get("theme");
+  state.settings.becDailyWords = normalizeDailyCount(form.get("becDailyWords"), currentBecOrderedWords().length);
   writeSettings(state.settings);
   applyTheme();
   applyFontScale();
@@ -2843,13 +2929,13 @@ document.addEventListener("click", async (event) => {
   }
   if (action === "continue-practice") {
     state.practicePool = "all";
-    location.hash = "#/vocabulary/practice";
+    location.hash = "#/review/continue";
     return;
   }
   if (action === "start-phrase-practice") {
     state.practicePool = "phrases";
     state.phraseIndex = 0;
-    location.hash = "#/vocabulary/phrases/practice";
+    location.hash = "#/review/phrases/practice";
     return;
   }
   if (action === "start-recall") {
@@ -2857,9 +2943,9 @@ document.addEventListener("click", async (event) => {
     state.recallQueue = [];
     state.recallIndex = 0;
     if (state.recallScope === "plan") location.hash = "#/review/recall";
-    else if (state.recallScope === "phrases") location.hash = "#/vocabulary/phrases/recall";
+    else if (state.recallScope === "phrases") location.hash = "#/review/phrases/recall";
     else if (state.recallScope === "marked") location.hash = "#/story/recall";
-    else location.hash = "#/vocabulary/recall";
+    else location.hash = "#/review/recall-all";
     return;
   }
   if (action === "choose-meaning") {
@@ -3156,7 +3242,8 @@ document.addEventListener("click", async (event) => {
   if (action === "play-example") {
     const becWord = state.bec.words.find((item) => item.id === control.dataset.id);
     const onBecSpeak = route()[0] === "dictation" && route()[2] === "speak";
-    const word = onBecSpeak
+    const onBecVocab = route()[0] === "vocabulary" && route()[1] === "bec";
+    const word = onBecSpeak || onBecVocab
       ? becWord
       : state.words.find((item) => item.id === control.dataset.id) ||
         state.readerWords.find((item) => item.id === control.dataset.id) ||
@@ -3334,6 +3421,36 @@ document.addEventListener("click", async (event) => {
     else vocab.index = (vocab.index || 0) + 1;
     await writeStore("vocabulary", vocab);
     await renderPractice(state.quizMode);
+    return;
+  }
+  if (action === "bec-learn-mark") {
+    const ordered = currentBecOrderedWords();
+    const dailyCount = currentBecDailyCount();
+    const dateKey = todayKey();
+    let progress = ensureTodayLearnProgress(ordered, await readBecVocabProgress(), dailyCount, dateKey);
+    const learn = todayLearnState(ordered, progress, dailyCount, dateKey);
+    const wordId = control.dataset.id || learn.word?.id;
+    progress = applyWordMark(learn.progress, wordId, control.dataset.mark);
+    progress = advanceLearnCard(progress, wordId);
+    await writeBecVocabProgress(progress);
+    await renderBecLearn();
+    return;
+  }
+  if (action === "bec-learn-prev" || action === "bec-learn-next") {
+    const ordered = currentBecOrderedWords();
+    const dailyCount = currentBecDailyCount();
+    const dateKey = todayKey();
+    let progress = ensureTodayLearnProgress(ordered, await readBecVocabProgress(), dailyCount, dateKey);
+    progress = moveLearnCard(progress, action === "bec-learn-next" ? 1 : -1);
+    await writeBecVocabProgress(progress);
+    await renderBecLearn();
+    return;
+  }
+  if (action === "bec-word-mark") {
+    const progress = applyWordMark(await readBecVocabProgress(), control.dataset.id, control.dataset.mark);
+    await writeBecVocabProgress(progress);
+    const sheet = route()[3] || "total";
+    await renderBecWords(sheet);
     return;
   }
   if (action === "export-cache") {

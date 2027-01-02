@@ -106,9 +106,10 @@ test("Vocabulary settings live on the Settings page", () => {
 test("the site title and home heading use English Practice", () => {
   const index = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
   const app = readFileSync(new URL("../site/js/app.js", import.meta.url), "utf8");
+  const dictationPage = readFileSync(new URL("../site/js/dictation-page.js", import.meta.url), "utf8");
   assert.match(index, /<title>English Practice<\/title>/);
   assert.match(index, /<a class="brand" href="#\/">English Practice<\/a>/);
-  assert.match(app, /<h1 class="page-title">English Practice<\/h1>/);
+  assert.match(dictationPage, /<h1 class="page-title">Dictation<\/h1>/);
   assert.doesNotMatch(index, /English Vocabulary/);
   assert.doesNotMatch(app, /Learn English Vocabulary/);
 });

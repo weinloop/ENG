@@ -90,6 +90,7 @@ export const DEFAULT_SETTINGS = {
   theme: "light",
   level: "B2",
   fontScale: 100,
+  becDailyWords: 20,
 };
 
 export function readSettings() {

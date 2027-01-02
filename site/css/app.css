@@ -1708,6 +1708,60 @@ body.write-focus .site-main {
   margin: 0 0 8px;
 }
 
+.bec-learn-card {
+  display: grid;
+  gap: 10px;
+}
+
+.bec-learn-word {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bec-learn-word h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.bec-phonetic {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.bec-learn-example {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.vocab-mark-actions {
+  margin-top: 8px;
+}
+
+.bec-word-list {
+  display: grid;
+  gap: 0;
+}
+
+.bec-word-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.bec-word-row:first-child {
+  border-top: 0;
+}
+
+.bec-word-row .vocab-mark-actions {
+  flex: none;
+  align-self: center;
+}
+
 @media (max-width: 720px) {
   .site-header {
     flex-direction: column;

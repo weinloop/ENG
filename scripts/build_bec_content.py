@@ -12,6 +12,7 @@ DIALOGUES = ROOT / "job" / "bec-dialogues.txt"
 WORDS_FULL = ROOT / "job" / "bec-words-full.txt"
 DEFINITIONS = ROOT / "job" / "bec-english-definitions.json"
 DETAILS = ROOT / "job" / "bec-word-details.json"
+PHONETICS = ROOT / "job" / "bec-phonetics.json"
 OUTPUT = ROOT / "site" / "content" / "bec.json"
 
 TITLES = {
@@ -218,6 +219,9 @@ def main() -> None:
     details = {}
     if DETAILS.exists():
         details = json.loads(DETAILS.read_text(encoding="utf-8"))
+    phonetics = {}
+    if PHONETICS.exists():
+        phonetics = json.loads(PHONETICS.read_text(encoding="utf-8"))
     word_to_dialogue = {}
     for dialogue in dialogues:
         for word in dialogue["words"]:
@@ -240,6 +244,8 @@ def main() -> None:
             entry["definitionDetail"] = detail["definitionDetail"]
             entry["synonyms"] = detail.get("synonyms") or []
             entry["antonyms"] = detail.get("antonyms") or ["none"]
+        if phonetics.get(word):
+            entry["phonetic"] = phonetics[word]
         words.append(entry)
     payload = {
         "version": "2027-01-01.1",
