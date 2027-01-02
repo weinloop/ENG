@@ -9,6 +9,7 @@ import {
   markDialoguePracticed,
   mergeLocalBecPack,
   packForDialogue,
+  practiceDateFromCompletedAt,
   themeProgress,
   themeSlug,
   themesFromPacks,
@@ -355,6 +356,11 @@ test("the site navigation keeps Dictation and drops the old Speak entry", () => 
   assert.match(app, /content\/bec\.json/);
   assert.doesNotMatch(app, /Practice today's spoken English/);
   assert.match(app, /#\/dictation/);
+});
+
+test("a completion timestamp maps to the China practice date", () => {
+  assert.equal(practiceDateFromCompletedAt("2027-01-01T23:35:00.000Z"), "2027-01-02");
+  assert.equal(practiceDateFromCompletedAt("2027-01-01T05:40:00.000Z"), "2027-01-01");
 });
 
 test("a local practice host can load a short dialogue that GitHub Pages does not publish", () => {

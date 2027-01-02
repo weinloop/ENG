@@ -4,8 +4,9 @@ import { dailyCounts, recordDailyResult, todayKey } from "../site/js/daily.js";
 
 const DAY = "2026-12-29";
 
-test("today key uses the local calendar date", () => {
-  assert.equal(todayKey(new Date(2026, 11, 29, 23, 15)), "2026-12-29");
+test("today key uses the China calendar date", () => {
+  assert.equal(todayKey(new Date("2026-12-29T15:15:00.000Z")), "2026-12-29");
+  assert.equal(todayKey(new Date("2026-12-29T16:15:00.000Z")), "2026-12-30");
 });
 
 test("daily counts start at zero for correct, wrong, and skipped", () => {

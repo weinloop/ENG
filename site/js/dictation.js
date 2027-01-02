@@ -1,3 +1,5 @@
+import { formatChinaDateTime, todayKey } from "./daily.js";
+
 const CLEAN_TO_CANONICAL = {
   donot: "do_not",
   dont: "do_not",
@@ -919,14 +921,7 @@ export function markDictationCompleted(dates, dateKey) {
 
 export function formatCompletedAt(value) {
   if (!value) return "Unknown";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Unknown";
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
-  return `${year}-${month}-${day} ${hours}:${minutes}`;
+  return formatChinaDateTime(value) || "Unknown";
 }
 
 export function normalizeDictationAttempts(items) {
@@ -936,7 +931,7 @@ export function normalizeDictationAttempts(items) {
       const dialogueId = item.dialogueId ? String(item.dialogueId).padStart(3, "0") : "";
       const title = item.title || "";
       const completedAt = item.completedAt || "";
-      const date = item.date || (completedAt ? completedAt.slice(0, 10) : "");
+      const date = item.date || (completedAt ? todayKey(new Date(completedAt)) : "");
       const terminal = item.terminal || "Unknown";
       const deviceId = item.deviceId || "";
       return {

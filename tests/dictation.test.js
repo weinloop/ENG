@@ -185,7 +185,15 @@ test("dictation history keeps content date, duration, completion time, and termi
   assert.equal(items[0].terminal, "Computer");
   assert.equal(items[1].terminal, "Unknown");
   assert.equal(formatCompletedAt(""), "Unknown");
-  assert.match(formatCompletedAt("2027-01-01T05:40:00.000Z"), /2027-01-01/);
+  assert.equal(formatCompletedAt("2027-01-01T05:40:00.000Z"), "2027-01-01 13:40");
+  assert.equal(formatCompletedAt("2027-01-01T23:35:00.000Z"), "2027-01-02 07:35");
+});
+
+test("dictation history dates fall back to the China calendar day", () => {
+  const items = normalizeDictationAttempts([
+    { completedAt: "2027-01-01T23:35:00.000Z", duration: 49 },
+  ]);
+  assert.equal(items[0].date, "2027-01-02");
 });
 
 test("dictation history can be filtered by practice date", () => {
